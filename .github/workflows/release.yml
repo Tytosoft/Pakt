@@ -1,4 +1,6 @@
 # Release from a tag v<version> (e.g. v1.0.0 or v1.0.0-rc.1), matching the version in Cargo.toml.
+# Starts when the tag is pushed, or by hand for an existing tag (Actions → Release → Run workflow, or
+# gh workflow run release.yml -f tag=v1.0.0).
 # Builds the images pakt and pakt-backup for x86_64 and ARM (linux/amd64, linux/arm64), checks them (cargo-deny, Trivy), signs files and images with cosign
 # and pushes the images to ghcr.io/<owner>/pakt and ghcr.io/<owner>/pakt-backup. The files from
 # release/<version>/ (update feed, server package, SBOM, checksums, signatures) go to a
@@ -17,6 +19,11 @@ name: Release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing tag to release, e.g. v1.0.0"
+        required: true
 
 permissions:
   contents: write
@@ -31,8 +38,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     environment: release
+    env:
+      # The tag being released: the pushed one, or the one given when started by hand.
+      TAG: ${{ inputs.tag || github.ref_name }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Only a tag can be released; a branch name given by hand makes the checkout fail.
+          ref: refs/tags/${{ env.TAG }}
 
       # Two architectures with Rust build, image archives and Trivy database need more than the free
       # ~14 GB of the runner. Preinstalled tools the release does not need free up a good 25 GB.
@@ -47,8 +60,8 @@ jobs:
         id: version
         run: |
           version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
-          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml."
+          if [ "v$version" != "$TAG" ]; then
+            echo "::error::Tag $TAG does not match version $version in Cargo.toml."
             exit 1
           fi
           awk -v v="$version" '$1 == "##" && $2 == v {found = 1} END {exit !found}' CHANGELOG.md || { echo "::error::CHANGELOG.md has no section '## $version'."; exit 1; }
@@ -111,7 +124,7 @@ jobs:
           cp tools/agent/pakt-agent.ps1 tools/agent/pakt-agent.ps1.sig tools/agent/pakt-agent-install.ps1 tools/agent/pakt-agent-install.ps1.sig "$dir/"
           flags=()
           case "$VERSION" in *-*) flags+=(--prerelease) ;; esac
-          gh release create "$GITHUB_REF_NAME" --title "Pakt $VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}" "$dir"/*
+          gh release create "$TAG" --title "Pakt $VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}" "$dir"/*
 
       - name: Remove keys
         if: always()
