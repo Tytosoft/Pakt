@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in Pakt does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please leave out names, email addresses and other real data from your company.
+        Security problems belong in a private report instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Pakt version
+      description: Shown at the bottom of the navigation.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Sign in as ...
+        2. Open ...
+        3. ...
+  - type: dropdown
+    id: install
+    attributes:
+      label: How is Pakt running?
+      options:
+        - Installer on Debian or Ubuntu
+        - Docker Compose (deploy/compose.yaml)
+        - Local test with ./build.sh
+        - Other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log output
+      description: "For example from `docker logs pakt --tail 100`. Please check it for personal data first."
+      render: text

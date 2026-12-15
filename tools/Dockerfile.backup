@@ -1,0 +1,18 @@
+# Backups for Pakt: PostgreSQL tools in the same version as the database, plus age (encryption)
+# and rclone (copy to a second destination, e.g. S3). Built by build.sh, tools/test-stack.sh and
+# deploy/compose.yaml.
+FROM postgres:18
+# Links the image in the GitHub Container Registry to the repository (source and visibility shown on ghcr.io).
+LABEL org.opencontainers.image.title="Pakt Backup" \
+      org.opencontainers.image.source="https://github.com/Tytosoft/Pakt"
+# Apply security updates of the base image at build time (Trivy checks afterwards). gosu is only needed
+# by the database image's entrypoint (docker-entrypoint.sh); the backup starts with backup.sh and runs
+# without it. gosu is built with an old Go version and would otherwise bring its vulnerabilities along.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && apt-get install -y --no-install-recommends age rclone ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /usr/local/bin/gosu
+COPY backup.sh /backup.sh
+COPY restore-db.sh /restore-db.sh
+ENTRYPOINT ["sh", "/backup.sh"]

@@ -1,0 +1,75 @@
+# Checks on every push and pull request.
+#   supply-chain: cargo-deny (advisories, licences, provenance) and bill of materials - fast, on every push
+#   arm64:       the service can be built for ARM (cross-compilation as in the release) - on every push
+#   tests:       everything from tools/check.sh (unit, API, click test, accessibility, translations) -
+#                takes 30 to 40 minutes, hence only on main, in pull requests and by hand
+# The same scripts also run locally; CI calls nothing that does not also exist under tools/.
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  # Notice new security advisories for dependencies even without a push.
+  schedule:
+    - cron: "17 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  supply-chain:
+    name: Supply chain (cargo-deny, SBOM)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: bash tools/supply-chain.sh --quick
+      # Licences of the third-party components match Cargo.lock (cargo is available on the runner).
+      - run: python3 tools/third-party-licenses.py --check
+      # Update feed from the changelog (also with an Unreleased section and preview).
+      - run: python3 -I tools/release_test.py
+      # Check formatting against rustfmt.toml.
+      - run: cargo fmt --all -- --check
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: supply-chain
+          path: release/*/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  arm64:
+    name: ARM-Build (linux/arm64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Build stage only: it runs natively and cross-compiles for arm64, without emulation.
+      - run: docker buildx build --platform linux/arm64 --target build -f deploy/Dockerfile .
+
+  tests:
+    name: Tests
+    if: github.event_name != 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build (server and UI)
+        run: ./build.sh
+      - name: Unit, API, click test, accessibility, translations
+        run: bash tools/check.sh all
+      - name: Log of the test instance
+        if: failure()
+        run: docker logs bt-test 2>&1 | tail -n 200 || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: screenshots
+          path: data/*.png
+          if-no-files-found: ignore
+          retention-days: 7

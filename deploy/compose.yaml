@@ -1,0 +1,163 @@
+# Pakt in production: database, service, daily backup and Caddy as reverse proxy with HTTPS.
+# Guide: docs/operations.md. In short:
+#   cp deploy/.env.example deploy/.env     # fill in values (domain, passwords, image and version)
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env pull     # ready-made, signed images
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env up -d    # (from source: up -d --build)
+# Update: deploy/update.sh <version> (backup, check on a copy, rollback on failure).
+# Then open https://<domain>; the wizard asks for the setup code:
+#   docker compose -f deploy/compose.yaml --env-file deploy/.env exec pakt cat /data/setup-code.txt
+name: pakt
+
+services:
+  db:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD fehlt in deploy/.env}
+      POSTGRES_DB: pakt
+      PAKT_OWNER_PASSWORD: ${PAKT_OWNER_PASSWORD:?PAKT_OWNER_PASSWORD fehlt in deploy/.env}
+      PAKT_APP_PASSWORD: ${PAKT_APP_PASSWORD:?PAKT_APP_PASSWORD fehlt in deploy/.env}
+    volumes:
+      - pg:/var/lib/postgresql
+      - ../tools/postgres-init.sh:/docker-entrypoint-initdb.d/10-rollen.sh:ro
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pakt"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [intern]
+
+  pakt:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: ${PAKT_IMAGE:-pakt}:${PAKT_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PAKT_DATABASE_URL: postgres://bt_app:${PAKT_APP_PASSWORD}@db/pakt
+      PAKT_MIGRATION_URL: postgres://bt_owner:${PAKT_OWNER_PASSWORD}@db/pakt
+      PAKT_BASE_URL: https://${PAKT_DOMAIN:?PAKT_DOMAIN fehlt in deploy/.env}${PAKT_PORT_SUFFIX:-}
+      PAKT_TRUST_PROXY: "1"
+      PAKT_BACKUP_DIR: /backups
+      PAKT_HEALTH_TOKEN: ${PAKT_HEALTH_TOKEN:-}
+      PAKT_TIMEZONE: ${PAKT_TIMEZONE:-Europe/Berlin}
+      PAKT_DEMO: ${PAKT_DEMO:-0}
+      # Mail, Teams, ticket system, Microsoft: can also be set in the app (Administration → Settings).
+      # PAKT_SETTINGS_LOCKED=1 makes only these variables apply.
+      PAKT_SETTINGS_LOCKED: ${PAKT_SETTINGS_LOCKED:-0}
+      PAKT_SMTP_URL: ${PAKT_SMTP_URL:-}
+      PAKT_MAIL_FROM: ${PAKT_MAIL_FROM:-pakt@localhost}
+      PAKT_TEAMS_WEBHOOK: ${PAKT_TEAMS_WEBHOOK:-}
+      PAKT_TICKET_SYSTEM: ${PAKT_TICKET_SYSTEM:-}
+      PAKT_TICKET_URL: ${PAKT_TICKET_URL:-}
+      PAKT_TICKET_USER: ${PAKT_TICKET_USER:-}
+      PAKT_TICKET_TOKEN: ${PAKT_TICKET_TOKEN:-}
+      PAKT_TICKET_QUEUE: ${PAKT_TICKET_QUEUE:-}
+      PAKT_OIDC_ISSUER: ${PAKT_OIDC_ISSUER:-}
+      PAKT_OIDC_CLIENT_ID: ${PAKT_OIDC_CLIENT_ID:-}
+      PAKT_OIDC_CLIENT_SECRET: ${PAKT_OIDC_CLIENT_SECRET:-}
+      PAKT_REAUTH_SECS: ${PAKT_REAUTH_SECS:-600}
+      PAKT_SIEM_SYSLOG: ${PAKT_SIEM_SYSLOG:-}
+      PAKT_SIEM_WEBHOOK: ${PAKT_SIEM_WEBHOOK:-}
+      PAKT_SIEM_WEBHOOK_HEADER: ${PAKT_SIEM_WEBHOOK_HEADER:-}
+      PAKT_SIEM_FORMAT: ${PAKT_SIEM_FORMAT:-json}
+      PAKT_ANCHOR_MAIL: ${PAKT_ANCHOR_MAIL:-}
+      PAKT_SECURITY_CONTACT: ${PAKT_SECURITY_CONTACT:-}
+      PAKT_UPDATE_FEED: ${PAKT_UPDATE_FEED:-}
+      PAKT_UPDATE_CHECK: ${PAKT_UPDATE_CHECK:-1}
+      # Outgoing proxy (updates, Teams, ticket system, Microsoft); reqwest reads the environment itself.
+      HTTPS_PROXY: ${PAKT_PROXY:-}
+      HTTP_PROXY: ${PAKT_PROXY:-}
+      NO_PROXY: ${PAKT_NO_PROXY:-db,pakt,caddy,backup,localhost,127.0.0.1}
+      # Additional certificate authorities (e.g. proxy with TLS inspection): PAKT_SSL_CERT_FILE=/etc/pakt/tls/proxy-ca.pem
+      SSL_CERT_FILE: ${PAKT_SSL_CERT_FILE:-/etc/ssl/certs/ca-certificates.crt}
+    volumes:
+      - data:/data
+      - backups:/backups:ro
+      - ./tls:/etc/pakt/tls:ro
+    # Hardening: read-only file system (only /data and /tmp are written), no Linux capabilities,
+    # no privilege escalation via setuid, limited number of processes.
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    networks: [intern]
+
+  backup:
+    build:
+      context: ../tools
+      dockerfile: Dockerfile.backup
+    image: ${PAKT_IMAGE:-pakt}-backup:${PAKT_VERSION:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: pakt
+      # Also for commands via "docker compose exec backup ..." (deploy/update.sh): never ask for passwords.
+      PGUSER: postgres
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: pakt
+      PGCONNECT_TIMEOUT: "10"
+      BACKUP_TIME: ${BACKUP_TIME:-02:30}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+      # Public age key (age1...); the private one stays with the administrator (docs/operations.md).
+      BACKUP_AGE_RECIPIENT: ${BACKUP_AGE_RECIPIENT:?BACKUP_AGE_RECIPIENT is missing (public age key, see docs/operations.md)}
+      BACKUP_COPY_DIR: ${BACKUP_COPY_DIR:-}
+      BACKUP_RCLONE_REMOTE: ${BACKUP_RCLONE_REMOTE:-}
+      TZ: ${PAKT_TIMEZONE:-Europe/Berlin}
+    # Credentials for rclone (RCLONE_CONFIG_*), optional.
+    env_file:
+      - path: ./backup.env
+        required: false
+    volumes:
+      - backups:/backups
+      - data:/data:ro
+    # Runs as root: it owns the backup volume (created by Docker as root) and must read /data/secret.key, which
+    # belongs to the service user (uid 10001, mode 600). pg_dump/psql, age and rclone only need the network.
+    # Of root's powers only DAC_READ_SEARCH remains (read secret.key despite its owner); no chown, setuid,
+    # raw sockets etc. A BACKUP_COPY_DIR must therefore be writable by root (uid 0) without DAC_OVERRIDE.
+    cap_drop: [ALL]
+    cap_add: [DAC_READ_SEARCH]
+    security_opt: ["no-new-privileges:true"]
+    networks: [intern]
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on: [pakt]
+    ports:
+      - "${PAKT_HTTP_PUBLISH:-80}:80"
+      - "${PAKT_HTTPS_PORT:-443}:443"
+    environment:
+      PAKT_DOMAIN: ${PAKT_DOMAIN}
+      PAKT_TLS: ${PAKT_TLS:-}
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./tls:/tls:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [intern]
+
+volumes:
+  pg:
+  data:
+  backups:
+  caddy-data:
+  caddy-config:
+
+networks:
+  intern:

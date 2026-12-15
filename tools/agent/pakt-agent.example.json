@@ -1,0 +1,32 @@
+{
+  "url": "https://pakt.example.com",
+  "tokenFile": "C:\\ProgramData\\Pakt\\agent-token.txt",
+  "maxDisablePerRun": 10,
+  "updateKey": "HERgta9F3RkO+h5T6eP9pvYJ7TgKfBbb5KciGrClVkRGpYfXO3MPqVFeXaOCl92QLlVOIo39J6IopC8IUqad0A==",
+  "ad": {
+    "enabled": true,
+    "server": "",
+    "searchBase": "OU=Firma,DC=beispiel,DC=local",
+    "groups": ["GG_*", "DL_FS_*", "LIC_*"]
+  },
+  "entra": {
+    "enabled": false,
+    "tenantId": "00000000-0000-0000-0000-000000000000",
+    "clientId": "00000000-0000-0000-0000-000000000000",
+    "certificateThumbprint": "",
+    "signInActivity": true,
+    "groupPrefixes": ["Team ", "LIC_"]
+  },
+  "files": {
+    "enabled": true,
+    "paths": ["\\\\fs01\\Daten", "\\\\fs01\\Scans"],
+    "depth": 1
+  },
+  "exchange": {
+    "enabled": false,
+    "organization": "example.onmicrosoft.com",
+    "appId": "00000000-0000-0000-0000-000000000000",
+    "certificateThumbprint": "",
+    "mailboxes": ["angebote@example.com"]
+  }
+}

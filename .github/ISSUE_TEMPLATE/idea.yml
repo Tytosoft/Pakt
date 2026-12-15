@@ -1,0 +1,20 @@
+name: Idea or feature request
+description: Suggest something Pakt should do or do differently
+labels: [idea]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation in your company and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: How you imagine it could work. Rough is fine.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: How do you handle it today?

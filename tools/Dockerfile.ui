@@ -1,0 +1,22 @@
+# Builds the UI on Linux. On Windows, Smart App Control blocks self-compiled
+# tools such as trunk.exe and Cargo's build scripts.
+FROM rust:1-trixie
+# Same toolchain as rust-toolchain.toml, so it isn't downloaded again on every run.
+RUN rustup toolchain install stable --profile minimal \
+        --target wasm32-unknown-unknown --component rustfmt,clippy \
+ && rustup default stable
+# trunk for the machine's architecture (x86_64 or ARM), verified against the release checksum.
+ARG TRUNK_VERSION=0.22.2
+RUN case "$(uname -m)" in \
+        x86_64|amd64) arch=x86_64 ;; \
+        aarch64|arm64) arch=aarch64 ;; \
+        *) echo "trunk is not available for $(uname -m)" >&2; exit 1 ;; \
+    esac \
+ && file="trunk-${arch}-unknown-linux-gnu.tar.gz" \
+ && url="https://github.com/trunk-rs/trunk/releases/download/v${TRUNK_VERSION}/${file}" \
+ && curl -fsSLo "/tmp/${file}" "$url" \
+ && echo "$(curl -fsSL "${url}.sha256" | cut -d' ' -f1)  /tmp/${file}" | sha256sum -c - \
+ && tar -xzf "/tmp/${file}" -C /usr/local/bin \
+ && rm "/tmp/${file}" \
+ && trunk --version
+WORKDIR /src

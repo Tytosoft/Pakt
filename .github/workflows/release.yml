@@ -1,0 +1,118 @@
+# Release from a tag v<version> (e.g. v1.0.0 or v1.0.0-rc.1), matching the version in Cargo.toml.
+# Builds the images pakt and pakt-backup for x86_64 and ARM (linux/amd64, linux/arm64), checks them (cargo-deny, Trivy), signs files and images with cosign
+# and pushes the images to ghcr.io/<owner>/pakt and ghcr.io/<owner>/pakt-backup. The files from
+# release/<version>/ (update feed, server package, SBOM, checksums, signatures) go to a
+# GitHub release. Everything is done by tools/supply-chain.sh, as with the local release.
+#
+# Secrets (Settings → Secrets and variables → Actions, preferably in the environment "release"):
+#   COSIGN_KEY          content of .local/cosign.key
+#   COSIGN_PUB          content of .local/cosign.pub (same as deploy/cosign.pub)
+#   COSIGN_PASSWORD     password of the cosign key
+#   AGENT_SIGNING_KEY   content of .local/agent-signing.pem (signature of the agent)
+# The loader and the update feed point to the files of this GitHub release (override with GITHUB_RELEASE_URL).
+# If one is missing, the run aborts. New keys are never created here: otherwise servers and agents
+# would no longer accept the signatures.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    environment: release
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Two architectures with Rust build, image archives and Trivy database need more than the free
+      # ~14 GB of the runner. Preinstalled tools the release does not need free up a good 25 GB.
+      - name: Free up disk space
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          docker system prune -af >/dev/null
+          df -h /
+
+      - name: Check tag and version
+        id: version
+        run: |
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -n 1)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match version $version in Cargo.toml."
+            exit 1
+          fi
+          awk -v v="$version" '$1 == "##" && $2 == v {found = 1} END {exit !found}' CHANGELOG.md || { echo "::error::CHANGELOG.md has no section '## $version'."; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "registry=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/pakt" >> "$GITHUB_OUTPUT"
+
+      - name: Provide signing keys
+        env:
+          COSIGN_KEY: ${{ secrets.COSIGN_KEY }}
+          COSIGN_PUB: ${{ secrets.COSIGN_PUB }}
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          AGENT_SIGNING_KEY: ${{ secrets.AGENT_SIGNING_KEY }}
+        run: |
+          for name in COSIGN_KEY COSIGN_PUB COSIGN_PASSWORD AGENT_SIGNING_KEY; do
+            [ -n "${!name}" ] || { echo "::error::Secret $name is missing (see the head of release.yml)."; exit 1; }
+          done
+          umask 077
+          mkdir -p .local
+          printf '%s\n' "$COSIGN_KEY" > .local/cosign.key
+          printf '%s\n' "$COSIGN_PUB" > .local/cosign.pub
+          printf '%s\n' "$AGENT_SIGNING_KEY" > .local/agent-signing.pem
+          if [ -f deploy/cosign.pub ] && ! cmp -s deploy/cosign.pub .local/cosign.pub; then
+            echo "::error::COSIGN_PUB differs from deploy/cosign.pub."; exit 1
+          fi
+
+      # ARM images: the service is cross-compiled natively, only the apt-get steps of the
+      # runtime images run emulated.
+      - name: Emulation for arm64 (QEMU)
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+
+      - name: Log in to the GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build, check and sign the release, push images
+        env:
+          COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+          REGISTRY_USER: ${{ github.actor }}
+          REGISTRY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+        run: bash tools/supply-chain.sh --registry "${{ steps.version.outputs.registry }}"
+
+      - name: Agent signed with the previous key
+        run: |
+          git diff --exit-code tools/agent/update-key.txt \
+            || { echo "::error::AGENT_SIGNING_KEY does not match tools/agent/update-key.txt."; exit 1; }
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          dir="release/$VERSION"
+          # Section of the version from the CHANGELOG as the release text.
+          awk -v v="$VERSION" '$1 == "##" && $2 == v {on = 1; next} on && /^## / {exit} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          cp tools/agent/pakt-agent.ps1 tools/agent/pakt-agent.ps1.sig tools/agent/pakt-agent-install.ps1 tools/agent/pakt-agent-install.ps1.sig "$dir/"
+          flags=()
+          case "$VERSION" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" --title "Pakt $VERSION" --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}" "$dir"/*
+
+      - name: Remove keys
+        if: always()
+        run: rm -f .local/cosign.key .local/agent-signing.pem

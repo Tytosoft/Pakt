@@ -1,0 +1,102 @@
+#!/usr/bin/expect -f
+# Runs in the test container of tools/installer-e2e.sh (never on the development machine): operates the loader through
+# a pseudo terminal like an administrator at the console.
+#
+#   expect -f terminal.exp ANSWERS LOG COMMAND…
+#
+# ANSWERS: one "REGEX<Tab>ANSWER" per line, in order (Tcl regex: "." also matches line ends, [\s\S] is invalid
+# there). When the output since the last answer matches REGEX, ANSWER is sent followed by Enter; an empty ANSWER = Enter
+# only; "@LETZTE4" = the last four characters of the secret age key shown (confirmation in the key box).
+# The output may contain colours and a spinner (TERM=xterm); prompts themselves end in plain ": ".
+# LOG: the whole output, the secret key replaced by AGE-SECRET-KEY-1[redacted], the echo of the four characters by
+# ****. log_user 0: nothing unredacted goes to stdout or into a file.
+# Exit: that of the command; 124 on timeout (TERMINAL_STEP seconds per question, default 1800; the log says which
+# question it was waiting for).
+log_user 0
+match_max -d 4000000
+set stty_init "rows 50 cols 200"
+if {[llength $argv] < 3} { puts stderr "Usage: terminal.exp ANSWERS LOG COMMAND..."; exit 2 }
+set answers_file [lindex $argv 0]
+set log_file [lindex $argv 1]
+set command [lrange $argv 2 end]
+set timeout [expr {[info exists env(TERMINAL_STEP)] ? $env(TERMINAL_STEP) : 1800}]
+
+set steps {}
+set f [open $answers_file r]
+foreach line [split [read $f] "\n"] {
+    if {[string trim $line] eq ""} continue
+    set i [string first "\t" $line]
+    if {$i < 0} { lappend steps [list $line ""] } else { lappend steps [list [string range $line 0 [expr {$i - 1}]] [string range $line [expr {$i + 1}] end]] }
+}
+close $f
+
+set log [open $log_file w]
+set sent4 ""
+proc logge {text} {
+    global log sent4
+    regsub -all {AGE-SECRET-KEY-1[0-9A-Z]+} $text {AGE-SECRET-KEY-1[redacted]} text
+    if {$sent4 ne ""} { set text [string map [list $sent4 "****"] $text] }
+    puts -nonewline $log $text
+    flush $log
+}
+# On timeout: whatever is unread in the buffer (expect_out is not set then)
+proc rest_loggen {} {
+    expect -timeout 0 -re {.+} { logge $expect_out(buffer) }
+}
+proc open_questions {} {
+    global steps log
+    if {[llength $steps] == 0} return
+    set list {}
+    foreach s $steps { lappend list [lindex $s 0] }
+    puts $log "\n\[terminal.exp\] unasked questions: $list"
+    flush $log
+}
+proc end {} {
+    global log
+    open_questions
+    set status [wait]
+    close $log
+    exit [lindex $status 3]
+}
+
+eval spawn -noecho $command
+
+while {[llength $steps] > 0} {
+    lassign [lindex $steps 0] pattern answer
+    expect {
+        -re $pattern {
+            set buffer $expect_out(buffer)
+            set steps [lrange $steps 1 end]
+            if {$answer eq "@LETZTE4"} {
+                set answer ""
+                foreach hit [regexp -all -inline {AGE-SECRET-KEY-1[0-9A-Z]+} $buffer] { set answer [string range $hit end-3 end] }
+                set sent4 $answer
+            }
+            logge $buffer
+            send -- "$answer\r"
+        }
+        timeout {
+            rest_loggen
+            puts $log "\n\[terminal.exp\] Timeout; was waiting for: $pattern"
+            close $log
+            catch {exec sh -c "kill -9 [exp_pid]"}
+            exit 124
+        }
+        eof {
+            logge $expect_out(buffer)
+            end
+        }
+    }
+}
+# All questions answered: the rest of the output line by line into the log until the command ends
+expect {
+    -re {[^\n]*\n} { logge $expect_out(buffer); exp_continue }
+    timeout {
+        rest_loggen
+        puts $log "\n\[terminal.exp\] Timeout after the last answer"
+        close $log
+        catch {exec sh -c "kill -9 [exp_pid]"}
+        exit 124
+    }
+    eof { logge $expect_out(buffer); end }
+}

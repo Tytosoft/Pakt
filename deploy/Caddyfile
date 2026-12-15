@@ -1,0 +1,31 @@
+# Reverse proxy in front of Pakt. HTTPS certificate is obtained automatically:
+#   - publicly reachable domain: Let's Encrypt (ports 80 and 443 must be reachable from outside)
+#   - internal network only: PAKT_TLS="tls internal" (Caddy's own certificate authority; its root
+#     certificate is in the caddy-data volume at pki/authorities/local/root.crt and must be distributed
+#     to client machines as trusted) or your own certificate with
+#     PAKT_TLS="tls /tls/pakt.crt /tls/pakt.key" (files in deploy/tls/, mounted there)
+# Reject slow or oversized requests early (Slowloris, memory): headers within 15 s, body within 5 min,
+# at most 80 MB (agent snapshots may be up to 64 MB).
+{
+	servers {
+		timeouts {
+			read_header 15s
+			read_body 5m
+			idle 2m
+		}
+	}
+}
+
+{$PAKT_DOMAIN} {
+	request_body {
+		max_size 80MB
+	}
+	{$PAKT_TLS}
+	encode zstd gzip
+	# Pakt sets its own security headers (CSP, HSTS, frame denial).
+	reverse_proxy pakt:8080
+	log {
+		output stdout
+		format console
+	}
+}

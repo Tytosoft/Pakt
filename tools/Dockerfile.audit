@@ -1,0 +1,7 @@
+# Supply-chain tools (tools/supply-chain.sh): cargo-deny (vulnerabilities, licences, sources) and
+# cargo-cyclonedx (SBOM). On Windows, Smart App Control blocks self-compiled programs, so they run
+# in a container.
+FROM rust:1-trixie
+RUN cargo install --locked cargo-deny cargo-cyclonedx \
+ && rm -rf /usr/local/cargo/registry
+WORKDIR /src

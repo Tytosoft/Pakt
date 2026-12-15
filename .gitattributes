@@ -1,0 +1,7 @@
+# LF everywhere, also on Windows: the checksums of the migrations and shell scripts depend on it.
+* text=auto eol=lf
+# The agent is signed: leave it byte-exact, otherwise the signature no longer matches.
+tools/agent/* -text
+tools/agent/*.ps1 whitespace=cr-at-eol
+*.woff2 binary
+*.png binary

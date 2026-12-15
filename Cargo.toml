@@ -1,0 +1,19 @@
+[workspace]
+resolver = "3"
+members = ["crates/model", "crates/server", "crates/ui"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+# The UI is loaded over the network: optimise for size.
+[profile.release.package.ui]
+opt-level = "z"
+# Without the name section (debug names) – otherwise the file is eight times as large.
+strip = true

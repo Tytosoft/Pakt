@@ -1,0 +1,2701 @@
+# Each row contains the exact German source text, a tab and its English translation.
+# Keep {} placeholders in order. Run python3 -I tools/i18n-check.py to validate the file.
+ ablehnen	 reject
+ ablehnen · 	 reject · 
+ auswählen	 select
+ Bereiche	 areas
+ blättern · 	 browse · 
+ genehmigen	 approve
+ genehmigen · 	 approve · 
+ Geprüft ab {}.	 Checked from {}.
+ Rückfrage	 question
+ und 	 and 
+ {} übersprungen.	 {} skipped.
+ · für {} Stunden	 · for {} hours
+ · Grund: {}	 · reason: {}
+ · Owner {}	 · Owner {}
+ · {} Std.	 · {} h
+ öffnen	 open
+1 im Team hat es	1 in the team has it
+1 Jahr	1 year
+1 Passkey	1 passkey
+1 Person	1 person
+1 Recht	1 permission
+1 Rückfrage	1 question
+1 Tag	1 day
+2FA fehlt noch	2FA still missing
+2FA freiwillig	2FA optional
+2FA ist für diese Gruppe freiwillig.	2FA is optional for this group.
+2FA ist jetzt Pflicht für diese Gruppe.	2FA is now required for this group.
+2FA Pflicht	2FA required
+2FA Pflicht für alle Mitglieder	2FA required for all members
+30 Tage	30 days
+90 Tage	90 days
+Ab	From
+Abbrechen	Cancel
+Abbrechen und abmelden	Cancel and sign out
+Abgeben: {}	Give up: {}
+abgebrochen	cancelled
+abgelaufen	expired
+abgelehnt	rejected
+Abgelehnt: {} für {}.	Rejected: {} for {}.
+Abgemeldet.	Signed out.
+abgeschaltet	switched off
+abgeschlossen	closed
+Abgeschlossen. Entscheidungen sind nicht mehr möglich.	Closed. Decisions are no longer possible.
+Abgleich	Reconciliation
+Abgleich (Soll und Ist)	Reconciliation (target and actual)
+Abhaken darf die zuständige Gruppe oder wer im Bereich „Verwalten“ hat.	The responsible group or whoever has "manage" in the area may tick this off.
+Ablauf	Expiry
+Ablauf privilegierter Rechte	Expiry of privileged permissions
+Ablaufdatum im Browser prüfen	Check the expiry date in the browser
+Ablehnen	Reject
+Ablehnen 	Reject 
+Ablehnen (r)	Reject (r)
+Ablehnen: {}	Reject: {}
+Abmelden	Sign out
+Abschalten	Switch off
+Abschließen	Close
+Abschließen darf, wer im Bereich „Verwalten“ hat.	Whoever has "manage" in the area may close it.
+Abschnitt	Section
+Abschnitt (z. B. Ordner)	Section (e.g. folder)
+Abschnitte	Sections
+Absender	Sender
+Abteilung	Department
+Abteilung {}	Department {}
+Abweichung: 	Deviation: 
+Abweichungen	Deviations
+Abweichungen bei deinen eigenen Rechten klärt jemand anderes.	Deviations in your own permissions are resolved by someone else.
+Abweichungen je System	Deviations per system
+Abweichungen klärt, wer in diesem Bereich „Verwalten“ hat.	Deviations are resolved by whoever has "manage" in this area.
+Administrator	Administrator
+Administratoren	Administrators
+Administratoren: {}	Administrators: {}
+Administratorrolle entziehen	Revoke administrator role
+Administratorrolle entzogen.	Administrator role revoked.
+Adresse	Address
+Adresse des Workflow-Webhooks	Address of the workflow webhook
+Adresse mit HTTPS	Address with HTTPS
+Adresse unbekannt	Address unknown
+Agent	Agent
+Agent anlegen	Create agent
+Agent im Firmennetz	Agent in the company network
+Agent mit dem Einmal-Code anmelden oder löschen	Enrol the agent with the one-time code or delete it
+Agenten	Agents
+Aktion	Action
+Aktionen	Actions
+Aktiv	Active
+aktiv	active
+aktiv (wird vergeben)	active (is granted)
+Aktive Konten, die zu keiner Person in Pakt passen (weder Personalnummer noch E-Mail). Zuordnen oder als Dienstkonto markieren, sonst sperren lassen.	Active accounts that match no person in Pakt (neither employee number nor email). Match them or mark them as service accounts, otherwise have them disabled.
+aktive Personen	active people
+aktive Person	active person
+Aktive Personen ohne Konto in einem gemeldeten Verzeichnis. Fehlt die Personalnummer im AD (employeeID), hilft die Zuordnung von Hand.	Active people without an account in a reported directory. If the employee number is missing in AD (employeeID), matching manually helps.
+Aktive Sitzungen	Active sessions
+Aktivieren	Activate
+Aktualisieren	Refresh
+Aktualisieren (d r)	Refresh (d r)
+Aktualisieren mit deploy/update.sh	Update with deploy/update.sh
+Aktualisieren mit deploy/update.sh <Version>: sichert vorher, prüft die Migrationen an einer Kopie der Datenbank und kehrt zur vorigen Version zurück, wenn die neue nicht antwortet (docs/de/operations.md).	Update with deploy/update.sh <version>: backs up first, checks the migrations on a copy of the database and returns to the previous version if the new one does not respond (docs/operations.md).
+aktuell	up to date
+aktuell ({})	up to date ({})
+Aktuelle Version des Agenten: {}, signiert. Agenten mit „updateKey“ in der Konfiguration übernehmen sie selbst und prüfen dabei die Signatur.	Current agent version: {}, signed. Agents with "updateKey" in their configuration take it over themselves and check the signature.
+Alle	All
+alle	all
+alle ({})	all ({})
+alle Aktionen	all actions
+Alle aktiven Konten gehören schon zu einer Person.	All active accounts already belong to a person.
+Alle anderen Sitzungen beendet.	All other sessions ended.
+alle außer Ausgetretene	all except leavers
+Alle außer Dienstkonten wählen	Select all except service accounts
+alle Bereiche	all areas
+Alle gefilterten auswählen	Select all filtered
+Alle gemeldeten Gruppen stehen schon im Katalog.	All reported groups are already in the catalogue.
+Alle genehmigen	Approve all
+Alle mit Empfehlung markieren ({})	Mark all with a recommendation ({})
+Alle mit Mitgliedern wählen	Select all with members
+alle Mitarbeitenden	all employees
+Alle neuen wählen	Select all new
+Alle offenen	All open
+alle Ordner	all folders
+Alle Rechte als CSV	All permissions as CSV
+Alle Rollen sind im letzten Jahr bestätigt worden.	All roles have been confirmed within the last year.
+Alle Schritte	All steps
+Allen entziehen	Remove from all
+Allen zuordnen	Assign to all
+alles	everything
+Alles entschieden.	Everything decided.
+Alles Fehlende in den Warenkorb	Add everything missing to the cart
+alles im Zeitplan	all on schedule
+Alles in Ordnung.	All good.
+Alles zu dieser Person als JSON (Art. 15 DSGVO)	Everything about this person as JSON (Art. 15 GDPR)
+Alles, was auf dich wartet, auf einer Seite: Freigaben, Rezertifizierungen, IT-Aufgaben, Checklistenpunkte, bald endende Rechte deiner Leute und Rückgaben. Die Zahl steht auch in der Navigation.	Everything waiting for you on one page: approvals, recertifications, IT tasks, checklist items, soon-expiring permissions of your people and returns. The count is also shown in the navigation.
+Alles, was Pakt über die Person weiß: Stammdaten, Rechte, Rollen, Anträge, Rezertifizierungen, IT-Aufgaben, Konten in den Zielsystemen und Protokolleinträge. Als JSON; die Auskunft steht im Protokoll.	Everything Pakt knows about the person: master data, permissions, roles, requests, recertifications, IT tasks, accounts in the target systems and audit entries. As JSON; the access request is logged.
+Als Ausnahme behalten	Keep as exception
+Als Ausnahme behalten.	Kept as exception.
+Als Ausnahme genehmigen	Approve as exception
+Als bekannt markieren, wird nicht mehr gemeldet	Mark as known, no longer reported
+Als bekannt markiert.	Marked as known.
+Als fehlgeschlagen gemeldet.	Reported as failed.
+Als Recht in Pakt aufnehmen; im Zielsystem ändert sich nichts	Add as permission in Pakt; nothing changes in the target system
+Als Rolle anlegen	Create as role
+Als Tabelle	As table
+Als umgesetzt bestätigt.	Confirmed as done.
+Als verloren gemeldet.	Reported as lost.
+am Tag des Austritts	on the exit date
+am Tag des Eintritts	on the joining date
+An	To
+An dieser Stelle gibt es schon einen Bereich mit diesem Namen.	There is already an area with this name at this place.
+An eine Person, auf Wunsch mit Rückgabedatum	To a person, optionally with a return date
+An wen	To whom
+Anbindungen	Connectors
+Anfrage von fremder Herkunft abgelehnt.	Request from a foreign origin rejected.
+Anfragen	Request
+Angelegt	Created
+angelegt {} von {}	created {} by {}
+Angelegt.	Created.
+Angemeldet mit zweitem Faktor	Signed in with second factor
+angemeldet {}	signed in {}
+Anlass	Occasion
+Anlass (optional)	Occasion (optional)
+Anlegen	Create
+Anmelden	Sign in
+Anmelden mit Windows Hello, Fingerabdruck oder Sicherheitsschlüssel: als zweiter Faktor statt des Codes aus der App oder ganz ohne Passwort. Pakt speichert nur den öffentlichen Schlüssel.	Sign in with Windows Hello, fingerprint or security key: as a second factor instead of the app code, or without a password at all. Pakt only stores the public key.
+Anmeldung mit Microsoft	Sign-in with Microsoft
+Anmeldung mit Microsoft (freiwillig)	Sign-in with Microsoft (optional)
+Anmeldung und Sicherheit	Sign-in and security
+Anmeldung verhindern, Sitzungen beenden	Prevent sign-in, end sessions
+Anmeldung wieder erlauben	Allow sign-in again
+anonymisiert ab {}	anonymised from {}
+Anonymisierung in den nächsten 90 Tagen ({})	Anonymisation in the next 90 days ({})
+Ansicht	View
+Ansicht gelöscht.	View deleted.
+Ansicht gespeichert.	View saved.
+Ansicht löschen	Delete view
+Antrag	Request
+Antrag ablehnen	Reject request
+Antrag gestellt. Jemand mit „Verwalten“ entscheidet.	Request submitted. Someone with "manage" decides.
+Antrag gestellt: {} Positionen.	Request submitted: {} items.
+Antrag stellen	Submit request
+Antrag stellen (hohes Risiko, zwei Freigaben)	Submit request (high risk, two approvals)
+Antrag zurückgezogen.	Request withdrawn.
+Anträge	Requests
+Anträge pro Tag	Requests per day
+Anträge pro Tag: {} gestellt, {} entschieden im Zeitraum. Pfeiltasten zeigen einzelne Tage.	Requests per day: {} submitted, {} decided in the period. Arrow keys show single days.
+Anträge, die du entscheiden darfst.	Requests you may decide.
+Anträge, Rückfragen, Erinnerungen und Abläufe erscheinen oben bei der Glocke und auf Wunsch per E-Mail.	Requests, questions, reminders and expiries appear at the bell at the top and, if you like, by email.
+antwortet in {} ms	responds in {} ms
+Anwendungs-ID (Client-ID)	Application ID (client ID)
+Anzeigename	Display name
+API-Zugänge	API access
+Art	Type
+Art: Eintritt oder Austritt.	Type: joining or leaving.
+Art: Firma, Tochterfirma oder Bereich.	Type: company, subsidiary or area.
+Art: {} → {}	Type: {} → {}
+auch per E-Mail	also by email
+auch per E-Mail an {}	also by email to {}
+auch per E-Mail benachrichtigen	also notify by email
+auf allen Tabellen mit Personendaten erzwungen	enforced on all tables with personal data
+Auf der Übersicht ausgeblendet. 	Hidden on the overview. 
+Auf der Übersicht steht, was noch fehlt: zweiter Administrator, Agent im Firmennetz, Personen und Rechte. Vor dem Go-live hilft die Selbstprüfung unter Verwaltung → Einrichtung.	The overview shows what is still missing: second administrator, agent in the company network, people and permissions. Before go-live, the self-check under Administration → Setup helps.
+Auf dem Windows-Server im entpackten Installationspaket (PowerShell als Administrator):	On the Windows server in the unpacked installation package (PowerShell as administrator):
+Auffällig	Conspicuous
+auffällige	conspicuous
+Aufgabe anlegen: im Zielsystem entfernen	Create task: remove in target system
+Aufgabe in Pakt	Task in Pakt
+Aufgaben	Tasks
+IT-Aufgaben durchsuchen	Search IT tasks
+Aus	Off
+Aus dem AD übernehmen, importieren oder anlegen	Adopt from AD, import or create
+aus dem Warenkorb	from the cart
+Aus den Kosten im Rechtekatalog: je aktiver Person und Recht einmal gezählt, egal ob direkt oder über eine Rolle.	From the costs in the permission catalogue: counted once per active person and permission, whether direct or via a role.
+Aus der Gruppe entfernen	Remove from group
+Aus der letzten Momentaufnahme des Agenten, zugeordnet über Personalnummer, E-Mail oder von Hand.	From the agent's latest snapshot, matched by employee number, email or manually.
+Aus der Rolle nehmen	Remove from role
+Aus diesen Vorlagen entstehen die Checklisten für Ein- und Austritte unter Geräte und Checklisten, für die zuständige Kontogruppe und fällig relativ zum Stichtag. Rückgaben ausgegebener Schlüssel, Karten und Geräte kommen beim Austritt automatisch dazu.	These templates create the joiner and leaver checklists under Devices and checklists, for the responsible account group and due relative to the key date. Returns of issued keys, cards and devices are added automatically at exit.
+Aus einem Vorschlag angelegt	Created from a suggestion
+Aus einer OU wird eine Tochterfirma oder ein Bereich.	An OU becomes a subsidiary or an area.
+aus Rolle, Kette vollständig	from role, chain complete
+aus Umgebungsvariablen	from environment variables
+Ausblenden	Hide
+Ausführlich in docs/de/retention.md im Repository.	Details in docs/retention.md in the repository.
+Ausgeben	Issue
+Ausgeben und zurücknehmen unter Geräte und Checklisten.	Issue and take back under Devices and checklists.
+Ausgeblendet. Der Stand bleibt unter Verwaltung → Einrichtung.	Hidden. The status stays under Administration → Setup.
+ausgegeben	issued
+Ausgegeben an	Issued to
+ausgegeben {} von {}	issued {} by {}
+Ausgegeben.	Issued.
+Ausgegebene Ausstattung erst zurücknehmen, dann ausmustern.	Take issued equipment back first, then retire it.
+Ausgegebene Schlüssel, Karten und Geräte, die bald oder schon zurück sein sollten.	Issued keys, cards and devices that should be back soon or already.
+ausgemustert	retired
+Ausgemustert.	Retired.
+Ausgetragen: alle Rechte entzogen.	Removed: all permissions revoked.
+ausgetreten	left
+Ausgetreten zum {}. Alle Rechte und Rollen sind entzogen.	Left on {}. All permissions and roles have been revoked.
+ausgetreten {}	left {}
+Ausgetreten: alle Rechte und Rollen sind entzogen.	Left: all permissions and roles have been revoked.
+Auskunft	Subject access
+Auskunft für eine Person	Subject access for a person
+Auskunft herunterladen	Download subject access
+Auskunft nach Art. 15 DSGVO und Löschfristen. Nach Ablauf der Frist anonymisiert Pakt ausgetretene Personen; das Protokoll bleibt über die Hash-Kette prüfbar.	Subject access under Art. 15 GDPR and retention periods. After the period expires, Pakt anonymises people who have left; the audit log stays verifiable via the hash chain.
+Auskunft nach Art. 15 DSGVO und Stand der Löschfristen	Subject access under Art. 15 GDPR and status of retention periods
+Ausmustern	Retire
+Ausnahme	Exception
+Ausnahme bewusst zulassen (wird protokolliert und rezertifiziert)	Deliberately allow exception (logged and recertified)
+Ausnahme Funktionstrennung	Segregation-of-duties exception
+Ausnahme Funktionstrennung: {}	Segregation-of-duties exception: {}
+Ausnahme, wird rezertifiziert	Exception, will be recertified
+Ausstattung	Equipment
+Ausstattung anlegen darf, wer im Bereich „Verwalten“ hat.	Whoever has "manage" in the area may create equipment.
+Schlüssel, Karten und Geräte durchsuchen	Search keys, cards and devices
+Ausstattung verwalten darf, wer im Bereich „Verwalten“ hat oder zur zuständigen Gruppe gehört.	Whoever has "manage" in the area or belongs to the responsible group may manage equipment.
+Austritt	Leaving
+Austritt aufgehoben.	Exit cancelled.
+Austritt aufheben	Cancel exit
+Austritt geplant	exit planned
+Austritt geplant zum {}	Exit planned for {}
+Austritt geplant. Am Folgetag werden die Rechte entzogen.	Exit planned. The permissions are revoked the following day.
+Austritt planen	Plan exit
+Austritt, nächster zuerst	Exit, next first
+Austritte planen darf, wer hier mindestens „Anfragen“ hat oder Sponsor ist.	Whoever has at least "request" here or is the sponsor may plan exits.
+Austritte ändern darf, wer hier mindestens „Anfragen“ hat.	Whoever has at least "request" here may change exits.
+Auswahl	Selection
+Auswahl aufheben	Clear selection
+Authenticator und Passkeys löschen, Sitzungen beenden	Delete authenticator and passkeys, end sessions
+Authenticator-App	Authenticator app
+Authenticator-App öffnen (z. B. Microsoft Authenticator, 2FAS, Aegis).	Open an authenticator app (e.g. Microsoft Authenticator, 2FAS, Aegis).
+automatisch (Agent)	automatic (agent)
+Automatisch aktualisieren	Refresh automatically
+Automatisch: ja oder nein.	Automatic: ja or nein.
+automatisch: {}	automatic: {}
+beantragen	request
+beantragt	requested
+Beantragt von	Requested by
+beantragt von {}	requested by {}
+beantragt von {} am {}	requested by {} on {}
+beantragt von {} am {} · {}	requested by {} on {} · {}
+Beantragt. Die Änderung gilt, sobald ein zweiter Administrator bestätigt.	Requested. The change applies as soon as a second administrator confirms.
+Bearbeiten	Edit
+Beenden	End
+beendet am {}	ended on {}
+Befristet	Time-limited
+Befristet bis	Valid until
+Befristet bis (höchstens {} Tage)	Valid until (at most {} days)
+Befristet bis (leer = unbefristet)	Limited until (empty = unlimited)
+Befristet bis (optional)	Limited until (optional)
+Befristet bis (Pflicht, höchstens {} Tage)	Limited until (required, at most {} days)
+Befristete Rechte deiner Leute, die in den nächsten 14 Tagen enden. Wird ein Recht weiter gebraucht, beantrage die Verlängerung, sonst endet es von selbst.	Time-limited permissions of your people ending in the next 14 days. If a permission is still needed, request an extension; otherwise it ends by itself.
+Befristung	Time limit
+Befristungen	Time limits
+Befund	Finding
+beginnt	joining
+Begriffe in Pakt	Terms in Pakt
+Begründung	Reason
+Behalten	Keep
+behalten	kept
+Behalten.	Kept.
+Bei	When
+bei Abwesenheit	when absent
+bei allen Administratoren eingerichtet	set up for all administrators
+Bei eigener Zertifizierungsstelle normal, solange die Arbeitsplätze ihr vertrauen; sonst Zertifikat prüfen	Normal with your own certificate authority as long as workstations trust it; otherwise check the certificate
+Bei Elternzeit oder langer Krankheit: Rechte bleiben gespeichert, gelten aber nicht. Mit Enddatum gelten sie danach automatisch wieder.	For parental leave or long illness: permissions stay stored but do not apply. With an end date they apply again automatically afterwards.
+bei {}	with {}
+bei {} bis {}	with {} until {}
+Beides beantragen: als Ausnahme, die Freigabe entscheidet	Request both: as an exception, the approval decides
+beim Austritt gesperrt, mit der Person anonymisiert	locked at exit, anonymised with the person
+Beim Verlust bitte kurz notieren, was passiert ist.	For a loss, please note briefly what happened.
+Beispiel	Example
+Beispieldaten	Sample data
+Beispieldaten entfernen	Remove sample data
+Beispieldaten entfernt.	Sample data removed.
+Bekannt	Known
+Benachrichtigungen	Notifications
+Benachrichtigungen (Monate)	Notifications (months)
+Benutzer direkt in der ACL	User directly in the ACL
+Benutzer direkt in der ACL ({})	User directly in the ACL ({})
+Benutzername	Username
+Benutzername (leer = nur Token)	User name (empty = token only)
+Benutzername (leer = ohne Anmeldung)	User name (empty = no login)
+Benutzername oder Passwort ist falsch.	Username or password is wrong.
+Berechtigung	Permission
+Bereich	Area
+Bereich (gilt dort und darunter)	Area (applies there and below)
+Bereich „{}“ gibt es	Area "{}" exists
+Bereich „{}“ gibt es schon, wird weiterverwendet.	Area "{}" already exists and is reused.
+Bereiche	Areas
+Bereiche und Firmen	Areas and companies
+bereit	ready
+Bereit für den Echtbetrieb.	Ready for production.
+Berichte	Reports
+Berichte, CSV-Export und Prüfbericht des Bereichs, ohne Personenseiten und Anträge	Reports, CSV export and audit report of the area, without person pages and requests
+Beschreibung	Description
+Bestehende Mitgliedschaften als Rechte übernehmen (gelten sofort als umgesetzt; sonst erscheinen sie im Abgleich)	Adopt existing memberships as permissions (count as fulfilled right away; otherwise they show up under Reconciliation)
+Bestätige die Anmeldung mit deinem Passkey oder dem Code aus der Authenticator-App.	Confirm the sign-in with your passkey or the code from the authenticator app.
+Bestätigen	Confirm
+Bestätigt	Confirmed
+bestätigt	confirmed
+Bestätigt. Die Änderung gilt jetzt.	Confirmed. The change now applies.
+Bestätigungen	Confirmations
+Betrieb	Operations
+Betriebsrolle	Operating role
+Bewusst ohne Person ({})	Deliberately without person ({})
+Bezeichnung	Label
+Bezeichnung, Bereich, zuständige Gruppe	Label, area, responsible group
+Bis	To
+Bis (optional)	Until (optional)
+bis auf Weiteres	until further notice
+bis {}	until {}
+Bisher anonymisiert: {} Personen. Ältester Protokolleintrag: {}.{}	Anonymised so far: {} people. Oldest audit entry: {}.{}
+Bisheriges Passwort	Current password
+Bitte 1 bis 500 Einträge markieren.	Please mark 1 to 500 entries.
+Bitte angeben, ab wann die Rechte ruhen.	Please enter when the suspension starts.
+Bitte Benutzername und Passwort eingeben.	Please enter username and password.
+Bitte das Austrittsdatum angeben.	Please enter the exit date.
+Bitte das Eintrittsdatum angeben.	Please enter the joining date.
+Bitte das Ende angeben.	Please enter the end.
+Bitte das Ticketsystem wählen.	Please choose the ticket system.
+Bitte das Token (bzw. Passwort) angeben.	Please enter the token (or password).
+Bitte den Beginn angeben.	Please enter the start.
+Bitte den geheimen Clientschlüssel angeben.	Please enter the client secret.
+Bitte den nächsten Start angeben.	Please enter the next start.
+Bitte den zweiten Faktor eingeben.	Please enter the second factor.
+Bitte den übergeordneten Bereich wählen.	Please choose the parent area.
+Bitte die Einrichtung neu starten.	Please restart the setup.
+Bitte die Kontogruppe wählen.	Please choose the account group.
+Bitte die Mandanten-ID (Tenant) oder den Aussteller angeben.	Please enter the tenant ID or the issuer.
+Bitte die Nummer des Eintrags angeben.	Please enter the entry number.
+Bitte ein anderes Konto als Vertretung wählen.	Please choose a different account as deputy.
+Bitte ein Fälligkeitsdatum angeben.	Please enter a due date.
+Bitte ein Konto oder eine Gruppe wählen.	Please choose an account or a group.
+Bitte ein Konto wählen.	Please choose an account.
+Bitte ein Recht auswählen.	Please select a permission.
+Bitte eine Person wählen.	Please choose a person.
+Bitte eine Rolle auswählen.	Please select a role.
+Bitte eine Rolle wählen.	Please choose a role.
+Bitte eine Stufe wählen.	Please choose a level.
+Bitte eine Vertretung wählen.	Please choose a deputy.
+Bitte einen Bereich wählen.	Please choose an area.
+Bitte genau ein Recht oder eine Rolle wählen.	Please choose exactly one permission or one role.
+Bitte in kleineren Schritten übernehmen.	Please adopt in smaller steps.
+Bitte kurz begründen, warum die Änderung abgelehnt wird.	Please briefly explain why the change is rejected.
+Bitte melde dich an.	Please sign in.
+Bitte mindestens ein Recht auswählen.	Please select at least one permission.
+Bitte mindestens eine OU, ein Konto oder eine Gruppe auswählen.	Please select at least one OU, account or group.
+Bitte mindestens eine Person wählen.	Please choose at least one person.
+Bitte mindestens eine Personenart für die Regel wählen.	Please choose at least one person type for the rule.
+Bitte mit dem Passkey bestätigen.	Please confirm with your passkey.
+Bitte vierteljährlich, halbjährlich oder jährlich wählen.	Please choose quarterly, half-yearly or yearly.
+Bitte wählen	Please choose
+Bitte wählen, unter welchem Bereich übernommen wird.	Please choose the area to adopt under.
+Bitte zuerst den zweiten Faktor eingeben.	Please enter the second factor first.
+Bitte zuerst die Zwei-Faktor-Anmeldung einrichten.	Please set up two-factor sign-in first.
+Bitte zuerst das Startpasswort ändern.	Please change your initial password first.
+Eigenes Passwort festlegen	Set your own password
+Dein Startpasswort ist nur für die erste Anmeldung gedacht. Lege jetzt ein eigenes fest, danach geht es weiter.	Your initial password is only meant for the first sign-in. Set your own now, then you can continue.
+Bitte zur Bestätigung „{}“ eingeben.	Please type "{}" to confirm.
+Bitte zur Sicherheit erneut bestätigen.	Please confirm again for security.
+Bitte zwei Rechte wählen.	Please choose two permissions.
+Bitte zwei verschiedene Rechte wählen.	Please choose two different permissions.
+Bitte „Gehört zu“ angeben.	Please fill in "Gehört zu".
+Bleibt so und wird bei neuen Läufen nicht mehr gemeldet	Stays as is and is no longer reported in new runs
+Bleibt, weil echte Daten daran hängen: {}.	Kept because real data depends on it: {}.
+PAKT_ALLOW_PRIVILEGED_DB ist gesetzt	PAKT_ALLOW_PRIVILEGED_DB is set
+PAKT_TRUST_PROXY ist aus: Anmeldebremse und Protokoll sehen nur die Adresse des Proxys	PAKT_TRUST_PROXY is off: login throttling and audit log only see the proxy's address
+PAKT_UPDATE_FEED setzen, damit Sicherheitsupdates auffallen	Set PAKT_UPDATE_FEED so security updates are noticed
+Checkliste	Checklist
+Checklisten	Checklists
+Checklisten ({} offen für dich)	Checklists ({} open for you)
+Checklisten für Ein- und Austritte entstehen aus Vorlagen von selbst. Schlüssel, Karten und Geräte gibst du hier aus; beim Austritt kommt die Rückgabe auf die Checkliste.	Checklists for joiners and leavers are created from templates automatically. You issue keys, cards and devices here; at exit the return is added to the checklist.
+Checklisten für Ein- und Austritte sowie Schlüssel, Zutrittskarten und Geräte: wer hat was, und was muss beim Austritt zurück.	Checklists for joiners and leavers, plus keys, access cards and devices: who has what, and what must be returned at exit.
+Checklisten-Vorlagen	Checklist templates
+Code aus der App	Code from the app
+Container „backup“ mit age-Schlüssel (docs/de/operations.md)	"backup" container with age key (docs/operations.md)
+Container „backup“ und age-Schlüssel einrichten (docs/de/operations.md)	Set up the "backup" container and age key (docs/operations.md)
+CSV mit Semikolon oder Komma. Spalten: Personalnummer, Name, E-Mail, Bereich, Abteilung, Funktion, Führungskraft, Eintritt, Austritt, Standort, Kostenstelle, Vertragsart, Art, Sponsor. Abgleich über die Personalnummer; Rollen folgen ihren Regeln.	CSV with semicolon or comma. Columns: employee number, name, email, area, department, function, manager, joining, exit, location, cost centre, contract type, type, sponsor. Matched by employee number; roles follow their rules.
+CSV-Datei wählen	Choose CSV file
+Dafür bist du nicht zuständig. Es fehlt: {}.	You are not responsible for this. Missing: {}.
+Damit würdest du dich aussperren: deine Adresse {} liegt in keinem der Netze.	That would lock you out: your address {} is not in any of the networks.
+Danach werden alle anderen Sitzungen beendet.	All other sessions are ended afterwards.
+darf genehmigte Änderungen umsetzen	may fulfil approved changes
+Darstellung	Appearance
+Das behalten	Keep this
+Das bisherige Passwort stimmt nicht.	The current password is wrong.
+Das dürfen nur Administratoren.	Only administrators may do that.
+Das eigene Konto bleibt mit Passwort erreichbar (Notfallzugang).	Your own account stays reachable with a password (emergency access).
+Das eigene Konto kann man weder sperren noch die Administratorrolle abgeben.	You can neither lock your own account nor give up your administrator role.
+Das eigene Konto und die Verwaltung gehen nicht über API-Schlüssel.	Your own account and administration do not work via API keys.
+Das Enddatum für Externe liegt zwischen heute und einem Jahr.	The end date for externals lies between today and one year.
+Das Ende des Ruhens liegt nach dem Beginn.	The suspension ends after it starts.
+Das Fälligkeitsdatum kann nicht in der Vergangenheit liegen.	The due date cannot be in the past.
+das ganze Protokoll durchsuchen und exportieren	search and export the whole audit log
+Das Geheimnis ist zu lang oder enthält Steuerzeichen.	The secret is too long or contains control characters.
+Das geht nicht über API-Schlüssel.	This does not work via API keys.
+Das ist als verloren gemeldet.	This is reported as lost.
+Das ist ausgemustert.	This is retired.
+Das ist dein einziger Passkey, und deine Gruppe verlangt einen. Bitte zuerst einen weiteren einrichten.	This is your only passkey, and your group requires one. Please set up another one first.
+Das ist gerade nicht ausgegeben.	This is not issued right now.
+Das ist schon ausgegeben.	This is already issued.
+Das Konto	The account
+Das Konto gibt es nicht mehr oder es ist gesperrt.	The account no longer exists or is locked.
+Das Konto gibt es nicht.	The account does not exist.
+Das Konto ist gesperrt.	The account is locked.
+Das Microsoft-Konto ist danach nicht mehr verknüpft	The Microsoft account will no longer be linked
+Das neue Passwort braucht mindestens 12 Zeichen.	The new password needs at least 12 characters.
+Das neue Passwort darf höchstens 128 Zeichen haben.	The new password may have at most 128 characters.
+Das neue Passwort muss sich vom bisherigen unterscheiden.	The new password must differ from the current one.
+Das Paket des Agenten ist nicht gültig signiert (tools/agent-sign.sh).	The agent package is not validly signed (tools/agent-sign.sh).
+Das Passwort besteht nur aus einem Zeichen.	The password consists of only one character.
+Das Passwort darf den Benutzernamen nicht enthalten.	The password must not contain the username.
+Das Passwort stimmt nicht.	The password is wrong.
+Das Protokoll sehen Administratoren und wer „Protokoll lesen“ hat.	The audit log is visible to administrators and whoever has "read audit log".
+Das Recht gehört schon zur Rolle.	The permission is already part of the role.
+Das Recht kommt aus der Rolle {}. Beantrage den Entzug der Rolle.	The permission comes from the role {}. Request removal of the role.
+Das Recht steckt noch in Rollen. Erst aus den Rollen nehmen, dann stilllegen.	The permission is still in roles. Remove it from the roles first, then retire it.
+Das Ruhen beenden darf, wer hier mindestens „Anfragen“ hat.	Whoever has at least "request" here may end the suspension.
+Das Ruhen beginnt frühestens heute.	The suspension starts today at the earliest.
+Das technische Ziel	The technical target
+das Ticketsystem ist nicht vollständig eingerichtet	the ticket system is not fully set up
+Das würde übernommen: Bereiche {}, Personen {}, Rechte {}, Mitgliedschaften {}.	Would be adopted: areas {}, people {}, permissions {}, memberships {}.
+Das Ziel	The target
+Das Ziel des Antrags gibt es nicht mehr.	The target of the request no longer exists.
+Das Ziel hat sich geändert: bitte Passwort bzw. Schlüssel neu eingeben.	The target has changed: please re-enter the password or key.
+Übersicht aktualisiert.	Overview refreshed.
+Dateiserver	File server
+Datenbank	Database
+Datenbank antwortet nicht: {}	Database does not respond: {}
+Datenbankschutz	Database protection
+Datenordner (PAKT_DATA) prüfen	Check the data folder (PAKT_DATA)
+Datenschutz	Data protection
+Datensicherung	Backup
+Datensicherungen	Backups
+Dauer in Stunden (privilegiert, höchstens {})	Duration in hours (privileged, at most {})
+Dauer privilegierter Rechte in Stunden	Duration of privileged permissions in hours
+dein Antrag	your request
+Dein Konto gehört selbst zu den Beispieldaten. Bitte mit einem eigenen Administratorkonto entfernen.	Your account is itself part of the sample data. Please remove it with your own administrator account.
+Dein Konto meldet sich mit Microsoft an und hat kein eigenes Passwort.	Your account signs in with Microsoft and has no own password.
+Dein Name	Your name
+Deine Adresse: {}	Your address: {}
+Deine eigenen Rechte prüft jemand anderes.	Your own permissions are reviewed by someone else.
+Deine eigenen Rechte ändert jemand anderes (Vier-Augen-Prinzip).	Your own permissions are changed by someone else (four-eyes principle).
+Deine Kontogruppe verlangt einen Passkey als zweiten Faktor: Windows Hello, Fingerabdruck oder Sicherheitsschlüssel. Codes lassen sich abfischen, ein Passkey nicht.	Your account group requires a passkey as second factor: Windows Hello, fingerprint or security key. Codes can be phished, a passkey cannot.
+Deine Kontogruppe verlangt einen Passkey. Codes aus der App und Wiederherstellungscodes gelten nicht. Passkey verloren? Ein Administrator setzt den zweiten Faktor zurück.	Your account group requires a passkey. App codes and recovery codes do not count. Lost your passkey? An administrator resets the second factor.
+Deine Stufe	Your level
+Deine Stufe: 	Your level: 
+Den angezeigten Code hier eintragen.	Enter the displayed code here.
+Den Bereich gibt es nicht.	The area does not exist.
+Den Bereich „{}“ gibt es nicht.	The area "{}" does not exist.
+Den eigenen zweiten Faktor setzt ein anderer Administrator zurück.	Your own second factor is reset by another administrator.
+Den Owner gibt es nicht oder das Konto ist gesperrt.	The owner does not exist or the account is locked.
+Den Owner gibt es nicht.	The owner does not exist.
+Den übergeordneten Bereich gibt es nicht.	The parent area does not exist.
+Den übergeordneten Bereich „{}“ gibt es nicht (weiter oben in der Datei nennen).	The parent area "{}" does not exist (list it further up in the file).
+Der Abschnitt	The section
+Der Abschnitt fehlt.	The section is missing.
+Der Absender	The sender
+Der Absender ist keine gültige E-Mail-Adresse.	The sender is not a valid email address.
+Der Agent darf wieder liefern	The agent may deliver again
+Der Agent liefert nur noch Momentaufnahmen	The agent only delivers snapshots
+Der Agent läuft im Firmennetz (tools/agent/pakt-agent.ps1), liest AD, Entra ID, Dateiserver und Exchange und setzt auf Wunsch genehmigte Änderungen um. Pakt verbindet sich nie ins Firmennetz und kennt keine Zugangsdaten dafür.	The agent runs in the company network (tools/agent/pakt-agent.ps1), reads AD, Entra ID, file servers and Exchange and, if allowed, fulfils approved changes. Pakt never connects into the company network and holds no credentials for it.
+Der Agent setzt genehmigte Änderungen selbst um	The agent fulfils approved changes itself
+Der Agent tauscht den Code gegen einen eigenen Schlüssel, den danach nur dieser Rechner kennt. Der Code gilt einmal.	The agent exchanges the code for its own key, which only that machine knows afterwards. The code works once.
+Der Anker passt: Eintrag {} ist unverändert, die Kette stimmt bis Eintrag {}.	The anchor matches: entry {} is unchanged, the chain is intact up to entry {}.
+Der Anlass	The occasion
+Der Antrag ist schon entschieden.	The request has already been decided.
+Der Anzeigename	The display name
+Der Aussteller	The issuer
+Der Austritt kann nicht in der Vergangenheit liegen.	The exit cannot be in the past.
+Der Benutzername	The user name
+Der Benutzername braucht 3 bis 40 Zeichen: a–z, 0–9, Punkt, Strich, Unterstrich.	The username needs 3 to 40 characters: a–z, 0–9, dot, hyphen, underscore.
+Der Bereich „{}“ ist mehrdeutig.	The area "{}" is ambiguous.
+Der bisherige Schlüssel gilt sofort nicht mehr	The previous key stops working immediately
+Der Browser hat das Speichern verhindert.	The browser prevented saving.
+Der Code stimmt nicht. Bitte den aktuellen Code eingeben.	The code is wrong. Please enter the current code.
+Der Einrichtungscode stimmt nicht. Er steht im Log und in setup-code.txt im Datenordner.	The setup code is wrong. It is in the log and in setup-code.txt in the data folder.
+Der Eintrag wurde schon dreimal weitergegeben. Bitte entscheiden.	The entry has already been passed on three times. Please decide.
+Der Export hat höchstens 40 Spalten und 20.000 Zeilen.	The export has at most 40 columns and 20,000 rows.
+Der Firmenname	The company name
+Der Grund	The reason
+Der Hash hat 64 Zeichen (0–9, a–f).	The hash has 64 characters (0–9, a–f).
+Der Hinweis	The note
+Der Katalog beschreibt jedes vergebbare Recht: Zielsystem, Risiko, Owner und auf Wunsch eine Höchstdauer. Hohes Risiko braucht zwei Freigaben. Stillgelegte Einträge werden nicht mehr neu vergeben.	The catalogue describes every grantable permission: target system, risk, owner and optionally a maximum duration. High risk needs two approvals. Retired entries are no longer granted.
+Der Kurzname	The short name
+Der Mailserver	The mail server
+Der Mailserver ist ein Name oder eine Adresse ohne Schema, z. B. mail.example.com.	The mail server is a name or address without a scheme, e.g. mail.example.com.
+Der Mailserver nimmt die Verbindung an (keine Testmail verschickt).	The mail server accepts the connection (no test email sent).
+Der Name	The name
+Der Name der Ansicht	The name of the view
+Der Name der Rolle fehlt.	The role name is missing.
+Der Name des Agenten	The agent name
+Der Name des Bereichs	The name of the area
+Der Name des Passkeys	The passkey name
+Der Name fehlt.	The name is missing.
+Der nächste Start kann nicht in der Vergangenheit liegen.	The next start cannot be in the past.
+Der Passkey wurde nicht angenommen: Kennung stimmt nicht.	The passkey was not accepted: identifier does not match.
+Der Port liegt zwischen 1 und 65535.	The port is between 1 and 65535.
+Der Schlüssel gilt sofort nicht mehr	The key stops working immediately
+Der Standort	The location
+Der Titel	The title
+Der Titel fehlt.	The title is missing.
+Der Titel steht doppelt in der Datei.	The title appears twice in the file.
+Der Webhook	The webhook
+Der Weg, über den jemand auf einen Ordner kommt, z. B. Ordnergruppe → Abteilungsgruppe → Konto.	The route by which someone reaches a folder, e.g. folder group → department group → account.
+Der Zweck	The purpose
+Der zweite Faktor wird gerade nicht erwartet.	The second factor is not expected right now.
+Di	Tue
+Die Abteilung	The department
+Die Adresse des Ticketsystems	The address of the ticket system
+Die Anfrage ist abgelaufen. Bitte noch einmal versuchen.	The request has expired. Please try again.
+Die angezeigten Zeilen als .csv (Semikolon, UTF-8)	The displayed rows as .csv (semicolon, UTF-8)
+Die angezeigten Zeilen als .xlsx	The displayed rows as .xlsx
+Die Anmeldung ist abgelaufen. Bitte neu anmelden.	The sign-in has expired. Please sign in again.
+Die Anmeldung mit Microsoft ist nicht eingerichtet (PAKT_OIDC_ISSUER).	Sign-in with Microsoft is not configured (PAKT_OIDC_ISSUER).
+die Anmeldung mit Microsoft ist nicht vollständig eingerichtet	sign-in with Microsoft is not fully set up
+Die Antwort des Browsers ist unvollständig.	The browser's response is incomplete.
+Die Anwendungs-ID	The application ID
+Die Authenticator-App ist bereits eingerichtet.	The authenticator app is already set up.
+Die Befristung darf höchstens zehn Jahre reichen.	The time limit may reach at most ten years.
+Die Befristung muss in der Zukunft liegen.	The time limit must be in the future.
+Die Begründung	The reason
+Die Begründung der Ablehnung	The rejection reason
+Die Begründung geht an die Person, die den Antrag gestellt hat.	The reason is sent to the person who submitted the request.
+Die beiden neuen Passwörter stimmen nicht überein.	The two new passwords do not match.
+Die Beschreibung	The description
+die Betriebsrolle kann ändern oder löschen, was sie nicht darf	the operating role can change or delete what it must not
+Die Bezeichnung	The label
+Die Datei braucht eine Kopfzeile und mindestens eine Person.	The file needs a header line and at least one person.
+Die Datei braucht eine Kopfzeile und mindestens eine Zeile.	The file needs a header line and at least one line.
+Die Datei ist zu groß (höchstens 2 MB).	The file is too large (at most 2 MB).
+Die E-Mail-Adresse	The email address
+Die E-Mail-Adresse ist ungültig.	The email address is invalid.
+Die E-Mail-Adresse sieht nicht gültig aus.	The email address does not look valid.
+Die Einrichtung ist schon erfolgt.	Setup has already been completed.
+Die Einstellungen sind gesperrt (PAKT_SETTINGS_LOCKED) und kommen nur aus der Umgebung.	Settings are locked (PAKT_SETTINGS_LOCKED) and only come from the environment.
+Die Erinnerung	The reminder
+Die Eskalation	The escalation
+Die Filter dieser Ansicht sind ungültig.	The filters of this view are invalid.
+Die Frist für Benachrichtigungen muss zwischen 1 und 60 Monaten liegen.	The period for notifications must be between 1 and 60 months.
+Die Frist für das Protokoll muss zwischen 12 und 240 Monaten liegen.	The period for the audit log must be between 12 and 240 months.
+Die Frist für die Prüfung muss zwischen 7 und 90 Tagen liegen.	The review deadline must be between 7 and 90 days.
+Die Frist für Personen muss zwischen 6 und 120 Monaten liegen.	The period for people must be between 6 and 120 months.
+Die Funktion	The function
+Die Führungskraft	The manager
+Die Gruppe der Umsetzenden gibt es nicht.	The fulfilling group does not exist.
+Die Höchstdauer ist eine Zahl von Tagen.	The maximum duration is a number of days.
+Die Höchstdauer liegt zwischen 1 und 3650 Tagen.	The maximum duration is between 1 and 3650 days.
+Die Kette bricht nach dem Anker bei Eintrag {}.	The chain breaks after the anchor at entry {}.
+Die Konten ließen sich nicht übernehmen (ungültige Zeitangabe?).	The accounts could not be imported (invalid timestamp?).
+Die Kosten je Monat liegen zwischen 0 und 100.000 €.	The monthly cost is between 0 and 100,000 €.
+Die Kosten sind ein Betrag in Euro, z. B. 12,50.	The cost is an amount in euros, e.g. 12.50.
+Die Kostenstelle	The cost centre
+Die Lieferung enthält kein System.	The delivery contains no system.
+Die Liste ist leer, es gibt nichts zu exportieren.	The list is empty, there is nothing to export.
+Die Löschfristen sehen Administratoren und wer „Datenschutz“ hat.	Retention periods are visible to administrators and whoever has "data protection".
+Die Mandanten-ID ist eine GUID oder eine Domäne.	The tenant ID is a GUID or a domain.
+Die Mitgliedschaften ließen sich nicht übernehmen.	The memberships could not be imported.
+Die Nachricht	The message
+Die Notiz	The note
+Die Passwörter stimmen nicht überein.	The passwords do not match.
+Die Person hat diese Rolle nicht.	The person does not have this role.
+Die Person hat diese Rolle schon.	The person already has this role.
+Die Person hat dieses Recht nicht.	The person does not have this permission.
+Die Person hat dieses Recht schon über die Rolle {}.	The person already has this permission via the role {}.
+Die Person hat dieses Recht schon.	The person already has this permission.
+Die Person hat „{}“ schon.	The person already has "{}".
+Die Personalnummer	The employee number
+Die Protokollkette ist unterbrochen. Ein Eintrag wurde verändert oder gelöscht.	The audit chain is broken. An entry was changed or deleted.
+Die Punkte entstehen aus den Vorlagen unter Verwaltung → Checklisten, sobald ein Eintritt bevorsteht oder ein Austritt geplant ist. Beim Austritt kommt je ausgegebener Sache eine Rückgabe dazu.	Items are created from the templates under Administration → Checklists as soon as someone is about to join or an exit is planned. At exit, a return is added for each issued item.
+Die Rechte gelten wieder.	The permissions apply again.
+Die Rechte ruhen gerade. Sie bleiben gespeichert, gelten aber nicht, und es gibt keine neuen.	The permissions are currently suspended. They stay stored but do not apply, and no new ones are granted.
+Die Rechte ruhen nicht.	The permissions are not suspended.
+Die Rechte von {} ruhen gerade. Erst das Ruhen beenden.	The permissions of {} are currently suspended. End the suspension first.
+Die Rolle gibt es schon im Bereich „{}“.	The role already exists in the area "{}".
+Die Rolle gilt nicht im Bereich dieser Person.	The role does not apply in this person's area.
+Die Rolle kommt über eine Regel. Ändere die Stammdaten der Person oder die Regel der Rolle.	The role comes from a rule. Change the person's master data or the role's rule.
+Die Rolle steht doppelt in der Datei.	The role appears twice in the file.
+Die Rolle {} gilt nicht im Bereich dieser Person.	The role {} does not apply in this person's area.
+Die Sache ist wieder da und kann neu ausgegeben werden	The item is back and can be issued again
+Die Schritte, die ein Antrag braucht: Verwalten im Bereich, Vorgesetzte, Owner, bei hohem Risiko eine zweite Person.	The steps a request needs: manage in the area, managers, owner, a second person for high risk.
+Die Spalten „Name“ und „Art“ fehlen in der Kopfzeile.	The columns "Name" and "Art" are missing in the header line.
+Die Spalten „Rolle“ und „Bereich“ fehlen in der Kopfzeile.	The columns "Rolle" and "Bereich" are missing in the header line.
+Die Spalten „Titel“, „Abschnitt“, „System“ und „Stufe“ braucht der Katalog.	The catalogue needs the columns "Titel", "Abschnitt", "System" and "Stufe".
+Die Stufe	The level
+Die Stufe fehlt (z. B. Lesen, Benutzer).	The level is missing (e.g. read, user).
+Die Tabelle enthält nur Buchstaben, Ziffern und _.	The table contains only letters, digits and _.
+Die technische Bezeichnung	The technical name
+Die Verbindung ist nicht verschlüsselt. Für den Echtbetrieb bitte HTTPS einrichten (deploy/compose.yaml mit Caddy).	The connection is not encrypted. Please set up HTTPS for production (deploy/compose.yaml with Caddy).
+Die Vertragsart	The contract type
+Die Vertretung beginnt frühestens heute und endet nicht vor dem Beginn.	The deputyship starts today at the earliest and does not end before it starts.
+Die Verwaltung ist aus diesem Netz nicht erreichbar.	Administration is not reachable from this network.
+Die Werte sind gültig.	The values are valid.
+Die Zeilen passen nicht zu den Spalten.	The rows do not match the columns.
+Dienst und Datenbank gehen {} Sekunden auseinander	Service and database differ by {} seconds
+Dienst und Datenbank stimmen überein	Service and database agree
+Dienstkonto	Service account
+Dienstkonto?	Service account?
+Diese Aktion passt nicht zu der Abweichung.	This action does not fit the deviation.
+Diese Aufgabe erledigen die Umsetzenden (oder der Agent).	This task is done by the fulfilling group (or the agent).
+Diese Aufgabe ist nicht mehr offen.	This task is no longer open.
+Diese Bezeichnung gibt es schon.	This label already exists.
+Diese Führungskraft gibt es nicht.	This manager does not exist.
+Diese Konten sollten gesperrt sein. Pakt hat beim Austritt eine Aufgabe „Konten sperren“ angelegt.	These accounts should be disabled. Pakt created a "disable accounts" task at the exit.
+Diese Person gibt es nicht, oder sie liegt in einem Bereich, den du nicht sehen darfst.	This person does not exist, or is in an area you are not allowed to see.
+Diese Person gibt es nicht.	This person does not exist.
+Diese Person ist schon mit einem anderen Konto verknüpft.	This person is already linked to another account.
+Diese Person kann den Eintrag nicht prüfen.	This person cannot review the entry.
+Diese Personalnummer gibt es schon.	This employee number already exists.
+Diese Rechte gibt es im Katalog nicht.	These permissions do not exist in the catalogue.
+Diese Regel gibt es schon.	This rule already exists.
+Diese Rezertifizierung ist abgeschlossen.	This recertification is closed.
+Diese Rezertifizierung ist schon abgeschlossen.	This recertification is already closed.
+Diese Rolle gibt es nicht.	This role does not exist.
+diese Sitzung	this session
+Diese Zusatzstufe ist dort schon vergeben.	This additional level is already granted there.
+Diese Änderung ist nicht mehr offen.	This change is no longer open.
+Diesen Antrag kannst du nicht entscheiden.	You cannot decide this request.
+Diesen Benutzernamen gibt es schon.	This username already exists.
+Diesen Eintrag prüft die zugewiesene Person.	This entry is reviewed by the assigned person.
+Diesen Sponsor gibt es nicht.	This sponsor does not exist.
+Dieser Abschnitt ist nicht im Programm gespeichert.	This section is not stored in the program.
+Dieser Agent darf nur lesen.	This agent may only read.
+Dieser Agent gilt nicht aus diesem Netz.	This agent is not valid from this network.
+Dieser API-Schlüssel darf nur lesen.	This API key may only read.
+Dieser API-Schlüssel gilt nicht aus diesem Netz.	This API key is not valid from this network.
+Dieser Browser kann hier keine Passkeys (nur über HTTPS).	This browser cannot use passkeys here (HTTPS only).
+Dieser Eintrag ist schon entschieden.	This entry has already been decided.
+Dieser Passkey ist schon eingerichtet.	This passkey is already set up.
+Dieser Schritt ändert Zugänge oder Sicherheitseinstellungen. Bitte bestätige, dass du es bist; danach geht es von selbst weiter.	This step changes access or security settings. Please confirm it is you; it then continues by itself.
+Dieses Konto gibt es nicht oder es ist gesperrt.	This account does not exist or is locked.
+Dieses Konto meldet sich mit Microsoft an. Bitte „Mit Microsoft anmelden“ wählen.	This account signs in with Microsoft. Please choose "Sign in with Microsoft".
+Dieses Recht gibt es im Katalog nicht.	This permission does not exist in the catalogue.
+Dieses Recht ist stillgelegt und wird nicht mehr vergeben.	This permission is retired and no longer granted.
+Dieses Recht ist stillgelegt.	This permission is retired.
+Dieses Recht kommt aus der Rolle {}. Entziehe die Rolle oder ändere sie.	This permission comes from the role {}. Remove the role or change it.
+direkt	direct
+Direkt erteilt	Granted directly
+Direkt gesetzt	Set directly
+direkt gesetzt	set directly
+direkt in der ACL	directly in the ACL
+direkt und unbefristet	direct and unlimited
+direkt vergeben	granted directly
+Direkt vergebene Rechte und von Hand zugeordnete Rollen werden regelmäßig bestätigt oder entzogen. Rechte aus Regeln prüft der Owner über die Rolle.	Directly granted permissions and manually assigned roles are regularly confirmed or revoked. Permissions from rules are reviewed by the owner via the role.
+direkt von {}	directly by {}
+Direkt ändern darf nur, wer hier „Verwalten“ hat. Stelle stattdessen einen Antrag.	Only someone with "manage" here may change directly. Submit a request instead.
+DNS-Eintrag für die Adresse anlegen	Create a DNS record for the address
+Do	Thu
+Doch behalten	Keep after all
+Doch den Code aus der App nutzen	Use the app code after all
+du	you
+Du darfst hier Rechte und Rollen beantragen, Stammdaten pflegen und Austritte planen.	You may request permissions and roles here, maintain master data and plan exits.
+Du darfst hier Rechte und Rollen direkt ändern und Anträge genehmigen.	You may change permissions and roles directly here and approve requests.
+Du darfst in diesem Bereich keine Anträge stellen.	You may not submit requests in this area.
+Du hast schon freigegeben. Die nächste Freigabe kommt von jemand anderem.	You have already approved. The next approval comes from someone else.
+Du kannst hier nur lesen.	You can only read here.
+Du vertrittst {} vom {} bis {}	You are deputy for {} from {} to {}
+Dunkel	Dark
+Dunkel anzeigen	Dark mode
+E-Mail	Email
+E-Mail (für Benachrichtigungen)	Email (for notifications)
+E-Mail (leer = von der Person)	Email (empty = from the person)
+E-Mail (optional)	Email (optional)
+E-Mail-Adresse	Email address
+E-Mail-Adresse fehlt oder sieht nicht gültig aus.	Email address missing or does not look valid.
+E-Mails verschicken	Send emails
+Eigene Anträge bestätigt ein anderer Administrator (Vier-Augen-Prinzip).	Your own requests are confirmed by another administrator (four-eyes principle).
+Eigene Anträge entscheidet jemand anderes (Vier-Augen-Prinzip).	Your own requests are decided by someone else (four-eyes principle).
+Eigene Rolle ohne Superuser und BYPASSRLS (tools/postgres-init.sh)	Dedicated role without superuser and BYPASSRLS (tools/postgres-init.sh)
+Eigenes Konto mit zweitem Faktor	Own account with second factor
+Eigenes Passwort zusätzlich zulassen	Also allow own password
+Ein Antrag durchläuft eine Freigabekette: Verwalten im Bereich, je nach Recht Vorgesetzte und Owner, bei hohem Risiko eine zweite Person. Über eigene Anträge entscheidet immer jemand anderes.	A request goes through an approval chain: manage in the area, depending on the permission managers and owners, a second person for high risk. Your own requests are always decided by someone else.
+Ein Bereich kann nicht unter sich selbst hängen.	An area cannot be placed under itself.
+Ein Eintrag im Rechtekatalog, z. B. eine AD-Gruppe oder ein Ordner, mit Zielsystem, Risiko und Owner.	An entry in the permission catalogue, e.g. an AD group or a folder, with target system, risk and owner.
+Ein Recht gilt bis zu einem Datum und wird danach von selbst entzogen. Privilegierte Rechte gelten nur stundenweise.	A permission applies until a date and is revoked automatically afterwards. Privileged permissions only apply by the hour.
+Ein Sammelantrag enthält 1 bis 25 Rechte oder Rollen.	A bulk request contains 1 to 25 permissions or roles.
+Ein Skript im Firmennetz, das die Zielsysteme liest und auf Wunsch genehmigte Änderungen umsetzt. Pakt verbindet sich nie ins Firmennetz.	A script in the company network that reads the target systems and, if allowed, fulfils approved changes. Pakt never connects into the company network.
+Eine Auskunft erstellt, wer im Bereich „Verwalten“ oder „Datenschutz“ hat.	Subject access is created by whoever has "manage" or "data protection" in the area.
+Eine einzelne Aufgabe ohne die übrigen Seiten, z. B. nur Berichte, nur Rezertifizieren, Datenschutz oder Protokoll lesen.	A single task without the other pages, e.g. reports only, recertify only, data protection or read audit log.
+Eine Firma steht ganz oben und hat keinen übergeordneten Bereich.	A company is at the top and has no parent area.
+Eine Gruppe mit diesem Namen gibt es schon.	A group with this name already exists.
+Eine Rezertifizierung startet, wer im Bereich „Verwalten“ hat.	A recertification is started by whoever has "manage" in the area.
+Eine Rolle bündelt Rechte. Ihre Regel ordnet sie automatisch allen passenden Personen zu (Bereich, Abteilung, Funktion …).	A role bundles permissions. Its rule assigns it automatically to all matching people (area, department, function …).
+Eine Rolle bündelt Rechte. Mit einer Regel bekommt sie jede passende Person automatisch, z. B. alle aus der Abteilung Vertrieb. Der Owner bestätigt regelmäßig, dass Inhalt und Regel stimmen.	A role bundles permissions. With a rule every matching person gets it automatically, e.g. everyone in the sales department. The owner regularly confirms that content and rule are correct.
+Eine Rolle mit diesem Namen gibt es schon.	A role with this name already exists.
+Eine Rückgabe lässt sich nicht wieder öffnen. Gib die Sache bei Bedarf neu aus.	A return cannot be reopened. Issue the item again if needed.
+Eine Tochterfirma gehört unter eine Firma oder Tochterfirma.	A subsidiary belongs under a company or subsidiary.
+Eine Vertretung dauert höchstens drei Monate.	A deputyship lasts at most three months.
+Einen Agenten mit diesem Namen gibt es schon.	An agent with this name already exists.
+Einen Eintrag mit diesem Titel gibt es schon.	An entry with this title already exists.
+eingerichtet	set up
+Eingerichtet ist die Adresse {}. Bitte Pakt darüber öffnen, sonst funktionieren Passkeys, Links in E-Mails und Microsoft nicht (PAKT_BASE_URL).	The configured address is {}. Please open Pakt there, otherwise passkeys, links in emails and Microsoft will not work (PAKT_BASE_URL).
+eingerichtet {}	set up {}
+Eingerichtet. Ab jetzt fragt die Anmeldung nach dem Code.	Set up. From now on the sign-in asks for the code.
+Einmal am Tag hält Pakt Nummer und Hash des letzten Eintrags fest und gibt beides ans SIEM und auf Wunsch per Mail weiter. Mit einem solchen Anker lässt sich zeigen, dass auch niemand mit Datenbankzugriff das Protokoll umgeschrieben hat.	Once a day Pakt records number and hash of the latest entry and passes both to the SIEM and, if wanted, by email. Such an anchor shows that nobody with database access has rewritten the audit log either.
+Einmal laufen lassen: docker exec <backup> sh -c 'BACKUP_ONCE=1 sh /backup.sh'	Run once: docker exec <backup> sh -c 'BACKUP_ONCE=1 sh /backup.sh'
+Einmal-Code ausgeben	Issue one-time code
+Einmal-Code für „{}“, gültig bis {}:	One-time code for "{}", valid until {}:
+Einmalpasswort	One-time password
+Einmalpasswort für 	One-time password for 
+Einrichten	Set up
+Einrichtung	Setup
+Einrichtung ausblenden	Hide setup
+Einrichtung zu {} %	Setup {} % complete
+Einrichtungscode	Setup code
+Einschalten	Switch on
+Einstellungen	Settings
+Eintrag	Entry
+Eintrag angelegt.	Entry created.
+Eintrag bearbeiten	Edit entry
+Eintrag {} fehlt im Protokoll. Die Kette wurde gekürzt oder der Anker stammt aus einer anderen Installation.	Entry {} is missing from the audit log. The chain was truncated or the anchor comes from another installation.
+Eintrag {} ist nach dem Löschkonzept gelöscht (bis Eintrag {}, Stand {}). Bitte einen neueren Anker nehmen.	Entry {} was deleted under the retention concept (up to entry {}, as of {}). Please use a newer anchor.
+Eintrag {} trägt einen anderen Hash als im Anker. Das Protokoll wurde bis dahin verändert.	Entry {} carries a different hash than the anchor. The audit log was changed up to that point.
+Eintritt	Joining
+Eintritt fehlt.	Joining date missing.
+Eintritt, neueste zuerst	Joining, newest first
+Eintritte, Austritte, Wechsel	Joiners, leavers, changes
+Einträge der ACL ({})	ACL entries ({})
+Empfehlung	Recommendation
+Empfehlung: Als Administrator kannst du alles ändern. Ein zweiter Faktor schützt das Konto, falls das Passwort in falsche Hände gerät.	Recommendation: as administrator you can change everything. A second factor protects the account if the password falls into the wrong hands.
+Empfehlung: behalten	Recommendation: keep
+Empfehlung: entziehen	Recommendation: revoke
+Empfehlung: {}	Recommendation: {}
+Empfehlungen	Recommendations
+Empfehlungen übernehmen ({})	Apply recommendations ({})
+Empfehlungen übernommen: {} behalten, {} entzogen.	Recommendations applied: {} kept, {} revoked.
+Enddatum ändern	Change end date
+endet {}	ends {}
+Entfernen	Remove
+Entfernen beauftragt.	Removal requested.
+Entfernen ist geplant.	Removal is planned.
+Entfernen planen	Plan removal
+Entfernt alles, was die Beispieldaten angelegt haben, samt Anträgen und Rechten der Beispielpersonen. Echte Daten, das Protokoll und deine Einstellungen bleiben. Vorher am besten eine Datensicherung laufen lassen.	Removes everything the sample data created, including requests and permissions of the sample people. Real data, the audit log and your settings stay. Ideally run a backup first.
+Entfernt: {}.	Removed: {}.
+Enthält: {}	Contains: {}
+Entra ID über OpenID Connect	Entra ID via OpenID Connect
+Entra ID über OpenID Connect. Änderungen gelten erst, wenn ein zweiter Administrator bestätigt.	Entra ID via OpenID Connect. Changes only take effect once a second administrator confirms.
+Entscheiden darf, wer im Bereich der Person „Verwalten“ oder „Nur Rezertifizieren“ hat.	Whoever has "manage" or "recertify only" in the person's area may decide.
+Entscheidung	Decision
+entschieden	decided
+Entschieden (90 Tage)	Decided (90 days)
+Entschieden von	Decided by
+Entsperren	Unlock
+Entziehen	Revoke
+entziehen	revoke
+Entziehen empfohlen	Revoke recommended
+entzogen	revoked
+Entzogen und protokolliert.	Revoked and logged.
+Entzug anfragen	Request revocation
+Entzug beantragen	Request revocation
+Entzug beantragt.	Revocation requested.
+Entzug der Rolle „{}“ anfragen	Request removal of role "{}"
+Entzug von „{}“ anfragen	Request revocation of "{}"
+Ereignisse	Events
+Ereignisse filtern	Filter events
+erfolgreich {}	successful {}
+Erlaubte Netze	Allowed networks
+Erledigt	Done
+erledigt	done
+Erledigt von	Done by
+erledigt {}	done {}
+Erledigt.	Done.
+Erneuerung prüfen (Log von Caddy)	Check renewal (Caddy log)
+Erneut	Retry
+Erneut bestätigen	Confirm again
+Erneut umsetzen	Fulfil again
+Neue IT-Aufgabe angelegt.	New IT task created.
+Erratbare Passwörter	Guessable passwords
+Erst dann greift das Vier-Augen-Prinzip in der Verwaltung	Only then does the four-eyes principle apply in administration
+Erst wirksam, wenn die IT-Aufgabe erledigt ist	Only effective once the IT task is done
+Erst zurücknehmen	Take it back first
+Erstbefüllung aus Excel: Tabelle als „CSV UTF-8“ speichern, Datei wählen oder Inhalt einfügen, erst prüfen, dann übernehmen. Reihenfolge: Bereiche, dann Katalog, dann Rollen. Personen kommen über Personen → Import.	Initial load from Excel: save the sheet as "CSV UTF-8", choose the file or paste the content, check first, then apply. Order: areas, then catalogue, then roles. People come in via People → Import.
+Erteilen	Grant
+Erzeugt keine neuen Punkte mehr	Creates no new items
+Erzeugt wieder Punkte	Creates items again
+Es fehlt	Waiting for
+Es fehlt: {}	Missing: {}
+Es gibt niemanden sonst, der diesen Eintrag prüfen kann. Bitte entscheiden.	There is nobody else who can review this entry. Please decide.
+Es gibt nur einen aktiven Administrator: Änderungen gelten deshalb sofort (protokolliert). Mit einem zweiten Administrator greift das Vier-Augen-Prinzip.	There is only one active administrator: changes therefore apply immediately (logged). With a second administrator the four-eyes principle applies.
+Es gibt schon {} eigene Ansichten. Bitte zuerst eine löschen.	There are already {} views of your own. Please delete one first.
+Es ist kein Austritt geplant.	No exit is planned.
+Es muss mindestens ein aktiver Administrator bleiben.	At least one active administrator must remain.
+Es sind schon zehn Passkeys eingerichtet. Bitte zuerst einen entfernen.	Ten passkeys are already set up. Please remove one first.
+eskaliert	escalated
+Eskaliert wird nach der Erinnerung: bitte mehr Tage angeben.	Escalation comes after the reminder: please enter more days.
+Exportiert wird als csv oder xlsx.	Export is as csv or xlsx.
+Extern	External
+Externe brauchen ein Austritts- bzw. Vertragsende.	Externals need an exit or contract end date.
+Externe brauchen ein Enddatum (höchstens ein Jahr).	Externals need an end date (at most one year).
+Externe brauchen ein Enddatum. Bitte zuerst unter „Austritt“ eines setzen.	Externals need an end date. Please set one under "Exit" first.
+Externe brauchen einen Sponsor, der den Zugang verantwortet.	Externals need a sponsor who is responsible for the access.
+Externe haben immer ein Enddatum. Verlängere es stattdessen.	Externals always have an end date. Extend it instead.
+Externe und technische Konten brauchen einen Sponsor.	External and technical accounts need a sponsor.
+Externer Zugang endet	External access ends
+Fast bereit: Bitte die Hinweise durchgehen.	Almost ready: please go through the hints.
+Feed nicht erreichbar	feed unreachable
+Fehler	Error
+Fehler in der letzten Stunde: {}	errors in the last hour: {}
+Fehlgeschlagen	Failed
+fehlgeschlagen	failed
+fehlgeschlagen {}: {}	failed {}: {}
+fehlt	missing
+fehlt auf: {}	missing on: {}
+fehlt bei {} von {} Administratoren	missing for {} of {} administrators
+fehlt in {}	missing in {}
+Fertig	Done
+Filter	Filter
+Filter zurücksetzen	Reset filters
+Filtern …	Filter …
+Firma	Company
+Firma und Bereiche anlegen	Create company and areas
+Firma und Konto	Company and account
+Firma, Tochterfirma oder Abteilung im Baum. Personen gehören zu genau einem Bereich; Stufen gelten für den Bereich und alles darunter.	Company, subsidiary or department in the tree. People belong to exactly one area; levels apply to the area and everything below.
+Firma, Tochterfirmen und Bereiche; aus dem AD oder von Hand	Company, subsidiaries and areas; from AD or by hand
+Folgt im nächsten Schritt	Follows in the next step
+Fortschritt der Einrichtung	Setup progress
+Fortschritt der Rezertifizierung	Recertification progress
+Fortsetzen	Resume
+Fr	Fri
+Freigabe gespeichert. Es fehlt: {}.	Approval saved. Still missing: {}.
+Freigabe: {}	Approval: {}
+Freigabekette	Approval chain
+Freigabekette (leer = Standard: Verwalten im Bereich, Owner falls gesetzt, bei hohem Risiko eine zweite Person)	Approval chain (empty = default: manage in the area, owner if set, a second person for high risk)
+Freigaben	Approvals
+freigegeben von {}	approved by {}
+freiwillig	optional
+Frist in Tagen	Deadline in days
+Fristen	Retention periods
+Fristen gespeichert.	Retention periods saved.
+Funktion	Function
+Funktionstrennung	Segregation of duties
+Funktionstrennung ({})	Segregation of duties ({})
+Funktionstrennung bewusst übergehen	Deliberately override segregation of duties
+Funktionstrennung innerhalb des Antrags: {}.	Segregation of duties within the request: {}.
+Funktionstrennung: bitte im Inspektor bewusst als Ausnahme genehmigen.	Segregation of duties: please approve deliberately as an exception in the inspector.
+Funktionstrennung: Diese Rechte soll niemand zugleich haben. Was soll bleiben?	Segregation of duties: nobody should hold these permissions at the same time. Which should stay?
+Funktionstrennung: {}	Segregation of duties: {}
+„{}“ und „{}“: {}	"{}" and "{}": {}
+„{}“ und „{}“	"{}" and "{}"
+Funktionstrennung: {}. Diese Rechte gehören nicht in eine Rolle.	Segregation of duties: {}. These permissions do not belong in one role.
+Funktionstrennung: {}. Genehmigen geht nur als bewusste Ausnahme; sie wird bei der nächsten Rezertifizierung geprüft.	Segregation of duties: {}. Approval is only possible as a deliberate exception; it is reviewed at the next recertification.
+Funktionstrennung: {}. Nur mit ausdrücklicher Bestätigung als Ausnahme möglich.	Segregation of duties: {}. Only possible as an explicitly confirmed exception.
+Fällig	Due
+Fällig (Tage relativ zum Stichtag, −3 = vorher)	Due (days relative to the key date, −3 = before)
+Fällig am	Due on
+fällig {}	due {}
+Fälligkeit: höchstens 90 Tage vor oder nach dem Stichtag.	Due date: at most 90 days before or after the key date.
+Führungskraft	Manager
+Führungskraft als Text (ohne Person)	Manager as text (without person)
+für alle	for everyone
+Für alle offen: {}	Open to everyone: {}
+Für andere Systeme (Personalsoftware, Service-Desk, Skripte). Ein Schlüssel handelt mit den Stufen seines Kontos, nur lesend oder auch schreibend; Verwaltung und das eigene Konto gehen nie über Schlüssel. Am besten ein eigenes Konto je System anlegen. Anleitung: docs/de/api.md.	For other systems (HR software, service desk, scripts). A key acts with the levels of its account, read-only or also writing; administration and the own account never work via keys. Best create a separate account per system. Guide: docs/api.md.
+Für Anträge braucht es die Stufe „Anfragen“ in einem Bereich.	Requests need the "Request" level in an area.
+Für Benachrichtigungen, Erinnerungen und Eskalationen	For notifications, reminders and escalations
+Für Benachrichtigungen, Erinnerungen und Eskalationen. Ohne Mailserver erscheinen sie nur in Pakt.	For notifications, reminders and escalations. Without a mail server they only appear in Pakt.
+Für dein Konto gilt: nur Passkey. Codes aus der App und Wiederherstellungscodes sind abgeschaltet.	Your account requires: passkey only. App codes and recovery codes are switched off.
+Für dein Konto ist der zweite Faktor Pflicht oder gewünscht. Das dauert eine Minute.	The second factor is required or recommended for your account. It takes a minute.
+Für dein Konto ist der zweite Faktor Pflicht. Bitte jetzt einrichten.	The second factor is required for your account. Please set it up now.
+Für deine Reihe gibt es das Sicherheitsupdate {}: deploy/update.sh {}	There is security update {} for your series: deploy/update.sh {}
+Für diese Gruppe gilt jetzt: nur Passkey.	This group now requires: passkey only.
+Für diese Seite gibt es keine Ansichten.	There are no views for this page.
+Bitte zur Bestätigung einmal abmelden und neu mit Microsoft anmelden; danach geht dieser Schritt zehn Minuten lang ohne Rückfrage. Mit einem Passkey oder der Authenticator-App bestätigst du künftig direkt.	To confirm, please sign out once and sign in again with Microsoft; for the next ten minutes this step then works without asking. With a passkey or authenticator app you can confirm directly in future.
+Für dieses Konto ist kein Passkey eingerichtet.	No passkey is set up for this account.
+Für dieses Recht läuft schon eine Umsetzungsaufgabe.	A fulfilment task for this permission is already running.
+Für dieses Ziel wartet schon eine Änderung auf Bestätigung.	A change for this target is already waiting for confirmation.
+Für einen neuen Server; der bisherige Schlüssel gilt, bis der Code eingelöst ist	For a new server; the current key stays valid until the code is redeemed
+Für Exchange: postfach@domain:FullAccess, :SendAs oder :SendOnBehalf.	For Exchange: mailbox@domain:FullAccess, :SendAs or :SendOnBehalf.
+Für mich	For me
+Für wen	For whom
+Gedeckt	Covered
+gedeckt	covered
+geerbt	inherited
+Gehe zu {}	Go to {}
+Geheimer Clientschlüssel	Client secret
+Gehört zu	Belongs to
+Geklärt (90 Tage)	Resolved (90 days)
+Gelöscht.	Deleted.
+Gelöscht. Schon erzeugte Punkte bleiben.	Deleted. Items already created remain.
+Genehmigen	Approve
+Genehmigen 	Approve 
+Genehmigen (a)	Approve (a)
+Genehmigen: {}	Approve: {}
+genehmigt	approved
+Genehmigt und umgesetzt: {} für {}.	Approved and fulfilled: {} for {}.
+Genehmigte Änderungen werden hier zur IT-Aufgabe: für eine Kontogruppe in Pakt, als Ticket oder automatisch über den Agenten. Ein Recht gilt erst, wenn seine IT-Aufgabe erledigt ist.	Approved changes become IT tasks here: for an account group in Pakt, as a ticket or automatically via the agent. A permission only applies once its IT task is done.
+Genehmigte Änderungen, die deine Gruppe im Zielsystem umsetzt.	Approved changes your group fulfils in the target system.
+Geplant	Planned
+geplant	planned
+Geplante Aufgabe auf dem Windows-Server prüfen	Check the scheduled task on the Windows server
+Geprüft	Checked
+Geprüft {}.	Checked {}.
+gerade eben	just now
+Gerade wartet nichts auf dich. Neue Aufgaben erscheinen hier und bei der Glocke.	Nothing is waiting for you right now. New tasks appear here and at the bell.
+gering	low
+Gerät	Device
+Geräte, überall abmelden	Devices, sign out everywhere
+Gespeichert und protokolliert.	Saved and logged.
+Gespeichert · {}.	Saved · {}.
+Gespeichert.	Saved.
+Gespeichert. In dieser Zeit ruhen die Rechte.	Saved. During this time the permissions are suspended.
+Gespeicherte Filter einer Liste. Geteilt sieht sie jeder mit den eigenen Rechten, die Daten selbst werden nicht geteilt.	Saved filters of a list. When shared, everyone sees them with their own permissions; the data itself is not shared.
+Gesperrt	Locked
+gesperrt	locked
+Gesperrt: Diese Installation pflegt die Einstellungen nur über Umgebungsvariablen (PAKT_SETTINGS_LOCKED).	Locked: this installation maintains settings only through environment variables (PAKT_SETTINGS_LOCKED).
+Gestellt	Submitted
+gestellt	submitted
+gestellt und entschieden	submitted and decided
+Gesundheitsprüfung	Health check
+Gewählt: Bereiche {}, Personen {}, Rechte {}	Selected: areas {}, people {}, permissions {}
+geändert	changed
+geöffnet unter {}, eingerichtet ist {}	opened at {}, configured is {}
+Gibt aus (Kontogruppe)	Issued by (account group)
+gibt aus: {}	issued by: {}
+Gilt für dein Konto, auf jedem Rechner. „wie System“ folgt der Einstellung von Windows oder macOS. Oben rechts schaltet Sonne bzw. Mond schnell um.	Applies to your account, on every computer. "Like system" follows the Windows or macOS setting. Sun or moon at the top right switches quickly.
+Groß ansehen (v)	Enlarge (v)
+Grund	Reason
+Grund: {}	Reason: {}
+Grundlage	Basis
+Grundlage ist die letzte Momentaufnahme des Agenten. Auswählen, prüfen, übernehmen; am AD selbst ändert sich nichts. Bestehende Bereiche, Personen und Rechte bleiben, doppelt wird nichts angelegt.	Based on the agent's latest snapshot. Select, check, adopt; AD itself is not changed. Existing areas, people and permissions stay, nothing is created twice.
+Grundlage ist die Nutzung der Gruppe, wenn der Agent sie meldet, sonst die letzte Anmeldung im Zielsystem. Rechte aus Rollen prüft man über die Rolle.	Based on the group's usage if the agent reports it, otherwise the last sign-in in the target system. Permissions from roles are checked via the role.
+Grundlage ist die Nutzung im Zielsystem aus dem Abgleich.	Based on usage in the target system from reconciliation.
+Gruppe {}	Group {}
+Gruppe: {}	Group: {}
+Gruppen	Groups
+Gruppen als Rechte ({})	Groups as permissions ({})
+Gruppen aus dem AD als Rechte übernehmen oder importieren	Adopt AD groups as permissions or import
+gültig, Ablauf nicht lesbar	valid, expiry not readable
+gültig, noch {} Tage	valid, {} days left
+Gültigkeit	Validity
+Gültigkeit: 1 bis 730 Tage oder unbegrenzt.	Validity: 1 to 730 days or unlimited.
+halbjährlich	half-yearly
+Handarbeit	Manual work
+Hash (64 Zeichen)	Hash (64 characters)
+hat die Person ({})	the person has it ({})
+Hauptschlüssel	Master key
+Hell	Light
+Hell anzeigen	Light mode
+Herkunft	Source
+heute	today
+Hilfe und Begriffe	Help and terms
+Hilfe und Begriffe (?)	Help and terms (?)
+Hinter Caddy PAKT_TRUST_PROXY=1 setzen	Set PAKT_TRUST_PROXY=1 behind Caddy
+hinterlegt (leer lassen = unverändert)	stored (leave empty = unchanged)
+Hinweis	Note
+Hinweise auf neue Versionen: PAKT_UPDATE_FEED auf die Adresse des Update-Feeds setzen (update.json aus dem Release). Es geht nur die Versionsnummer hinaus.	Notices about new versions: set PAKT_UPDATE_FEED to the address of the update feed (update.json from the release). Only the version number is sent.
+Hinzufügen	Add
+hoch	high
+Hohes Risiko	High risk
+Höchstdauer (Tage)	Maximum duration (days)
+Höchstdauer in Tagen (leer = unbegrenzt)	Maximum duration in days (empty = unlimited)
+Höchstens 50 Netze.	At most 50 networks.
+Höchstens 5000 Personen je Import.	At most 5000 people per import.
+höchstens Stunden (1–72)	at most hours (1–72)
+Höchstens {} Personen auf einmal.	At most {} people at once.
+höchstens {} Tage	at most {} days
+Höchstens {} Zeilen je Import.	At most {} lines per import.
+höchstes Risiko zuerst	highest risk first
+Im Bereich gibt es nichts zu prüfen: keine direkt vergebenen Rechte und keine von Hand zugeordneten Rollen.	There is nothing to review in the area: no directly granted permissions and no manually assigned roles.
+Im bisherigen Bereich fehlt dir „Anfragen“.	You lack "request" in the previous area.
+im Datenordner liegt noch {}	the data folder still contains {}
+Im Katalog: {}	In the catalogue: {}
+Im neuen Bereich fehlt dir die Stufe „Anfragen“.	You lack the "request" level in the new area.
+im Programm gepflegt	maintained in the program
+Im Protokoll suchen	Search the audit log
+Im Team	In the team
+im Team üblich	usual in the team
+im Warenkorb	in the cart
+im Zielsystem, aber nicht in Pakt	in the target system but not in Pakt
+Import	Import
+Import aus der Personalabteilung	Import from HR
+in Arbeit	in progress
+In den nächsten 30 Tagen läuft nichts ab.	Nothing expires in the next 30 days.
+In den Warenkorb	Add to cart
+In diesen Bereich verschieben darf, wer dort „Verwalten“ hat.	Whoever has "manage" there may move people into this area.
+in Pakt wirksam, fehlt im Zielsystem	effective in Pakt, missing in the target system
+in Pakt wirksam, fehlt in Exchange	effective in Pakt, missing in Exchange
+In Pakt übernommen.	Adopted into Pakt.
+In Rolle	Into role
+In Rolle aufnehmen	Add to role
+In {} aufnehmen	Add to {}
+in {} Tagen	in {} days
+Inhalt (oder hier einfügen)	Content (or paste here)
+Inhalt und Mitglieder	Content and members
+Inhalt und Regel sind richtig (Rezertifizierung der Rolle)	Content and rule are correct (role recertification)
+Inspektor	Inspector
+Installationspaket herunterladen	Download installation package
+Installiert	Installed
+Ist bei einer Gruppe „2FA Pflicht“ gesetzt, müssen alle Mitglieder die Zwei-Faktor-Anmeldung nutzen. Wer sie noch nicht hat, wird beim nächsten Klick zur Einrichtung geschickt.	If a group has "2FA required", all members must use two-factor sign-in. Anyone who has not set it up yet is sent to setup on their next click.
+Ist gerade nicht ausgegeben	Not issued right now
+Ist ohne Soll: im Zielsystem, aber nicht in Pakt. Soll ohne Ist: in Pakt wirksam, im Zielsystem fehlt es. Dazu Auffälligkeiten in Ordnerrechten. Laufende Aufgaben gelten nicht als Abweichung.	Actual without target: in the target system but not in Pakt. Target without actual: effective in Pakt but missing in the target system. Plus anomalies in folder permissions. Running tasks do not count as deviations.
+ja	yes
+Je Bereich	Per area
+Je Recht	Per permission
+jede Lieferung des Agenten ersetzt die vorige	each delivery from the agent replaces the previous one
+Jede Person gehört zu einem Bereich. Auf ihrer Seite stehen Rechte und Rollen mit der „Warum?“-Kette. Was du hier tun darfst, hängt von deiner Stufe im Bereich ab: Sehen, Anfragen oder Verwalten.	Every person belongs to an area. Their page shows permissions and roles with the "Why?" chain. What you may do here depends on your level in the area: view, request or manage.
+Hier landen genehmigte Änderungen, die jemand im Zielsystem umsetzen muss: in Pakt, als Ticket oder automatisch über den Agenten. Ein Recht gilt erst, wenn seine IT-Aufgabe erledigt ist.	Approved changes that someone has to carry out in the target system end up here: in Pakt, as a ticket or automatically via the agent. A permission only applies once its IT task is done.
+Jeder Eintrag trägt den Hash seines Vorgängers. Der tägliche Anker liegt außerhalb von Pakt und macht spätere Änderungen sichtbar.	Every entry carries the hash of its predecessor. The daily anchor lies outside Pakt and makes later changes visible.
+jederzeit	any time
+jeher	ever
+Jetzt prüfen	Check now
+Jira erreichbar, Projekt {} gefunden.	Jira reachable, project {} found.
+Jira, Zammad, ServiceNow oder OTRS	Jira, Zammad, ServiceNow or OTRS
+jährlich	yearly
+Kacheln	Tiles
+Kanal	Channel
+Kanal gewechselt.	Channel changed.
+Kann wieder ausgegeben werden	Can be issued again
+Kanäle: stabil oder Vorschau.	Channels: stable or preview.
+Katalog	Catalogue
+Rechte und Rollen durchsuchen	Search permissions and roles
+Kein Administrator mehr	No longer administrator
+kein Agent eingerichtet, kein Abgleich mit den Zielsystemen	no agent set up, no reconciliation with the target systems
+kein aktives Konto nutzt noch sein Startpasswort	no active account still uses its initial password
+Kein Antrag gewählt.	No request selected.
+Kein Austritt geplant.	No exit planned.
+kein Konto bekannt	no account known
+Kein Konto zugeordnet oder noch kein Abgleich.	No account matched or no reconciliation yet.
+kein Lauf	no run
+kein Paket gefunden (PAKT_AGENT_DIR)	no package found (PAKT_AGENT_DIR)
+Kein Personenkonto, z. B. Dienst- oder Testkonto	Not a personal account, e.g. service or test account
+kein Update-Feed	no update feed
+kein Update-Feed eingerichtet	no update feed set up
+kein Vergleich möglich	no comparison possible
+kein Webhook hinterlegt	no webhook stored
+kein Zertifikat	no certificate
+kein Zugriff	no access
+Kein Zugriff auf die App? Wiederherstellungscode nutzen	No access to the app? Use a recovery code
+keine	none
+keine Agenten eingerichtet	no agents set up
+Keine Anträge. Neue entstehen auf der Seite einer Person über „Recht beantragen“ oder „Rolle beantragen“.	No requests. New ones are created on a person's page via "Request permission" or "Request role".
+Keine Ausstattung erfasst. Mit „Neu“ legst du Schlüssel, Karten und Geräte an und gibst sie danach aus.	No equipment recorded. With "New" you add keys, cards and devices and then issue them.
+Keine Benachrichtigungen.	No notifications.
+Keine Bereiche	No areas
+keine Datei mit Zugängen im Datenordner	no file with credentials in the data folder
+Keine Einträge.	No entries.
+Keine einzelnen Konten mit Zugriff.	No individual accounts with access.
+Keine Ereignisse.	No events.
+keine Fehler in der letzten Stunde	no errors in the last hour
+keine laufende	none running
+Keine neuen Rezertifizierungen starten	Do not start new recertifications
+Keine offenen Abweichungen.	No open deviations.
+Keine offenen Anträge für diese Variablen.	No open requests for these variables.
+Keine offenen Anträge.	No open requests.
+Keine offenen Punkte.	No open items.
+Keine Ordner. Der Agent meldet sie, wenn Dateiserver in seiner Konfiguration stehen.	No folders. The agent reports them when file servers are listed in its configuration.
+Keine OUs gemeldet. Der Agent liefert sie ab Version 1.2.	No OUs reported. The agent delivers them from version 1.2.
+Keine Person hat zwei unvereinbare Rechte.	Nobody holds two incompatible permissions.
+keine Person, keine E-Mail	no person, no email
+Keine Punkte. Sie entstehen, wenn ein Eintritt bevorsteht oder ein Austritt geplant ist.	No items. They are created when someone is about to join or an exit is planned.
+Keine Rechte eingetragen.	No permissions recorded.
+Keine Rechte mit hohem Risiko vergeben.	No high-risk permissions granted.
+Keine Rechte, keine Kette.	No permissions, no chain.
+keine Regel, nur von Hand oder per Antrag	no rule, only manually or by request
+Keine Rollen gefunden.	No roles found.
+Keine Rollen.	No roles.
+Keine Sicherungen gefunden. Eingerichtet wird die Sicherung mit dem Container „backup“ und PAKT_BACKUP_DIR (docs/de/operations.md).	No backups found. Backups are set up with the "backup" container and PAKT_BACKUP_DIR (docs/operations.md).
+Keine Treffer.	No results.
+Keine Verbindung zum Server.	No connection to the server.
+Keine Zwei-Faktor-Anmeldung eingerichtet	No two-factor sign-in set up
+Keine.	None.
+keiner	none
+keines bei Administratoren	none for administrators
+Kette	Chain
+Klären	Clarify
+Klären kann, wer hier „Verwalten“ hat.	Whoever has "manage" here can clarify.
+kommt mit einer Rolle aus dem Warenkorb	comes with a role from the cart
+Konten	Accounts
+Konten als Personen ({})	Accounts as people ({})
+Konten beim ersten Mal über die E-Mail-Adresse verknüpfen	Link accounts by email address the first time
+Konten im Abgleich	Accounts in reconciliation
+Konten in den Zielsystemen	Accounts in the target systems
+Konten in Pakt	Accounts in Pakt
+Konten mit Zugriff	Accounts with access
+Konten ohne Person ({})	Accounts without person ({})
+Konten sperren (Austritt)	Disable accounts (exit)
+Konten, Kontogruppen mit 2FA- oder Passkey-Pflicht, Bereiche, Rechtekatalog, Anbindungen und Betrieb. Kritische Schritte fragen noch einmal nach, manche bestätigt ein zweiter Administrator.	Accounts, account groups with 2FA or passkey requirement, areas, permission catalogue, connectors and operations. Critical steps ask again, some are confirmed by a second administrator.
+Konten: {}	Accounts: {}
+Konto	Account
+Konto absichern	Secure your account
+Konto anlegen und weiter	Create account and continue
+Konto entsperrt.	Account unlocked.
+Konto gesperrt, Sitzungen beendet.	Account locked, sessions ended.
+Konto hinzufügen	Add account
+Konto hinzufügen …	Add account …
+Konto oder Gruppe …	Account or group …
+Konto ohne Person in Pakt ist Mitglied	Account without person in Pakt is a member
+Konto wählen	Choose account
+Konto {}	Account {}
+Konto …	Account …
+Konto: {}	Account: {}
+Kontogruppe angelegt.	Account group created.
+Kontogruppe entfernen; ihre Zuweisungen in Bereichen entfallen	Remove account group; its assignments in areas are dropped
+Kontogruppe gelöscht.	Account group deleted.
+Kontogruppe „{}“: 2FA-Pflicht abschalten	Account group "{}": switch off 2FA requirement
+Kontogruppe „{}“: Passkey-Pflicht abschalten (2FA bleibt Pflicht)	Account group "{}": switch off passkey requirement (2FA stays required)
+Kontogruppen	Account groups
+Kopie der Sicherung	Backup copy
+Kosten	Costs
+Kosten je Monat	Monthly costs
+Kosten je Monat in € (z. B. Lizenz, leer = keine)	Monthly cost in € (e.g. licence, empty = none)
+Kosten je Monat zwischen 0 und 100.000 €.	Monthly cost between 0 and 100,000 €.
+Kosten „{}“ sind keine Zahl.	Cost "{}" is not a number.
+Kostenstelle	Cost centre
+Kurzname	Short name
+Laufende Prüfungen mit Einträgen, die du entscheiden sollst.	Running reviews with entries you should decide.
+Lesen	Read
+lesen und schreiben	read and write
+letzte 24 Stunden	last 24 hours
+letzte 30 Tage	last 30 days
+letzte 7 Tage	last 7 days
+letzte 90 Tage	last 90 days
+Letzte Anmeldung	Last sign-in
+letzte Anmeldung {}	last sign-in {}
+letzte Sicherung {} – älter als 26 Stunden	last backup {} – older than 26 hours
+Letzte {} Tage	Last {} days
+Letzter Arbeitstag	Last working day
+letzter Lauf fehlgeschlagen ({}): {}	last run failed ({}): {}
+letzter Lauf {} – überfällig	last run {} – overdue
+Lieferungen und Aufgaben werden abgewiesen	Deliveries and tasks are rejected
+Liest AD, Entra ID, Dateiserver und Exchange; Anmeldung mit Einmal-Code	Reads AD, Entra ID, file servers and Exchange; enrolment with one-time code
+liest nur	read only
+Links in E-Mails, Passkeys und die Anmeldung mit Microsoft brauchen die eingerichtete Adresse (PAKT_BASE_URL)	Links in emails, passkeys and sign-in with Microsoft need the configured address (PAKT_BASE_URL)
+Log des Dienstes ansehen	Look at the service log
+Lädt …	Loading …
+länger als eine Stunde still: {}	silent for more than an hour: {}
+Länger als {} Tage ungenutzt ({})	Unused for more than {} days ({})
+Läufe der Anbindungen	Connector runs
+läuft ab	expires
+Läuft in 30 Tagen ab	Expires in 30 days
+läuft in {} Tagen ab	expires in {} days
+Läuft, aber nicht alles ist eingerichtet oder aktuell.	Running, but not everything is set up or current.
+Löschen	Delete
+Löschfristen: Personen {} Monate nach Austritt, Protokoll {} Monate, Benachrichtigungen {} Monate	Retention periods: people {} months after exit, audit log {} months, notifications {} months
+Löschkonzept	Retention concept
+lückenlos	unbroken
+Mailserver	Mail server
+Mandant erreichbar, {} Schlüssel veröffentlicht.	Tenant reachable, {} keys published.
+Mandanten-ID (Tenant) oder Aussteller	Tenant ID or issuer
+Max	Max
+Mehrere Werte mit Komma trennen (gilt dann einer davon). Leer heißt egal. Alle ausgefüllten Merkmale müssen passen.	Separate several values with commas (any one of them matches). Empty means any. All filled-in attributes must match.
+Mein Konto	My account
+Meine	Mine
+Meine Aufgaben	My tasks
+meldet sich	reporting
+Mi	Wed
+Microsoft verknüpft	Microsoft linked
+Microsoft-Verknüpfung lösen	Unlink Microsoft
+Migrationen erneut ausführen (server migrate-only)	Run migrations again (server migrate-only)
+Migrationen mit eigener Rolle (PAKT_MIGRATION_URL)	Migrations with their own role (PAKT_MIGRATION_URL)
+Mindestens eine Prüfung schlägt fehl. Administratoren bekommen dazu einmal am Tag eine Benachrichtigung.	At least one check fails. Administrators get a notification about it once a day.
+mit age verschlüsselt, der Schlüssel zum Entschlüsseln liegt nicht auf dem Server	encrypted with age, the decryption key is not on the server
+Mit Anker prüfen	Check against anchor
+Mit Datum geplant entzieht das System am Folgetag alle Rechte. Sofort austragen darf nur, wer hier „Verwalten“ hat.	With a planned date, the system revokes all permissions the following day. Only someone with "manage" here may remove immediately.
+Mit deinem Konto für die Rechteverwaltung.	With your account for access management.
+Mit einem Anker aus SIEM oder Mail eingrenzen (Berichte → Protokoll)	Narrow down with an anchor from SIEM or email (Reports → Audit log)
+Mit einer Person verknüpfen, E-Mail für Benachrichtigungen	Link to a person, email for notifications
+mit Einmal-Code anmelden (empfohlen)	enrol with one-time code (recommended)
+Mit Erledigten	Including done
+mit Erledigten (90 Tage)	including done (90 days)
+Mit Microsoft anmelden	Sign in with Microsoft
+Mit Passkey anmelden	Sign in with passkey
+Mit Passkey bestätigen	Confirm with passkey
+mit Regel	with rule
+Mitarbeitende	Employees
+Mitglied entfernt.	Member removed.
+Mitglied hinzugefügt.	Member added.
+Mitglieder	Members
+mittel	medium
+Mo	Mon
+Momentaufnahmen	Snapshots
+morgen	tomorrow
+Nach dem Notieren löschen	Delete after noting them down
+Nach dem Passwort fragt Pakt einen Code aus der Authenticator-App oder einen Passkey ab.	After the password, Pakt asks for a code from the authenticator app or a passkey.
+nach einem Tag gelöscht	deleted after one day
+nach {} Monaten gelöscht	deleted after {} months
+nach {} Monaten monatsweise gelöscht, die Kette bleibt ab dem Anker prüfbar	deleted monthly after {} months, the chain stays verifiable from the anchor
+Nachricht im Kanal veröffentlicht.	Message posted in the channel.
+Nachweise für Audits: Funktionstrennung, ablaufende Rechte, Rezertifizierungen, Kosten, das Protokoll mit Hash-Kette und der Prüfbericht als PDF.	Evidence for audits: segregation of duties, expiring permissions, recertifications, costs, the audit log with hash chain and the audit report as PDF.
+Nachweise für ISO 27001, NIS2 und Rezertifizierungen auf Knopfdruck.	Evidence for ISO 27001, NIS2 and recertifications at the push of a button.
+Name	Name
+Name der Ansicht	Name of the view
+Name des Agenten	Agent name
+Name des Bereichs	Name of the area
+Name des Passkeys	Passkey name
+Name des Schlüssels	Key name
+Name, Bereich, Funktion, Personalnummer	Name, area, function, employee number
+Name, Regel, Owner und Freigabekette ändern; hier auch löschen	Change name, rule, owner and approval chain; delete here too
+Name, z. B. Agent srv-mgmt01	Name, e.g. agent srv-mgmt01
+Name, z. B. Austritte im Vertrieb	Name, e.g. leavers in sales
+Name, z. B. Laptop Büro	Name, e.g. office laptop
+Name, z. B. Personio	Name, e.g. Personio
+Navigation ein- oder ausklappen	Expand or collapse navigation
+nein	no
+Netze festlegen	Set networks
+Netze für „{}“ (leer = von überall):	Networks for "{}" (empty = from anywhere):
+Neu	New
+neu	new
+Neu angestoßen.	Triggered again.
+Neu in {}	New in {}
+Neu prüfen	Check again
+Neue Administratoren, entzogene Administratorrollen, das Abschalten der 2FA- oder Passkey-Pflicht und geänderte Löschfristen gelten erst, wenn ein zweiter Administrator bestätigt. Wer beantragt hat oder selbst betroffen ist, bestätigt nicht. Offene Änderungen verfallen nach 7 Tagen.	New administrators, revoked administrator roles, switching off the 2FA or passkey requirement and changed retention periods only apply once a second administrator confirms. Whoever requested it or is affected does not confirm. Open changes expire after 7 days.
+Neue Anträge und Eskalationen zusätzlich in einen Kanal. Den Webhook legt man in Teams über „Workflows“ an.	New requests and escalations also go to a channel. Create the webhook in Teams under "Workflows".
+Neue Aufgabe: im Zielsystem einrichten	New task: set up in target system
+Neue Kontogruppe	New account group
+Neue Person	New person
+Neue Rolle	New role
+neue Version verfügbar	new version available
+Neuer Eintrag	New entry
+Neuer Punkt	New item
+Neuer Schlüssel	New key
+Neues Konto	New account
+Neues Passwort (mind. 12 Zeichen)	New password (at least 12 characters)
+Neues Passwort erzeugen; es ist nur einmal sichtbar	Generate a new password; it is shown only once
+Neues Passwort wiederholen	Repeat new password
+Neueste	Latest
+neueste zuerst	newest first
+Nicht bestätigt, der Schritt wurde nicht ausgeführt.	Not confirmed, the step was not carried out.
+nicht eingerichtet	not set up
+nicht eingerichtet (PAKT_BACKUP_DIR fehlt)	not set up (PAKT_BACKUP_DIR missing)
+Nicht eingerichtet (freiwillig)	Not set up (optional)
+nicht eingerichtet (freiwillig)	not set up (optional)
+nicht eingerichtet, Benachrichtigungen erscheinen nur in Pakt	not set up, notifications only appear in Pakt
+Nicht eingerichtet, siehe Verwaltung → Einstellungen.	Not set up, see Administration → Settings.
+nicht erreichbar, {} Einträge im Rückstand: {}	unreachable, {} entries backlog: {}
+nicht erreichbar: {}	unreachable: {}
+Nicht für das eigene Konto	Not for your own account
+Nicht gefunden	Not found
+nicht im Katalog	not in catalogue
+Nicht im Katalog.	Not in the catalogue.
+nicht lesbar: {}	not readable: {}
+nicht mehr nötig	no longer needed
+nicht möglich	not possible
+nicht prüfbar: {}	cannot be checked: {}
+nicht signiert (tools/agent-sign.sh)	not signed (tools/agent-sign.sh)
+Nicht zurückgekommen; kurz notieren, was passiert ist	Not returned; briefly note what happened
+Nichts ausgegeben.	Nothing issued.
+Nichts gefunden.	Nothing found.
+Nichts gefunden. Suche oder Filter ändern.	Nothing found. Change the search or filters.
+Nichts geplant in deinen Bereichen.	Nothing planned in your areas.
+nichts geändert; ein Austritt wird nur über das Austrittsdatum gesetzt	nothing changed; an exit is only set via the exit date
+nichts offen	nothing open
+Nichts umzusetzen. Sobald ein Antrag genehmigt ist, erscheint hier die Aufgabe für die zuständige Gruppe.	Nothing to fulfil. As soon as a request is approved, the task for the responsible group appears here.
+Nichts wartet auf Bestätigung.	Nothing is waiting for confirmation.
+Nichts zu tun	Nothing to do
+nie	never
+nie genutzt (keine Anmeldung im Zielsystem)	never used (no sign-in in the target system)
+Niemand entscheidet über eigene Anträge oder Rechte. In der Verwaltung bestätigt ein zweiter Administrator heikle Änderungen.	Nobody decides on their own requests or permissions. In administration a second administrator confirms sensitive changes.
+Niemand gefunden.	Nobody found.
+Niemand ist die eigene Führungskraft.	Nobody is their own manager.
+Niemand, den du sehen darfst.	Nobody you are allowed to see.
+noch aktiv	still active
+Noch aktiv nach Austritt oder beim Ruhen ({})	Still active after exit or while suspended ({})
+Noch gibt es kein Konto. Der Einrichtungscode steht im Log des Dienstes und in der Datei setup-code.txt im Datenordner; so richtet nur ein, wer Zugriff auf den Server hat.	There is no account yet. The setup code is in the service log and in the file setup-code.txt in the data folder, so only people with access to the server can set Pakt up.
+Noch kein Agent. Unten einen Namen eingeben und anlegen; mit dem Einmal-Code meldet sich der Agent auf dem Windows-Server selbst an.	No agent yet. Enter a name below and create it; the agent on the Windows server enrols itself with the one-time code.
+noch kein erfolgreicher Lauf	no successful run yet
+noch kein Lauf festgehalten	no run recorded yet
+Noch kein Passkey eingerichtet.	No passkey set up yet.
+Noch kein Zeitplan.	No schedule yet.
+noch keine erfolgreiche Sicherung	no successful backup yet
+Noch keine Kosten hinterlegt. Unter Verwaltung → Rechtekatalog lassen sich je Recht Kosten je Monat eintragen (z. B. Lizenzen); hier steht dann die Summe je Bereich.	No costs recorded yet. Under Administration → Permission catalogue, a monthly cost can be entered per permission (e.g. licences); the total per area then appears here.
+Noch keine Läufe. Sobald der Agent liefert oder das Ticketsystem arbeitet, erscheint hier der Verlauf.	No runs yet. As soon as the agent delivers or the ticket system works, the history appears here.
+Noch keine Mitglieder.	No members yet.
+Noch keine Momentaufnahme. Zuerst einen Agenten anmelden, dann erscheinen hier seine OUs, Konten und Gruppen.	No snapshot yet. Enrol an agent first, then its OUs, accounts and groups appear here.
+Noch keine Punkte. Mit „Neuer Punkt“ legst du fest, was bei Ein- oder Austritt zu tun ist und wer es erledigt.	No items yet. With "New item" you define what has to be done at joining or exit and who does it.
+Noch keine Rechte.	No permissions yet.
+Noch keine Rezertifizierung. Mit „Starten“ prüfst du einmalig einen Bereich, mit einem Zeitplan regelmäßig.	No recertification yet. "Start" reviews an area once, a schedule does it regularly.
+Noch keine Rückfragen.	No questions yet.
+Noch keine Schlüssel. Am besten ein eigenes Konto je System anlegen und dafür unten einen Schlüssel erzeugen.	No keys yet. Best create a separate account per system and generate a key for it below.
+noch keine Sicherung gelaufen	no backup has run yet
+Noch leer. Mit „In den Warenkorb“ sammelst du Rechte und Rollen.	Still empty. Collect permissions and roles with "Add to cart".
+noch nicht angebunden	not connected yet
+noch nicht benutzt	not used yet
+Noch nicht bereit: Mindestens eine Prüfung schlägt fehl.	Not ready yet: at least one check fails.
+noch nicht gelaufen	not run yet
+noch nicht rezertifiziert	not recertified yet
+noch nicht vorhanden	not held yet
+noch nichts übertragen	nothing transferred yet
+noch nie	never
+noch nie gemeldet: {}	never reported: {}
+noch vorhanden	still present
+noch zu neu für eine Empfehlung	too new for a recommendation
+noch {} Tage (bis {})	{} days left (until {})
+Notiert	Noted
+Notiert, weiter	Noted, continue
+Notiz	Note
+Notiz (beim Entziehen Pflicht)	Note (required when revoking)
+Notiz (optional)	Note (optional)
+Notiz zum Verlust	Note on the loss
+Nr.	No.
+Nur Anmeldung mit Microsoft	Microsoft sign-in only
+Nur aus diesen Netzen darf der Agent liefern	The agent may only deliver from these networks
+Nur aus diesen Netzen ist die Verwaltung erreichbar (z. B. Firmennetz oder VPN). Leer heißt: von überall. Alle anderen Seiten bleiben erreichbar. Notausgang auf dem Server: server admin-networks --clear.	Administration is only reachable from these networks (e.g. company network or VPN). Empty means: from anywhere. All other pages stay reachable. Emergency exit on the server: server admin-networks --clear.
+Nur aus Netzen (optional)	Only from networks (optional)
+Nur aus Netzen (optional), z. B. 10.0.0.0/8	Only from networks (optional), e.g. 10.0.0.0/8
+nur aus {}	only from {}
+Nur Berichte	Reports only
+nur einer: kein Vier-Augen-Prinzip, kein Ersatz	only one: no four-eyes principle, no backup
+Nur fehlgeschlagene Aufgaben lassen sich neu anstoßen.	Only failed tasks can be triggered again.
+Nur für Bereich (mit Unterbereichen)	Only for area (including sub-areas)
+nur für den Dienst lesbar	readable only by the service
+nur für mich	only for me
+Nur für Tests; für den Betrieb entfernen	For tests only; remove in production
+nur hier bei der Glocke	only here at the bell
+nur in Pakt	only in Pakt
+Nur jetzt sichtbar. Persönlich übergeben; bei Pflicht folgt die 2FA-Einrichtung bei der ersten Anmeldung.	Visible only now. Hand it over in person; if required, 2FA setup follows at the first sign-in.
+Nur leere Bereiche lassen sich löschen: ohne Unterbereiche, Personen, Abweichungen, Rollen und Rezertifizierungen.	Only empty areas can be deleted: without sub-areas, people, deviations, roles and recertifications.
+Nur lesen	Read only
+nur lesen	read only
+nur meine	mine only
+nur Microsoft	Microsoft only
+Nur noch Anmeldung mit Microsoft.	Microsoft sign-in only from now on.
+Nur ohne Personen	Only without people
+Nur Passkey	Passkey only
+Nur Passkey (phishing-resistent, keine Codes)	Passkey only (phishing-resistant, no codes)
+Nur Rezertifizieren	Recertify only
+Nur wenn verfügbar	Only when available
+nur {}	only {}
+nächste 14 Tage	next 14 days
+Nächster Start	Next start
+nächster Start {}	next start {}
+Objekt	Object
+oder mit Benutzername und Passwort	or with username and password
+oder mit Code	or with code
+oder mit Wiederherstellungscode	or with recovery code
+Offen	Open
+offen	open
+Offen ({})	Open ({})
+offen am Abend	open in the evening
+Offene Abweichungen ({})	Open deviations ({})
+Offene Anträge	Open requests
+Offene Anträge: erinnern nach Tagen	Open requests: remind after days
+Offene Anträge: eskalieren nach Tagen	Open requests: escalate after days
+Ohne Beschreibung	No description
+Ohne eigenes Passwort, nur über Microsoft	Without own password, Microsoft only
+ohne Gruppe	no group
+ohne Konto	without account
+ohne Owner	no owner
+Ohne Person	Without person
+ohne Person	without person
+ohne Recht	without permission
+ohne Verschlüsselung (Port 25)	no encryption (port 25)
+Ohne zugeordnete Person lässt sich nichts übernehmen. Bitte zuerst das Konto zuordnen.	Nothing can be adopted without a matched person. Please match the account first.
+ohne zuständige Gruppe	no responsible group
+Ohne zweiten Faktor	Without second factor
+Ohne zweiten Faktor angemeldet	Signed in without second factor
+ok	ok
+Ordner	Folders
+Ordner suchen	Search folders
+Ordner und Postfächer	Folders and mailboxes
+Ordner wählen: Dann siehst du, wer welche Stufe hat und über welche Gruppen.	Choose a folder to see who has which level and through which groups.
+Ordner- und Postfachrechte sehen Administratoren und wer die oberste Firma sieht.	Folder and mailbox permissions are visible to administrators and to whoever sees the top company.
+Organisationseinheiten als Bereiche ({})	Organisational units as areas ({})
+OU, Konto oder Gruppe	OU, account or group
+Owner	Owner
+Owner (bestätigt Inhalt und Regel)	Owner (confirms content and rule)
+Owner (keiner, ersatzweise Verwalten in {})	Owner (none, substitute: manage in {})
+Owner {}	Owner {}
+Owner {} (hat beantragt oder ist betroffen, ersatzweise Verwalten in {})	Owner {} (requested or affected, substitute: manage in {})
+Owner {} (sieht den Bereich nicht, ersatzweise Verwalten in {})	Owner {} (cannot see the area, substitute: manage in {})
+Owner „{}“: kein aktives Konto mit diesem Namen.	Owner "{}": no active account with this name.
+Owner: {}	Owner: {}
+Paare von Rechten, die niemand zugleich haben soll. Anträge zeigen den Konflikt; umgesetzt wird nur als bewusste, protokollierte Ausnahme.	Pairs of permissions nobody should hold at the same time. Requests show the conflict; it is only granted as a deliberate, logged exception.
+Paket des Agenten: {}. Agenten aktualisieren sich erst mit gültig signiertem Paket.	Agent package: {}. Agents only update with a validly signed package.
+Pakt hinter Caddy mit HTTPS betreiben (deploy/compose.yaml)	Run Pakt behind Caddy with HTTPS (deploy/compose.yaml)
+Pakt ist bereit	Pakt is ready
+Pakt ist unter {} eingerichtet	Pakt is configured at {}
+Passkey eingerichtet.	Passkey set up.
+Passkey einrichten	Set up passkey
+Passkey entfernt.	Passkey removed.
+Passkey hinzufügen	Add passkey
+Passkey nicht verlangt	Passkey not required
+Passkey oder Authenticator-App unter Mein Konto	Passkey or authenticator app under My account
+Passkey oder Authenticator-App unter Mein Konto, oder Kontogruppe mit 2FA-Pflicht	Passkey or authenticator app under My account, or an account group with mandatory 2FA
+Passkey {} entfernen	Remove passkey {}
+Passkey-Pflicht abgeschaltet.	Passkey requirement switched off.
+Passkeys	Passkeys
+Passwort	Password
+Passwort (mindestens 12 Zeichen)	Password (at least 12 characters)
+Passwort geändert.	Password changed.
+Passwort geändert. Andere Sitzungen wurden beendet.	Password changed. Other sessions have been ended.
+Passwort unter Mein Konto ändern lassen oder Konto sperren	Have the password changed under My account or lock the account
+Passwort wieder erlauben	Allow password again
+Passwort wieder erlaubt.	Password allowed again.
+Passwort wiederholen	Repeat password
+Passwort ändern	Change password
+Passwort, Zwei-Faktor	Password, two-factor
+Passwörter und Schlüssel liegen verschlüsselt in der Datenbank und werden nie wieder angezeigt. Änderungen gelten sofort, ohne Neustart.	Passwords and keys are stored encrypted in the database and never shown again. Changes take effect immediately, without a restart.
+Pausieren	Pause
+pausiert	paused
+Person	Person
+Person anlegen	Add person
+Person ist ausgetreten.	Person has left.
+Person und E-Mail	Person and email
+Person wählen	Choose person
+Person wählen …	Choose person …
+Person, Konto oder Text	Person, account or text
+Person, Seite oder Bereich suchen …	Search person, page or area …
+Personalnummer	Employee number
+Personalnummer fehlt.	Employee number missing.
+Personalnummer steht mehrfach in der Datei.	Employee number appears more than once in the file.
+Personen	People
+Personen anlegen darf, wer im Bereich mindestens „Anfragen“ hat.	Whoever has at least "request" in the area may add people.
+Personen durchsuchen	Search people
+Personen nach dem Austritt (Monate)	People after exit (months)
+Personen ohne Konto ({})	People without account ({})
+Personenarten	Person types
+Pfad	Path
+Pflicht, aber noch nicht eingerichtet	Required, but not set up yet
+Port (leer = üblich)	Port (empty = usual)
+Postfach	Mailbox
+Postfachrecht für ein Konto ohne Person	Mailbox permission for an account without person
+Postfachrecht ohne Recht in Pakt	Mailbox permission without permission in Pakt
+Postfachrechte ({})	Mailbox permissions ({})
+Postfächer	Mailboxes
+Privilegiert	Privileged
+privilegiert, höchstens {} Std.	privileged, at most {} h
+privilegiert, höchstens {} Stunden	privileged, at most {} hours
+privilegiert: nur stundenweise	privileged: hourly only
+Privilegierte Rechte brauchen eine Höchstdauer von 1 bis 72 Stunden.	Privileged permissions need a maximum duration of 1 to 72 hours.
+Privilegierte Rechte gelten nur stundenweise; bitte kein Ablaufdatum angeben.	Privileged permissions only apply by the hour; please do not enter an expiry date.
+Privilegiertes Recht	Privileged permission
+Profil	Profile
+Projekt, Gruppe oder Queue	Project, group or queue
+Protokoll	Audit log
+Protokoll (Monate)	Audit log (months)
+Protokoll lesen	Read audit log
+Protokoll nur lesen und anhängen, Personen nicht löschbar	Audit log read and append only, people cannot be deleted
+Protokoll und Anbindungen, neueste zuerst	Audit log and connectors, newest first
+Protokoll und Anker	Audit log and anchor
+Protokoll und Personen	Audit log and people
+Protokollkette	Audit chain
+Protokollkette geprüft: kein Eintrag wurde nachträglich verändert oder gelöscht.{}	Audit chain verified: no entry was changed or deleted afterwards.{}
+Prüfbericht (PDF)	Audit report (PDF)
+Prüfe …	Checking …
+Prüfen	Check
+Prüft	Reviewer
+prüft {}	reviewed by {}
+prüft: {}	reviewed by: {}
+Punkt	Item
+Punkt aktiv.	Item active.
+Punkt angelegt.	Item created.
+Punkt pausiert.	Item paused.
+Punkte aus Ein- und Austritten, für die du oder deine Gruppe zuständig seid.	Items from joiners and leavers that you or your group are responsible for.
+QR-Code für die Authenticator-App	QR code for the authenticator app
+QR-Code scannen oder den Schlüssel von Hand eingeben.	Scan the QR code or enter the key manually.
+QR-Code wird erzeugt …	Generating QR code …
+Rechner unbekannt	host unknown
+Recht	Permission
+Recht beantragen	Request permission
+Recht gilt als ungenutzt nach (Tagen)	Permission counts as unused after (days)
+Recht hinzufügen	Add permission
+Recht hinzufügen …	Add permission …
+Recht oder Rolle	Permission or role
+Recht …	Permission …
+Recht, Person oder Gruppe	Permission, person or group
+Recht, Rolle oder Inhalt	Permission, role or content
+Rechte	Permissions
+Rechte ({} gewählt)	Permissions ({} selected)
+Rechte filtern	Filter permissions
+Rechte gelten als ungenutzt ab Tagen	Permissions count as unused after days
+Rechte im Katalog	Catalogue permissions
+Rechte mit hohem Risiko	High-risk permissions
+Rechte neu vergeben: Dienst mit PAKT_MIGRATION_URL starten	Grant permissions again: start the service with PAKT_MIGRATION_URL
+Rechte ruhen lassen	Suspend permissions
+Rechte und Rollen für eine Person zusammenstellen und als einen Antrag abschicken. Konflikte mit der Funktionstrennung klärst du vor dem Absenden.	Put together permissions and roles for a person and submit them as one request. You resolve segregation-of-duties conflicts before submitting.
+Rechte unverändert	Permissions unchanged
+Rechte, die in einer Abteilung mindestens 60 % der Personen direkt haben. Als Rolle gepflegt, kommen sie bei neuen Personen automatisch.	Permissions that at least 60 % of a department hold directly. Maintained as a role, new people get them automatically.
+Rechtekatalog	Permission catalogue
+Rechtepakete für Abteilungen und Funktionen, jeweils mit Regel, Owner und Mitgliedern.	Permission bundles for departments and functions, each with rule, owner and members.
+Rechtepakete mit Regel und Owner. Eine Regel ordnet die Rolle allen Personen im Bereich zu, auf Wunsch nur mit bestimmter Abteilung oder Funktion.	Permission bundles with rule and owner. A rule assigns the role to everyone in the area, optionally only with a specific department or function.
+Regel	Rule
+Regel anlegen	Create rule
+Regel entfernen	Remove rule
+Regel entfernt.	Rule removed.
+Regel zur Funktionstrennung angelegt.	Segregation-of-duties rule created.
+Regel: Personen automatisch zuordnen	Rule: assign people automatically
+Regelmäßige Prüfung, ob direkt vergebene Rechte und von Hand zugeordnete Rollen noch nötig sind: behalten oder entziehen.	Regular review of whether directly granted permissions and manually assigned roles are still needed: keep or revoke.
+Reihe	Series
+Release-Kanal	Release channel
+rezertifiziert am {}	recertified on {}
+Rezertifizierung	Recertification
+Rezertifizierung abgeschlossen.	Recertification closed.
+Rezertifizierung gestartet.	Recertification started.
+Rezertifizierung: bitte prüfen, {} bei {}	Recertification: please review, {} for {}
+Rezertifizierungen	Recertifications
+Rezertifizierungen im Bereich sehen und entscheiden	View and decide recertifications in the area
+Richte einen Passkey ein (Windows Hello, Fingerabdruck oder Sicherheitsschlüssel). Alternativ geht später die Authenticator-App unter Mein Konto.	Set up a passkey (Windows Hello, fingerprint or security key). Alternatively use the authenticator app later under My account.
+Risiko	Risk
+Risiko {}	Risk {}
+Risiko: gering, mittel oder hoch.	Risk: gering, mittel or hoch.
+Rolle	Role
+Rolle angelegt.	Role created.
+Rolle beantragen	Request role
+Rolle bearbeiten	Edit role
+Rolle bestätigt.	Role confirmed.
+Rolle entziehen	Remove role
+Rolle gelöscht · {}.	Role deleted · {}.
+Rolle löschen	Delete role
+Rolle oder Recht	Role or permission
+Rolle und Regel	Role and rule
+Rolle wählen …	Choose role …
+Rolle zuordnen	Assign role
+Rolle „{}“ entziehen	Remove role "{}"
+Rolle „{}“ ist befristet und endet	Role "{}" is time-limited and ends
+Rollen	Roles
+Rollen bündeln Rechte. Über Regeln zugeordnete Rollen folgen Bereich, Abteilung und Funktion.	Roles bundle permissions. Roles assigned by rules follow area, department and function.
+Rollen durchsuchen	Search roles
+Rollen in deinen Bereichen	roles in your areas
+Rolle in deinen Bereichen	role in your areas
+Rollen mit passender Regel werden sofort zugeordnet; die Rechte stehen zum Eintritt bereit.	Roles with a matching rule are assigned immediately; the permissions are ready by the joining date.
+Rollen ohne aktuelle Bestätigung ({})	Roles without current confirmation ({})
+Rollen ohne Rezertifizierung	roles without recertification
+Rolle ohne Rezertifizierung	role without recertification
+Rollen ändert, wer im Bereich der Rolle „Verwalten“ hat.	Roles are changed by whoever has "manage" in the role's area.
+Row-Level Security	Row-level security
+Ruhen	Suspend
+Ruhen beenden	End suspension
+Ruhen lassen darf, wer hier mindestens „Anfragen“ hat.	Whoever has at least "request" here may suspend.
+ruht	suspended
+Ruht ab {} {}: {}	Suspended from {} {}: {}
+Rückfrage	Question
+Rückfrage im Inspektor schreiben	Write a question in the inspector
+Rückfrage oder Antwort	Question or answer
+Rückfrage stellen	Ask a question
+Rückfragen	Questions
+Rückgabe	Return
+Rückgaben	Returns
+Rückkehr	return
+Sa	Sat
+Sammelantrag mit {} Rechten gestellt.	Bulk request with {} permissions submitted.
+Sammelt unter „Beantragen“ Rechte und Rollen für eine Person; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.	Collects permissions and roles for one person under "Request access"; it is submitted as one request with several items, optionally giving up others.
+Schließen	Close
+Schlüssel	Key
+Schlüssel anlegen	Create key
+Schlüssel für „{}“: jetzt in die Konfiguration des Agenten übernehmen, er erscheint nur einmal.	Key for "{}": add it to the agent's configuration now, it is shown only once.
+Schlüssel widerrufen.	Key revoked.
+Schlüssel zum Abtippen	Key for manual entry
+Schlüssel, Karten, Geräte	Keys, cards, devices
+Schlüssel, nur jetzt sichtbar: 	Key, visible only now: 
+Schon erledigt.	Already done.
+schon vorhanden	already held
+Schreiben	Write
+Schritte	Steps
+schweigt seit {}	silent since {}
+secret.key ist für andere lesbar	secret.key is readable by others
+Sehen	View
+Seit	Since
+seit {}	since {}
+seit {} Tagen ungenutzt (letzte Anmeldung)	unused for {} days (last sign-in)
+seit {} Tagen ungenutzt (Nutzung der Gruppe)	unused for {} days (group usage)
+Seit {} ungenutzt (Abgleich)	Unused for {} (reconciliation)
+Seite	Page
+Selbstprüfung vor dem Go-live	Self-check before go-live
+Senden	Send
+setzt um	fulfils
+setzt um: {}	fulfilled by: {}
+Sicher im anderen System hinterlegen. Pakt speichert nur den Hash.	Store it safely in the other system. Pakt only stores the hash.
+Sicherheit	Security
+Sicherheitsupdate verfügbar	security update available
+Sicherheitsupdate {} verfügbar	Security update {} available
+Sicherheitsupdate {} verfügbar (installiert {})	Security update {} available (installed {})
+Sichtbare Bereiche	Visible areas
+Sieht und verwaltet alles	Sees and manages everything
+SIEM (Syslog)	SIEM (syslog)
+SIEM (Webhook)	SIEM (webhook)
+Signatur passt nicht zum Skript (neu signieren mit tools/agent-sign.sh)	signature does not match the script (sign again with tools/agent-sign.sh)
+Sitzung beendet.	Session ended.
+Abmeldung nach 30 Min. ohne Aktivität	Signed out after 30 min of inactivity
+Sitzungen	Sessions
+Sitzungen, Fehlversuche	Sessions, failed attempts
+Skript	Script
+So	Sun
+Sofort austragen	Remove immediately
+Sofort austragen darf nur, wer hier „Verwalten“ hat. Plane den Austritt mit Datum.	Only someone with "manage" here may remove immediately. Plan the exit with a date.
+Sofort entziehen	Revoke immediately
+Sofort erteilen	Grant immediately
+Sofort zuordnen	Assign immediately
+Sofort ändern (Mein Konto → Anmeldung und Sicherheit)	Change immediately (My account → Sign-in and security)
+Hier prüfst du, ob die Systeme zu Pakt passen: Soll gegen Ist je Zielsystem, aus den Momentaufnahmen des Agenten. Mit Abweichungen, verwaisten Konten, ungenutzten Rechten, Ordnern und Postfächern.	Here you check whether the systems match Pakt: target versus actual per target system, from the agent's snapshots. With deviations, orphaned accounts, unused permissions, folders and mailboxes.
+Soll gegen Ist je Zielsystem: Pläne, Abweichungen und der Verlauf jedes Laufs.	Target versus actual per target system: plans, deviations and the history of every run.
+Hier prüfst du, ob die Systeme zu Pakt passen. Soll gegen Ist: Was steht in Pakt, was meldet der Agent aus AD, Entra ID, Dateiservern und Exchange? Abweichungen übernimmst du, lässt sie entfernen oder behältst sie als Ausnahme.	Here you check whether the systems match Pakt. Target versus actual: what is in Pakt, what does the agent report from AD, Entra ID, file servers and Exchange? You adopt deviations, have them removed or keep them as exceptions.
+Soll ist, was in Pakt steht; Ist, was der Agent aus den Zielsystemen meldet. Unterschiede heißen Abweichungen.	Target is what is in Pakt; actual is what the agent reports from the target systems. Differences are called deviations.
+Soll-Gruppe fehlt in der ACL des Ordners	Target group missing in the folder ACL
+Sonstiges	Other
+Sortieren	Sort
+Spalten: Name, Art (Firma, Tochterfirma, Bereich), Gehört zu (Name des übergeordneten Bereichs). Übergeordnete Bereiche zuerst nennen.	Columns: name, type (company, subsidiary, area), belongs to (name of the parent area). List parent areas first.
+Spalten: Rolle, Bereich; optional Beschreibung, Rechte (Titel aus dem Katalog, mit | getrennt), Owner, Abteilungen und Funktionen (je mit | getrennt), Automatisch (ja/nein). Bekannte Rollen bekommen fehlende Rechte dazu, nichts wird entfernt.	Columns: role, area; optional description, permissions (titles from the catalogue, separated by |), owner, departments and functions (each separated by |), automatic (yes/no). Known roles get missing permissions added, nothing is removed.
+Spalten: Titel, Abschnitt, System (AD, Entra ID, Dateiserver, Exchange, Handarbeit), Stufe, Risiko (gering, mittel, hoch); optional Kurzname, Technisch, Owner (Benutzername), Ziel, Kosten, Beschreibung. Bekannte Titel werden aktualisiert.	Columns: title, section, system (AD, Entra ID, file server, Exchange, manual work), level, risk (low, medium, high); optional short name, technical, owner (username), target, cost, description. Known titles are updated.
+Speichern	Save
+Sperren	Lock
+Spezial	Special
+Sponsor	Sponsor
+Sponsor (verantwortet den Zugang)	Sponsor (responsible for the access)
+Sponsor oder verantwortlich kann nur sein, wer selbst aktiv angestellt ist.	Only someone actively employed can be sponsor or responsible person.
+Sprache	Language
+Sprache der Oberfläche, gilt für dein Konto auf jedem Rechner. Benachrichtigungen per E-Mail, Berichte und Exporte bleiben auf Deutsch.	Interface language, applies to your account on every computer. Email notifications, reports and exports stay in German.
+Später einrichten	Set up later
+Später, zurück zum Konto	Later, back to the account
+stabil	stable
+Stammdaten	Master data
+Stammdaten und Freitexte	Master data and free text
+Stammdaten ändern darf, wer im Bereich mindestens „Anfragen“ hat.	Whoever has at least "request" in the area may change master data.
+Stand	Status
+Stand {}	As of {}
+Standard	Default
+Standort	Location
+Starten	Start
+Startet die Rezertifizierung automatisch, weist Prüfende zu und erinnert eine Woche und drei Tage vor der Frist.	Starts the recertification automatically, assigns reviewers and sends reminders one week and three days before the deadline.
+Startpasswörter	Initial passwords
+STARTTLS (Port 587)	STARTTLS (port 587)
+Status	Status
+still	silent
+stillgelegt	retired
+Strg K	Ctrl K
+Stufe	Level
+Stufe (z. B. Lesen)	Level (e.g. read)
+Suchbegriff	Search term
+Suchen und springen	Search and jump
+Summe	Total
+System	System
+System: AD, Entra ID, Dateiserver, Exchange oder Handarbeit.	System: AD, Entra ID, Dateiserver, Exchange or Handarbeit.
+Systeme: {}	Systems: {}
+Tabelle	Table
+Tabelle (nur ServiceNow)	Table (ServiceNow only)
+Tag	Day
+Tage	Days
+Teams-Kanal	Teams channel
+Technisch	Technical
+Technisch (Gruppe, Pfad)	Technical (group, path)
+Technische Konten brauchen eine verantwortliche Person.	Technical accounts need a responsible person.
+Technisches Konto	Technical account
+Technisches Ziel für die Anbindung	Technical target for the connector
+Teilen geht nur mit eigenen Kontogruppen.	You can only share with your own account groups.
+Testmail an	Test email to
+Testmail an {} verschickt.	Test email sent to {}.
+Ticket	Ticket
+Ticket wird angelegt	Ticket is being created
+Ticket {}	Ticket {}
+Tickets	Tickets
+Ticketsystem	Ticket system
+Titel	Title
+Titel im Katalog	Title in the catalogue
+Titel, Gruppe, Bereich, Fälligkeit	Title, group, area, due date
+Titel, z. B. Q1 2027	Title, e.g. Q1 2027
+TLS (Port 465)	TLS (port 465)
+Tochterfirma	Subsidiary
+Token oder Passwort	Token or password
+tritt aus	leaving
+Uhrzeit	Time
+Uhrzeit gegen außen	Time against the outside
+Uhrzeit, DNS und Zertifikat, Mail, Ticketsystem und Microsoft, Rechte der Datenbankrollen, Sicherung und Wiederherstellung, Konten mit Startpasswort. Auf dem Server geht dasselbe mit „server selbstpruefung“.	Time, DNS and certificate, mail, ticket system and Microsoft, database role permissions, backup and restore, accounts with initial passwords. On the server, "server selbstpruefung" does the same.
+Umfang	Scope
+Umfang: nur lesen oder lesen und schreiben.	Scope: read only or read and write.
+Umgesetzt	Done
+umgesetzt	fulfilled
+Umleitungs-URI für die App-Registrierung (Plattform Web): 	Redirect URI for the app registration (platform Web):
+Umsetzen erlauben	Allow fulfilment
+Umsetzende	Fulfilled by
+Umsetzende (leer = wie Zielsystem)	Fulfilled by (empty = as target system)
+IT-Aufgabe	IT task
+IT-Aufgaben je Zielsystem	IT tasks per target system
+IT-Aufgabe offen	IT task open
+IT-Aufgaben als Tickets. Welche Systeme Tickets bekommen, steht unter Anbindungen.	IT tasks as tickets. Which systems get tickets is set under Connectors.
+unbefristet	unlimited
+Unbekannte Darstellung.	Unknown appearance.
+Unbekannte Freigabe.	Unknown sharing option.
+Unbekannte Rechte (Titel aus dem Katalog, mit | getrennt): {}	Unknown permissions (titles from the catalogue, separated by |): {}
+Unbekannte Sprache.	Unknown language.
+unbekanntes Gerät	unknown device
+Unbekanntes Risiko.	Unknown risk.
+Unbekanntes System.	Unknown system.
+Unbekanntes Verzeichnis.	Unknown directory.
+und {}	and {}
+Ungenutzt ab	Unused after
+Ungenutzte Rechte	Unused permissions
+unterbrochen: ein Eintrag wurde verändert oder gelöscht	broken: an entry was changed or deleted
+Unterordner ein- oder ausklappen	Expand or collapse subfolders
+unterstützt bis {}	supported until {}
+Unterstützung	Support
+unverschlüsselt: BACKUP_AGE_RECIPIENT fehlt, Sicherung und Hauptschlüssel liegen lesbar im Ordner	unencrypted: BACKUP_AGE_RECIPIENT missing, backup and master key are readable in the folder
+unverändert	unchanged
+Update-Feed nicht erreichbar: {}	Update feed unreachable: {}
+Variablen	Variables
+Variablen zurücksetzen	Reset variables
+veraltet: aktualisiert sich beim nächsten Lauf (mit updateKey) auf {}	outdated: updates itself on the next run (with updateKey) to {}
+veraltet: {} (aktuell {})	outdated: {} (current {})
+verantwortlich	responsible
+Verantwortlich für ein Recht oder eine Rolle: gibt Anträge frei und bestätigt bei der Rezertifizierung, dass alles noch stimmt.	Responsible for a permission or role: approves requests and confirms during recertification that everything is still correct.
+Verantwortliche Person	Responsible person
+Verbindung prüfen	Check connection
+Verbindung zur Datenbank prüfen	Check the database connection
+verfallen	expired
+verfügbar	available
+Vergeben	Grant
+vergebene Rechte	granted permissions
+vergebenes Recht	granted permission
+Vergleich mit einer anderen Person	Compare with another person
+Vergleichen mit	Compare with
+verknüpft	linked
+verknüpft, Anmeldung nur mit Microsoft	linked, Microsoft sign-in only
+Verknüpfung mit Microsoft gelöst.	Microsoft link removed.
+Verlauf	History
+verloren	lost
+Verloren melden	Report lost
+verloren {}	lost {}
+Verlust gibt es nur bei Rückgaben.	Loss only applies to returns.
+Verlängern bis (höchstens ein Jahr ab heute)	Extend until (at most one year from today)
+Verschlüsselte Datensicherung	Encrypted backup
+Verschlüsselung	Encryption
+Verschlüsselung der Sicherung	Backup encryption
+Version im Skript nicht gefunden	version not found in the script
+Version und Updates	Version and updates
+Version {} bekommt seit dem {} keine Updates mehr	Version {} has not received updates since {}
+Version {} verfügbar (installiert {})	Version {} available (installed {})
+Version {} wird noch {} Tage unterstützt (bis {})	Version {} is supported for another {} days (until {})
+Version {}. Für das Monitoring: /health (Gesamtstand) und mit PAKT_HEALTH_TOKEN alle Prüfungen, siehe docs/de/operations.md.	Version {}. For monitoring: /health (overall status) and, with PAKT_HEALTH_TOKEN, all checks; see docs/operations.md.
+Verstanden	Got it
+Verstoß	Violation
+Verstöße Funktionstrennung	segregation-of-duties violations
+Verstoß Funktionstrennung	segregation-of-duties violation
+Vertragsart	Contract type
+Vertragsende	Contract end
+Vertragsende (höchstens ein Jahr)	Contract end (at most one year)
+Vertretung	Deputy
+Vertretung eingetragen.	Deputy entered.
+Vertretung eintragen	Enter deputy
+Verwaiste Konten	Orphaned accounts
+verwaiste SID	orphaned SID
+verwaiste SID in der ACL	orphaned SID in the ACL
+Verwalten	Manage
+Verwalten im Bereich	Manage in the area
+Verwalten in {}	Manage in {}
+Verwaltung	Administration
+Verwaltung bestätigen	Confirm administration
+Verwaltung geht nicht über API-Schlüssel.	Administration does not work via API keys.
+Verwaltung → Anbindungen	Administration → Connectors
+Verwaltung → Einrichtung → Beispieldaten entfernen	Administration → Setup → Remove sample data
+Verwaltung → Einstellungen	Administration → Settings
+Verweigert	Denied
+Vier-Augen-Prinzip	Four-eyes principle
+vierteljährlich	quarterly
+Vollzugriff	Full control
+Vollzugriff, „Senden als“ und „Senden im Auftrag“ aus Exchange. Gedeckt heißt: Es gibt das passende Recht in Pakt.	Full access, "Send as" and "Send on behalf" from Exchange. Covered means: there is a matching permission in Pakt.
+Von	From
+von Hand	manually
+von Hand: {}	manually: {}
+von hier nicht prüfbar: {}	cannot be checked from here: {}
+von {}	by {}
+von {} am {}: {}	by {} on {}: {}
+Vor dem Echtbetrieb in einem Schritt	Before production, in one step
+Vor kritischen Schritten fragt Pakt noch einmal nach Passkey oder Code, auch mitten in einer Sitzung.	Before critical steps Pakt asks again for passkey or code, even in the middle of a session.
+vor {} min	{} min ago
+vor {} Std.	{} h ago
+vor {} Tagen	{} days ago
+Vorgesetzte	Managers
+Vorgesetzte (ersatzweise Verwalten in {})	Manager (substitute: manage in {})
+Vorgesetzte: {}	Manager: {}
+vorhanden	held
+Vorlage entfernen; erzeugte Punkte bleiben	Remove template; created items remain
+Vorname Nachname	First name Last name
+vorname.nachname	firstname.lastname
+Vorschau	Preview
+Vorschau (neue Funktionen früher, kurzer Zeitraum)	Preview (new features earlier, short support)
+Vorschau: 	Preview: 
+Vorschlag an den Owner der Rolle schicken	Send suggestion to the role owner
+Vorschlag an den Rollen-Owner geschickt.	Suggestion sent to the role owner.
+Vorschlag in der Rezertifizierung aus der Nutzung im Zielsystem: lange ungenutzt entziehen, kürzlich genutzt behalten. Entscheiden tut immer ein Mensch.	Suggestion in a recertification based on usage in the target system: revoke what has long been unused, keep what was used recently. A human always decides.
+Vorschläge	Suggestions
+Vorschläge durchsuchen	Search suggestions
+Wann erinnert, eskaliert und ein Recht als ungenutzt gemeldet wird.	When to remind, escalate and report a permission as unused.
+Warenkorb	Cart
+Warenkorb ({})	Cart ({})
+Warnung	Warning
+Warnungen der Anbindungen; das Protokoll sehen Administratoren und wer „Protokoll lesen“ hat	Connector warnings; the audit log is visible to administrators and whoever has "read audit log"
+Wartet	Waiting
+wartet	waiting
+wartet am längsten	waiting longest
+wartet auf andere	waiting for others
+wartet seit {}{}	waiting for {}{}
+Wartung	Maintenance
+Warum wird das abgelehnt?	Why is it rejected?
+Warum?	Why?
+Was ein Konto in einem Bereich darf: Sehen (lesen), Anfragen (Anträge stellen, Stammdaten pflegen) oder Verwalten (direkt ändern, genehmigen).	What an account may do in an area: view (read), request (submit requests, maintain master data) or manage (change directly, approve).
+Was importieren	What to import
+Was importiert wird: Bereiche, Katalog oder Rollen.	What is imported: areas, catalogue or roles.
+Was ist passiert?	What happened?
+Was ist unklar? (freiwillig)	What is unclear? (optional)
+Was von Hand umgesetzt wird, braucht kein technisches Ziel.	Manual work needs no technical target.
+Was von Hand umgesetzt wird, kann der Agent nicht übernehmen.	The agent cannot take over manual work.
+Wechsel	Change
+wechselt	changing
+Weg	Route
+weicht weniger als eine Minute ab	differs by less than a minute
+weicht {} Sekunden ab	differs by {} seconds
+Weite Gruppe	Broad group
+Weiter	Continue
+Weitergeben	Pass on
+weitergegeben von {}	passed on by {}
+Weiß nicht	Not sure
+Weniger	Less
+Wer	Who
+Wer dich vertritt, kann in dieser Zeit Anträge an deiner Stelle freigeben. Höchstens drei Monate, jede Freigabe wird mit beiden Namen protokolliert.	Your deputy can approve requests on your behalf during this time. At most three months; every approval is logged with both names.
+Wer genehmigte Änderungen umsetzt: eine Kontogruppe in Pakt, das Ticketsystem oder der Agent (braucht ein technisches Ziel im Katalog). Je Recht lässt sich im Katalog eine andere Gruppe eintragen.	Who fulfils approved changes: an account group in Pakt, the ticket system or the agent (needs a technical target in the catalogue). Per permission, a different group can be set in the catalogue.
+Wer prüft	Reviewed by
+Wer sich anmelden darf, wer den zweiten Faktor braucht und wer welche Bereiche sieht.	Who may sign in, who needs the second factor and who sees which areas.
+Widerrufen	Revoke
+widerrufen	revoked
+Wie oft	How often
+wie System	Like system
+Wie Teamkollege	Like colleague
+Wieder da und neu ausgebbar	Back and can be issued again
+Wieder einblenden	Show again
+Wieder geöffnet.	Reopened.
+Wieder in Gebrauch	Back in use
+Wieder in Gebrauch.	Back in use.
+Wieder planmäßig starten	Start on schedule again
+wieder öffnen	reopen
+Wiederherstellen: tools/restore.sh mit dem privaten Schlüssel der Sicherung (docs/de/operations.md). Der Hauptschlüssel liegt verschlüsselt daneben; ohne den privaten Schlüssel ist beides nicht lesbar.	Restore: tools/restore.sh with the backup's private key (docs/operations.md). The master key lies next to it, encrypted; without the private key neither is readable.
+Wiederherstellungscode	Recovery code
+Wiederherstellungscodes für den Notfall, falls das Handy fehlt. Jeder gilt einmal. Jetzt notieren oder ausdrucken; sie werden nicht wieder angezeigt.	Recovery codes for emergencies, in case your phone is missing. Each works once. Write them down or print them now; they will not be shown again.
+Wiederherstellungscodes: jetzt notieren, sie erscheinen nur einmal.	Recovery codes: write them down now, they are shown only once.
+Wiederherstellungstest	Restore test
+Willkommen bei Pakt	Welcome to Pakt
+wird im selben Antrag entzogen	revoked in the same request
+Wird nicht mehr ausgegeben	Will no longer be issued
+Wo du gerade angemeldet bist. Unbekannte Geräte beenden und das Passwort ändern.	Where you are signed in right now. End unknown devices and change your password.
+Wofür wird das gebraucht?	What is it needed for?
+Worauf hat Zugriff	What can be accessed by
+Wähle zuerst, für wen du etwas beantragst. Du siehst dann, was die Person schon hat und was im Team üblich ist.	First choose who you are requesting for. You then see what the person already has and what is usual in the team.
+Wähle, für wen du etwas beantragst. Du siehst, was die Person hat, was im Team üblich ist und wer freigibt. Im Warenkorb sammelst du Rechte und Rollen; widersprechen sich zwei, wählst du vor dem Absenden, was bleibt.	Choose who you are requesting for. You see what the person has, what is usual in the team and who approves. Collect permissions and roles in the cart; if two conflict, you choose what stays before submitting.
+z. B. 10.0.0.0/8, 192.168.10.0/24	e.g. 10.0.0.0/8, 192.168.10.0/24
+z. B. Elternzeit	e.g. parental leave
+z. B. Kündigung zum Monatsende	e.g. resignation at month end
+z. B. Schlüssel Lager 2	e.g. key warehouse 2
+z. B. Tor 2 und Nebeneingang	e.g. gate 2 and side entrance
+z. B. Zutrittskarte ausgeben	e.g. hand out access card
+Zeigen	Show
+Zeigt, was hier fehlt und was nur hier vorhanden ist. Statt „bitte wie Kollegin X“ werden nur die gewählten Rechte beantragt.	Shows what is missing here and what only exists here. Instead of "same as colleague X", only the selected permissions are requested.
+Zeile {}	Line {}
+Zeitplan	Schedule
+Zeitplan angelegt.	Schedule created.
+Zeitplan entfernen; laufende Rezertifizierungen bleiben	Remove schedule; running recertifications remain
+Zeitpläne	Schedules
+Zeitpläne legt an, wer im Bereich „Verwalten“ hat.	Schedules are created by whoever has "manage" in the area.
+Zeitraum vor (t →)	Time range forward (t →)
+Zeitraum zurück (t ←)	Time range back (t ←)
+Zeitraum: 7, 30 oder 90 Tage.	Period: 7, 30 or 90 days.
+Zeitsynchronisation (NTP) auf beiden Rechnern einschalten	Enable time synchronisation (NTP) on both machines
+Zeitsynchronisation (NTP) einschalten, sonst scheitern Codes der Authenticator-App und die Anmeldung mit Microsoft	Enable time synchronisation (NTP), otherwise authenticator codes and sign-in with Microsoft fail
+Zeitsynchronisation des Servers von Hand prüfen	Check the server's time synchronisation by hand
+Zeitüberschreitung	timeout
+Zertifikat	Certificate
+Zertifikat erneuern (Caddy erledigt das von selbst, wenn Port 80/443 erreichbar sind)	Renew the certificate (Caddy does this itself if ports 80/443 are reachable)
+Ziel	Target
+Ziel für den Agenten (AD-Gruppe des Ordners)	Target for the agent (AD group of the folder)
+Ziel für den Agenten (bei Handarbeit leer)	Target for the agent (empty for manual work)
+Ziel für den Agenten (Gruppe)	Target for the agent (group)
+Ziel für den Agenten (postfach@domain:SendAs)	Target for the agent (mailbox@domain:SendAs)
+Ziel für Exchange: postfach@domain:FullAccess, :SendAs oder :SendOnBehalf.	Target for Exchange: mailbox@domain:FullAccess, :SendAs or :SendOnBehalf.
+Ziel: {}	Target: {}
+Zielsystem	Target system
+Zu den Bestätigungen	To confirmations
+Zu den Personen	To people
+Zu dieser Abweichung gehört kein Recht.	No permission belongs to this deviation.
+Zu viele Einträge in einer Lieferung.	Too many entries in one delivery.
+Zu „{}“ gibt es schon einen offenen Antrag.	There is already an open request for "{}".
+Zugangsdateien	Credential files
+zugeordnet	assigned
+Zugriff	Access
+Zugriff auf die Verwaltung	Access to administration
+Zugriff vergeben	Grant access
+Zugriff vergeben.	Access granted.
+Zugriffspfad	Access path
+Zugriffspfade	Access paths
+Zuletzt	Last
+zuletzt aktiv {}	last active {}
+zuletzt am {} (letzte Anmeldung)	last on {} (last sign-in)
+zuletzt am {} (Nutzung der Gruppe)	last on {} (group usage)
+zuletzt {}	last {}
+zuletzt {} von {}	last {} by {}
+zuletzt {} – älter als eine Woche	last {} – older than a week
+Zum Abgleich	Open reconciliation
+Zum Administrator gemacht.	Made administrator.
+Zum Administrator machen	Make administrator
+Zur Übersicht	To the overview
+Zum Inhalt springen	Skip to content
+Zuordnen	Match
+Zuordnung gelöst.	Match removed.
+Zuordnung gespeichert, Abgleich neu berechnet.	Match saved, reconciliation recalculated.
+Zuordnung lösen	Remove match
+Zu Geräten und Checklisten	To devices and checklists
+Zur Bestätigung eintippen	Type to confirm
+Zur Bestätigung: {}	To confirm: {}
+Zur Klärung an den Owner geschickt.	Sent to the owner for clarification.
+Zur Klärung an den Owner schicken	Send to the owner for clarification
+Zur Person	To person
+Zurück auf Umgebungsvariablen	Back to environment variables
+Zurück bis	Return by
+Zurück bis (optional)	Return by (optional)
+zurück bis {}	return by {}
+zurück {}	returned {}
+Zurückgenommen	Returned
+Zurückgenommen.	Returned.
+zurückgezogen	withdrawn
+Zurücknehmen	Take back
+Zurückziehen	Withdraw
+Zurückziehen darf, wer den Antrag gestellt hat oder hier „Verwalten“ hat.	Whoever submitted the request or has "manage" here may withdraw it.
+Zusatzstufe	Additional level
+Zusatzstufe entfernen	Remove additional level
+Zusatzstufe entfernt.	Additional level removed.
+Zusatzstufe vergeben.	Additional level granted.
+Zusatzstufen	Additional levels
+Zusatzstufen (ohne Personenseiten)	Additional levels (without person pages)
+Zuständig	Responsible
+Zuständig (Kontogruppe)	Responsible (account group)
+zuständig: {}	responsible: {}
+Zusätzlich Authenticator-App einrichten	Also set up authenticator app
+Zutrittskarte	Access card
+Zuweisung	assignment
+Zuweisung entfernen	Remove assignment
+Zuweisung entfernt.	Assignment removed.
+Zweck	Purpose
+Zweck, z. B. Dienstkonto	Purpose, e.g. service account
+Zwei Rechte, die niemand zugleich haben soll (z. B. bestellen und freigeben). Erlaubt nur als bewusste, protokollierte Ausnahme.	Two permissions nobody should hold at the same time (e.g. ordering and approving). Allowed only as a deliberate, logged exception.
+Zwei-Faktor	Two-factor
+Zwei-Faktor aktiv	Two-factor active
+Zwei-Faktor aus	Two-factor off
+Zwei-Faktor einrichten	Set up two-factor
+Zwei-Faktor zurückgesetzt, Sitzungen beendet.	Two-factor reset, sessions ended.
+Zwei-Faktor zurücksetzen	Reset two-factor
+Zwei-Faktor-Anmeldung	Two-factor sign-in
+Zwei-Faktor-Anmeldung einrichten	Set up two-factor sign-in
+Zwei-Faktor-Pflicht gilt immer als erfüllt (nur, wenn bedingter Zugriff MFA erzwingt)	Two-factor requirement always counts as met (only if conditional access enforces MFA)
+zweite Person	second person
+zweite Person mit Verwalten	second person with manage
+Zweiten Administrator anlegen (Verwaltung → Konten)	Create a second administrator (Administration → Accounts)
+Zweiter Administrator	Second administrator
+Zweiter Faktor	Second factor
+Zweiter Faktor aktiv	Second factor active
+{} (alle)	{} (everyone)
+{} (in Vertretung für {})	{} (deputising for {})
+{} ({}) die Administratorrolle entziehen	Revoke administrator role from {} ({})
+{} ({}) zum Administrator machen	Make {} ({}) administrator
+{} Agent	{} agent
+{} aktiv, alle melden sich	{} active, all reporting
+{} angelegt · {} Rechte aus Rollen.	{} created · {} permissions from roles.
+{} Anträge gestellt.	{} requests submitted.
+{} auf Android	{} on Android
+{} auf iOS	{} on iOS
+{} auffällig	{} conspicuous
+{} Aufgaben sind fehlgeschlagen und brauchen Aufmerksamkeit.	{} tasks have failed and need attention.
+{} aus dem Warenkorb nehmen	Remove {} from the cart
+{} ausgewählt	{} selected
+{} auswählen	Select {}
+{} bei {} markieren	Mark {} for {}
+{} bekommt keine Updates mehr	{} no longer receives updates
+{} Bereiche	{} areas
+{} besitzt {} Tabellen	{} owns {} tables
+{} bestätigt	{} confirmed
+{} braucht mindestens {} Zeichen.	{} needs at least {} characters.
+{} darf die Row-Level Security umgehen	{} may bypass row-level security
+{} darf höchstens {} Zeichen haben.	{} may have at most {} characters.
+{} Einträge im Rückstand	{} entries backlog
+{} Einträge übertragen, zuletzt {}	{} entries transferred, last {}
+{} fehlt.	{} is missing.
+{} für dich	{} for you
+{} groß ansehen	Enlarge {}
+{} Gruppen	{} groups
+1 Gruppe	1 group
+{} Hand	{} manual
+{} im Team haben es	{} in the team have it
+{} in den Warenkorb	Add {} to the cart
+{} ist ausgetreten.	{} has left.
+{} ist nicht verschlüsselt	{} is not encrypted
+{} Konten, {} Gruppen, {} Mitgliedschaften	{} accounts, {} groups, {} memberships
+{} liegt zwischen {} und {} Tagen.	{} is between {} and {} days.
+{} lässt sich nicht auflösen	{} cannot be resolved
+{} meldet schon der Agent „{}“.	{} is already reported by the agent "{}".
+{} Monate nach dem Austritt anonymisiert (Name, E-Mail, Kennungen, Begründungen, Notizen)	anonymised {} months after exit (name, email, identifiers, reasons, notes)
+{} muss mit https:// beginnen.	{} must start with https://.
+{} neu seit gestern	{} new since yesterday
+{} offen	{} open
+{} offen für dich	{} open for you
+{} Ordner	{} folders
+{} Ordner, {} Einträge	{} folders, {} entries
+{} Passkeys	{} passkeys
+{} Personen	{} people
+{} Personen in {} Bereichen, die du sehen darfst	{} people in {} areas you are allowed to see
+{} Postfächer, {} Berechtigungen	{} mailboxes, {} permissions
+{} Postfach, {} Berechtigungen	{} mailbox, {} permissions
+{} Postfächer, {} Berechtigung	{} mailboxes, {} permission
+{} Postfach, {} Berechtigung	{} mailbox, {} permission
+{} Rechte	{} permissions
+{} Rechte beantragen	Request {} permissions
+{} Rechte dazu	{} permissions added
+{} Rechte stehen bereit	{} permissions ready
+{} Rechte werden am Folgetag entzogen	{} permissions revoked the following day
+{} Rechte, {}	{} permissions, {}
+{} Rückfragen	{} questions
+{} Stunden	{} hours
+{} Tage	{} days
+{} Tage nach dem Austritt	{} days after exit
+{} Tage nach dem Eintritt	{} days after joining
+{} Tage vor dem Austritt	{} days before exit
+{} Tage vor dem Eintritt	{} days before joining
+{} Tagen	{} days
+{} Treffer	{} results
+{} unter Linux	{} on Linux
+{} unter macOS	{} on macOS
+{} unter Windows	{} on Windows
+{} Vergaben	{} grants
+1 Vergabe	1 grant
+{} vertritt dich vom {} bis {}{}	{} is your deputy from {} to {}{}
+{} von {}	{} of {}
+{} von {} am {}	{} by {} on {}
+{} von {} entschieden, {} entzogen	{} of {} decided, {} revoked
+{} wie eingerichtet	{} as configured
+{} Zeilen exportiert.	{} rows exported.
+{} zum {}. Am Tag danach entzieht das System alle Rechte und Rollen und zieht offene Anträge zurück.	{} on {}. The day after, the system revokes all permissions and roles and withdraws open requests.
+{} {}, {} nicht möglich.	{} {}, {} not possible.
+{} · Risiko {}	{} · risk {}
+{} · von {}	{} · by {}
+{} · {} · Risiko {}	{} · {} · risk {}
+{} · {} · {} · Risiko {}	{} · {} · {} · risk {}
+{} „{}“ für {}	{} "{}" for {}
+{} € im Monat	€{} per month
+{} €/Monat	{} €/month
+{}, das Vier-Augen-Prinzip greift	{}, the four-eyes principle applies
+{}, {} Tage Frist	{}, {} days deadline
+{}: bitte ein gültiges Datum angeben (JJJJ-MM-TT).	{}: please enter a valid date (YYYY-MM-DD).
+{}: bitte eine vollständige Adresse mit https:// angeben.	{}: please enter a full address with https://.
+{}: Das geht nur per Antrag mit Freigabe.	{}: this is only possible by request with approval.
+{}: das Zielsystem passt nicht zur Gruppe.	{}: the target system does not match the group.
+{}: gleiche Personalnummer oder E-Mail wie {}, nicht angelegt.	{}: same personnel number or email as {}, not created.
+{}: Gruppe nicht in der letzten Momentaufnahme.	{}: group not in the latest snapshot.
+{}: höchstens 20 Werte.	{}: at most 20 values.
+{}: kein freies, aktives Konto (mehr).	{}: no free, active account (any more).
+{}: keine aktuelle Kopie	{}: no current copy
+{}: nur Datenrechte	{}: data permissions only
+{}: Person und E-Mail	{}: person and email
+{}{} neu, {} geändert, {} unverändert, {} Fehler	{}{} new, {} changed, {} unchanged, {} errors
+Älter als 3 Tage	Older than 3 days
+Ältere laden	Load older
+älteste zuerst	oldest first
+Ändern	Modify
+Ändern sich Bereich, Abteilung oder Funktion, werden die Rollen nach ihren Regeln neu zugeordnet. Direkt vergebene Rechte bleiben.	If area, department or function change, roles are reassigned according to their rules. Directly granted permissions remain.
+Änderung	Change
+Änderungen, die ein anderer Administrator beantragt hat und die erst mit deiner Bestätigung gelten.	Changes another administrator requested that only apply with your confirmation.
+Öffnen	Open
+Ø Werktag	Ø workday
+Über Anträge für dich selbst entscheidet jemand anderes.	Requests for yourself are decided by someone else.
+Über die Rechte der verknüpften Person entscheidet dann immer jemand anderes.	Decisions about the linked person's access are then always made by someone else.
+über die Rolle	via the role
+über Regel	via rule
+über Schwelle 0	above threshold 0
+Über Änderungen am eigenen Konto entscheidet ein anderer Administrator.	Changes to your own account are decided by another administrator.
+Überall sonst abmelden	Sign out everywhere else
+überfällig	overdue
+überfällig seit {}	overdue since {}
+Bestand übernehmen	Adopt existing
+Übernehmen	Adopt
+Übernehmen unter	Adopt under
+Übernommen. Die direkten Vergaben bleiben bestehen; bei der nächsten Rezertifizierung entziehen.	Adopted. The direct grants remain; revoke them at the next recertification.
+Übernommen: 	Applied: 
+Übernommen: Bereiche {}, Personen {}, Rechte {}, Mitgliedschaften {}.	Adopted: areas {}, people {}, permissions {}, memberships {}.
+Übernommen: Bereiche {}, Personen {}, Rechte {}.	Adopted: areas {}, people {}, permissions {}.
+Übernommen: {} neu, {} geändert.	Applied: {} new, {} changed.
+Übersicht	Overview
+– keine Person verknüpft –	– no person linked –
+– keine –	– none –
+– ohne Owner –	– no owner –
+– ohne –	– none –
+– wie Zielsystem –	– as target system –
+– wählen –	– choose –
+„Jeder“ und weite Gruppen	"Everyone" and broad groups
+„Nur Passkey“ lässt als zweiten Faktor nur Passkeys zu: Codes aus der App und Wiederherstellungscodes lassen sich abfischen und gelten dann nicht. Empfohlen für Administratoren. Abschalten bestätigt ein zweiter Administrator.	"Passkey only" allows only passkeys as second factor: app codes and recovery codes can be phished and no longer count. Recommended for administrators. Switching it off is confirmed by a second administrator.
+„Ungenutzt“ muss zwischen 30 und 365 Tagen liegen.	"Unused" must be between 30 and 365 days.
+„Zweite Person“ geht nur zusammen mit „Verwalten im Bereich“.	"Second person" only works together with "manage in the area".
+„{}“ darf höchstens {} Tage gelten.	"{}" may apply for at most {} days.
+„{}“ entziehen	Revoke "{}"
+„{}“ gibt es für 1 bis {} Stunden.	"{}" is available for 1 to {} hours.
+„{}“ gibt es im Katalog schon, {} nicht übernommen.	"{}" is already in the catalogue, {} not adopted.
+„{}“ hat Zugriff	"{}" has access
+„{}“ hat {}	"{}" has {}
+„{}“ ist befristet und endet	"{}" is time-limited and ends
+„{}“ ist kein gültiges Netz (z. B. 10.0.0.0/8 oder 192.168.1.5).	"{}" is not a valid network (e.g. 10.0.0.0/8 or 192.168.1.5).
+„{}“ ist mehrdeutig; Bereiche mit gleichem Namen bitte umbenennen.	"{}" is ambiguous; please rename areas with the same name.
+„{}“ ist privilegiert: bitte die Dauer in Stunden angeben (höchstens {}).	"{}" is privileged: please enter the duration in hours (at most {}).
+„{}“ ist stillgelegt und wird nicht mehr vergeben.	"{}" is retired and no longer granted.
+„{}“ kommt aus {} und lässt sich hier nicht abgeben.	"{}" comes from {} and cannot be given up here.
+„{}“ wird höchstens {} Tage vergeben. Bitte ein Ablaufdatum angeben.	"{}" is granted for at most {} days. Please enter an expiry date.
+Lizenz	Licence
+mit Passwort	with password
+mit Authenticator-App	with authenticator app
+mit Wiederherstellungscode	with recovery code
+mit neu eingerichtetem Passkey	with a newly set up passkey
+mit neu eingerichteter Authenticator-App	with a newly set up authenticator app
+nach der Einrichtung	after setup
+mit Microsoft ({})	with Microsoft ({})
+mit Passkey „{}“	with passkey "{}"
+mit Passkey	with passkey
+Passkey „{}“ entfernen?	Remove passkey “{}”?
+Mit diesem Gerät oder Schlüssel kannst du dich danach nicht mehr anmelden. Richte vorher einen anderen Weg ein, wenn es dein letzter ist.	You will no longer be able to sign in with this device or key. If it is your last one, set up another method first.
+Passkey entfernen	Remove passkey
+wird genehmigt …	approving …
+Die Ansicht ist geteilt und verschwindet auch für alle anderen.	This view is shared and will disappear for everyone else too.
+Die gespeicherten Filter gehen verloren; die Daten selbst bleiben.	The saved filters are lost; the data itself stays.
+Ansicht „{}“ löschen?	Delete view “{}”?
+Rolle „{}“ löschen?	Delete role “{}”?
+Die Rolle verschwindet mit Regel und Inhalt. {} Personen verlieren die Rechte, die sie nur über diese Rolle haben. Das lässt sich nicht rückgängig machen.	The role is removed with its rule and contents. {} people lose the rights they only have through this role. This cannot be undone.
+Mit * markierte Felder sind Pflicht.	Fields marked * are required.
+{} sofort austragen?	Remove {} immediately?
+Alle Rechte und Rollen werden sofort entzogen und offene Anträge zurückgezogen. Rückgängig machen geht nur, indem alles neu beantragt wird.	All rights and roles are revoked at once and open requests are withdrawn. The only way back is to request everything again.
+Rückgängig	Undo
+Vertretung durch {} beenden?	End delegation to {}?
+Ab sofort kann die Vertretung keine Anträge mehr an deiner Stelle freigeben.	From now on, your delegate can no longer approve requests on your behalf.
+Vertretung beenden	End delegation
+Vertretung beendet.	Delegation ended.
+Meldung schließen	Close message
+Sitzung endet gleich	Session ending soon
+Ohne Aktivität meldet Pakt dich in {} ab. Nicht gespeicherte Eingaben gehen dabei verloren.	Without activity, Pakt will sign you out in {}. Unsaved input will be lost.
+Angemeldet bleiben	Stay signed in
+Wird in {} Sekunden genehmigt.	Approving in {} seconds.
+{} Anträge werden in {} Sekunden genehmigt.	Approving {} requests in {} seconds.
+Genehmigung zurückgenommen.	Approval withdrawn.
+{} Genehmigungen zurückgenommen.	{} approvals withdrawn.
+{} Anträge genehmigt.	{} requests approved.
+{} Anträge genehmigt, {} davon warten auf weitere Freigaben.	{} requests approved, {} of them are waiting for further approvals.
+{} genehmigt, {} nicht möglich: {}	{} approved, {} not possible: {}
+Aus Sicherheitsgründen abgemeldet: 30 Minuten ohne Aktivität. Bitte erneut anmelden.	Signed out for security: 30 minutes without activity. Please sign in again.
+Verknüpft dein Konto mit deinem Microsoft-Konto. Danach kannst du dich auch mit „Mit Microsoft anmelden“ anmelden.	Links your account with your Microsoft account. After that you can also sign in with “Sign in with Microsoft”.
+Mit Microsoft verknüpfen	Link with Microsoft
+Dieses Konto ist schon mit Microsoft verknüpft.	This account is already linked with Microsoft.
+alle Firmen	all companies
+Konten mit Zugriff in {}. Ein Konto kann in mehreren Firmen Zugriff haben; „Zugriff“ zeigt und ändert die Stufen je Bereich.	Accounts with access in {}. An account can have access in several companies; “Access” shows and changes the levels per area.
+Alle Konten aller Firmen. „Zugriff“ zeigt und ändert die Stufen je Bereich.	All accounts of all companies. “Access” shows and changes the levels per area.
+Konten filtern	Filter accounts
+Mit Zugriff hier ({})	With access here ({})
+Ohne Zugriff hier ({})	Without access here ({})
+Alle Konten ({})	All accounts ({})
+Alle Bereiche	All areas
+Zugriff in {}	Access in {}
+Keine Konten für diesen Filter.	No accounts for this filter.
+Letzte Anmeldung: {}	Last sign-in: {}
+überall	everywhere
+Gruppen bündeln Konten. Die Stufen einer Gruppe gelten für alle Mitglieder; „Zugriff“ ändert sie je Bereich.	Groups bundle accounts. A group's levels apply to all members; “Access” changes them per area.
+Alle Kontogruppen	All account groups
+Gruppen von {}	Groups of {}
+Firmenübergreifend	Across companies
+Ohne Zugriff in {}	Without access in {}
+Hier noch keine Stufe.	No level here yet.
+Alle aufklappen	Expand all
+Alle zuklappen	Collapse all
+{} mit hohem Risiko	{} high risk
+{} stillgelegt	{} retired
+{} zuklappen	Collapse {}
+{} aufklappen	Expand {}
+Hauptfirma wechseln	Switch main company
+Hauptfirma	Main company
+Gesamtansicht	Overall view
+Hauptfirmen	Main companies
+Alle Firmen	All companies
+Nur für Administratoren: alles in einer Ansicht	Administrators only: everything in one view
+Hauptfirma anlegen	Add main company
+geerbt von {}: {}	inherited from {}: {}
+über Gruppe „{}“: {}	via group “{}”: {}
+über Gruppe „{}“ in {}: {}	via group “{}” in {}: {}
+über Gruppe „{}“	via group “{}”
+direkt zugewiesen	assigned directly
+Aufbau von {}. Eine Stufe gilt für die Einheit und alles darunter; ohne Zuweisung ist eine Einheit unsichtbar.	Structure of {}. A level applies to the unit and everything below it; without an assignment a unit is invisible.
+Alle Hauptfirmen. Eine Stufe gilt für die Einheit und alles darunter; ohne Zuweisung ist eine Einheit unsichtbar.	All main companies. A level applies to the unit and everything below it; without an assignment a unit is invisible.
+Noch keine Firma angelegt.	No company created yet.
+nur geerbt	inherited only
++{} weitere	+{} more
+Tochterfirmen	Subsidiaries
+Zuweisungen	Assignments
+Bereiche von {}	Areas of {}
+Bereiche in {}	Areas in {}
+Bereich anlegen	Add area
+Tochterfirma anlegen	Add subsidiary
+Öffnen: Zugriff, Name, Löschen	Open: access, name, delete
+1 Zuweisung	1 assignment
+{} Zuweisungen	{} assignments
+1 Zusatzstufe	1 extra level
+{} Zusatzstufen	{} extra levels
+1 Tochterfirma	1 subsidiary
+{} Tochterfirmen	{} subsidiaries
+1 Bereich	1 area
+Neue Hauptfirma	New main company
+Neue Tochterfirma	New subsidiary
+Neuer Bereich	New area
+Löschen geht nur ohne Einheiten darunter.	Can only be deleted without units below it.
+Löschen geht nur ohne Personen.	Can only be deleted without people.
+Wer hat hier Zugriff?	Who has access here?
+Die Stufe gilt für diese Einheit und alles darunter.	The level applies to this unit and everything below it.
+Keine eigene Zuweisung.	No assignment of its own.
+Kontogruppe	Account group
+Zugriff dieses Kontos bzw. dieser Gruppe öffnen	Open the access of this account or group
+Geerbt von oben	Inherited from above
+aus {}	from {}
+Dorthin	Go there
+Darunter	Below
+Name und Löschen	Name and delete
+Umbenennen	Rename
+Jede Änderung gilt sofort und steht im Protokoll.	Every change applies immediately and is recorded in the log.
+Zugriff von {}	Access of {}
+Hat hier Zugriff	Has access here
+Noch kein Zugriff	No access yet
+Administrator: hat überall „Verwalten“. Zuweisungen hier wirken erst, wenn die Rolle entfällt.	Administrator: has “Manage” everywhere. Assignments here only take effect once the role is removed.
+lesen: Personen und Rechte ansehen	read: view people and rights
++ erstellen: Rechte beantragen, Entzug anfragen	+ create: request rights, ask for removal
++ bearbeiten: Rechte direkt ändern, Anträge genehmigen	+ edit: change rights directly, approve requests
+Stufen in {}	Levels in {}
+Einheit	Unit
+Woher	Source
+eigene Zuweisung	own assignment
+geerbt (von oben oder über eine Gruppe); hier nur höher setzbar	inherited (from above or via a group); can only be raised here
+Zusatzstufen in {}	Extra levels in {}
+Schon geerbt: {}	Already inherited: {}
+Eigene Zuweisung entfernen	Remove own assignment
+Keine eigene Zuweisung	No assignment of its own
+Kacheln hinzufügen, entfernen, verschieben und in der Breite ändern	Add, remove, move and resize tiles
+Anpassen	Customize
+Zurück zur kleinen Ansicht (Esc)	Back to the small view (Esc)
+Zurück zur kleinen Ansicht	Back to the small view
+Verkleinern	Shrink
+Übersicht anpassen	Customize overview
+Kacheln ziehen, um sie zu verschieben. Mit − und + ändert sich die Breite, mit ✕ verschwindet eine Kachel. Die Anordnung merkt sich dieser Browser.	Drag tiles to move them. − and + change the width, ✕ hides a tile. This browser remembers the layout.
+Hinzufügen:	Add:
+alle Kacheln sind sichtbar	all tiles are visible
+Standard wiederherstellen	Restore default
+Keine Kacheln gewählt.	No tiles selected.
+Nach vorn	Move forward
+{} nach vorn	Move {} forward
+Nach hinten	Move back
+{} nach hinten	Move {} back
+Schmaler	Narrower
+{} schmaler	{} narrower
+Breiter	Wider
+{} breiter	{} wider
+{} ausblenden	Hide {}
+Seiten mit einem Klick	Pages in one click
+{} zum Umsetzen	{} to carry out
+Offene Anträge (Zahl)	Open requests (number)
+Abweichungen (Zahl)	Deviations (number)
+Offene Anträge (Tabelle)	Open requests (table)
+Schnellzugriff	Quick access
+Aufklappen	Expand
+Einklappen	Collapse
+CSV mit Hash-Kette	CSV with hash chain
+Suche leeren	Clear search
+Gesetzte Filter	Active filters
+Filter {} entfernen	Remove filter {}
+Alle zurücksetzen	Reset all
+Als Ansicht speichern	Save as view
+{} Anträge	{} requests
+Bezeichnung, Beschreibung oder Person	Name, description or person
+Protokoll durchsuchen	Search audit log
+Nachweise für Audits nach ISO 27001 und NIS2.	Audit evidence for ISO 27001 and NIS2.
+nie bestätigt	never confirmed
+In Ordnung	All good
+Überblick	Overview
+Freigabe	Approval
+Der Überblick über alles, was ansteht. Ein Klick auf eine Zahl öffnet die passende Liste, offene Anträge lassen sich direkt genehmigen oder ablehnen. „Filter“ und der Zeitraum oben gelten für alle Kacheln; „Anpassen“ ordnet die Kacheln neu und blendet sie ein oder aus.	The overview of everything that is due. Click a number to open the matching list; open requests can be approved or rejected right here. "Filter" and the time range at the top apply to all tiles; "Customize" rearranges the tiles and shows or hides them.
+Verlängerung beantragt. Jemand mit „Verwalten“ entscheidet.	Extension requested. Someone with "manage" decides.
+„{}“ verlängern	Extend "{}"
+{} hat das Recht bis {}. Die Verlängerung ist ein Antrag und braucht dieselben Freigaben wie das Erteilen.	{} has this permission until {}. The extension is a request and needs the same approvals as granting it.
+Neues Enddatum	New end date
+Warum wird das Recht weiter gebraucht?	Why is the permission still needed?
+Verlängerung beantragen	Request extension
+als Führungskraft	as manager
+als Sponsor	as sponsor
+„{}“ für {} verlängern	Extend "{}" for {}
+Verlängern	Extend
+Dieses Passwort ist leicht zu erraten (bekanntes Wort, Jahreszahl, Zahlen- oder Tastaturfolge). Bitte z. B. drei, vier zufällige Wörter nehmen.	This password is easy to guess (common word, year, number or keyboard sequence). Try three or four random words instead.
+Die Person hat „{}“ schon über die Rolle {}.	The person already has "{}" via the role {}.
+„{}“ gilt bis {}. Für eine Verlängerung bitte ein späteres Enddatum angeben.	"{}" is valid until {}. For an extension, please enter a later end date.
+Alles, wofür du gerade zuständig bist. Erledigtes verschwindet von selbst.	Everything you are currently responsible for. Done items disappear by themselves.
+Anträge aus den Bereichen, die du siehst. Unter jedem Antrag steht, welche Freigaben noch fehlen.	Requests from the areas you can see. Each request shows which approvals are still missing.
+bis {} Personen	up to {} people
+Pakt ist für Computer ausgelegt. Auf diesem Gerät ist die Darstellung verkleinert.	Pakt is designed for computers. On this device the view is scaled down.
+Sicherheitsupdate {}	Security update {}
+Update {}	Update {}
+Für dieses Microsoft-Konto gibt es in Pakt kein Konto. Bitte an die Administration wenden.	There is no Pakt account for this Microsoft account. Please contact your administrators.
+Die Anmeldung hat zu lange gedauert. Bitte erneut versuchen.	Signing in took too long. Please try again.
+Die Anmeldung bei Microsoft wurde abgebrochen.	Sign-in with Microsoft was cancelled.
+Die E-Mail-Adresse passt zu mehreren Konten. Bitte an die Administration wenden.	The email address matches several accounts. Please contact your administrators.
+Dieses Microsoft-Konto ist schon mit einem anderen Konto in Pakt verknüpft.	This Microsoft account is already linked to another Pakt account.
+Dieses Konto wird aus Sicherheitsgründen nicht automatisch mit Microsoft verknüpft. Bitte mit Passwort anmelden und unter Mein Konto verknüpfen.	For security reasons this account is not linked to Microsoft automatically. Please sign in with your password and link it under My account.
+Die Anmeldung mit Microsoft ist fehlgeschlagen.	Sign-in with Microsoft failed.
+Eine Sitzung dauert aus Sicherheitsgründen höchstens 10 Stunden. Pakt meldet dich in {} ab; bitte jetzt speichern und danach erneut anmelden.	For security reasons a session lasts at most 10 hours. Pakt will sign you out in {}; please save now and sign in again afterwards.
+Weiterarbeiten	Keep working
+Jetzt abmelden	Sign out now
+Aus Sicherheitsgründen abgemeldet: Eine Sitzung dauert höchstens 10 Stunden. Bitte erneut anmelden.	Signed out for security reasons: a session lasts at most 10 hours. Please sign in again.
+ Anker der Kette: {}.	 Chain anchor: {}.
+gültig bis {}	valid until {}
+Antrag #{}	Request #{}
+Alle Anträge zeigen	Show all requests
+Diesen Antrag gibt es nicht oder du darfst ihn nicht sehen.	This request does not exist or you are not allowed to see it.
+Antrag öffnen	Open request
+Verwaltung → {}	Administration → {}
+Person, Seite, Rolle, Recht oder #Antrag …	Person, page, role, permission or #request …
+Es gibt nicht gespeicherte Änderungen. Trotzdem verlassen?	There are unsaved changes. Leave anyway?
+Änderungen verwerfen?	Discard changes?
+Es gibt nicht gespeicherte Änderungen. Beim Weitergehen gehen sie verloren.	There are unsaved changes. They will be lost if you continue.
+Verwerfen	Discard
+Weitergegeben.	Passed on.
+Beantragt	Requested
+Du	You
+du bist dran	it is your turn
+Wirksam	Effective
+noch nicht umgesetzt	not yet applied
+Schritt {}	Step {}
+Anmeldung	Sign-in
+Anmeldung fehlgeschlagen	Sign-in failed
+Abweichung geklärt	Deviation resolved
+Änderung beantragt	Change requested
+Änderung bestätigt	Change confirmed
+Agent abgewiesen	Agent rejected
+Agent aktualisiert	Agent updated
+Agent angelegt	Agent created
+Agent geändert	Agent changed
+Einmal-Code für Agent erneuert	Agent one-time code renewed
+Schlüssel eines Agenten erneuert	Agent key renewed
+Ansicht geteilt	View shared
+Antrag abgelehnt	Request rejected
+Freigabe erteilt	Approval given
+Antrag genehmigt	Request approved
+Rückfrage zu einem Antrag	Question on a request
+Antrag zurückgezogen	Request withdrawn
+Antrag gestellt	Request submitted
+Sammelantrag gestellt	Batch request submitted
+API-Schlüssel angelegt	API key created
+API-Schlüssel widerrufen	API key revoked
+Auskunft erstellt	Data access report created
+Ausstattung angelegt	Equipment created
+Ausstattung ausgegeben	Equipment issued
+Ausstattung geändert	Equipment changed
+Austritt aufgehoben	Exit cancelled
+Austritt sofort	Immediate exit
+Beispieldaten entfernt	Sample data removed
+Bereich angelegt	Area created
+Bereich geändert	Area changed
+Bereich gelöscht	Area deleted
+Bericht exportiert	Report exported
+Bestätigung fehlgeschlagen	Confirmation failed
+Checklistenvorlage angelegt	Checklist template created
+Checklistenvorlage geändert	Checklist template changed
+Checklistenvorlage gelöscht	Checklist template deleted
+Einrichtungshinweis	Setup hint
+Einstellung geändert	Setting changed
+Einstellung geprüft	Setting checked
+Einstellung zurückgesetzt	Setting reset
+Erneut bestätigt	Re-confirmed
+Fristen geändert	Deadlines changed
+Funktionstrennung angelegt	Separation of duties created
+Funktionstrennung entfernt	Separation of duties removed
+Gruppe angelegt	Group created
+Gruppe geändert	Group changed
+Gruppe gelöscht	Group deleted
+Katalog geändert	Catalogue changed
+Konto angelegt	Account created
+Konto geändert	Account changed
+Kontoeinstellungen geändert	Account settings changed
+Profil geändert	Profile changed
+Konto zugeordnet	Account linked
+Zuordnung eines Kontos gelöst	Account link removed
+Liste exportiert	List exported
+Mitglied entfernt	Member removed
+Mitglied hinzugefügt	Member added
+Passkey eingerichtet	Passkey set up
+Passkey entfernt	Passkey removed
+Passwortänderung abgelehnt	Password change rejected
+Passwort geändert	Password changed
+Passwort zurückgesetzt	Password reset
+Person geändert	Person changed
+Protokollanker geprüft	Log anchor checked
+Recht entzogen	Permission revoked
+Recht erteilt	Permission granted
+Rezertifizierung: behalten	Recertification: kept
+Rezertifizierung: entzogen	Recertification: revoked
+Rezertifizierung: weitergegeben	Recertification: passed on
+Rolle angelegt	Role created
+Rolle entzogen	Role revoked
+Rolle zugeordnet	Role assigned
+Rolle gelöscht	Role deleted
+Recht in Rolle aufgenommen	Permission added to role
+Recht aus Rolle entfernt	Permission removed from role
+Rollen: Sammelaktion	Roles: bulk action
+Ruhezeit beendet	Dormancy ended
+Ruhezeit geplant	Dormancy planned
+Selbstprüfung	Self-check
+Sitzung beendet	Session ended
+Anmeldung mit Microsoft verknüpft	Microsoft sign-in linked
+Verknüpfung mit Microsoft abgelehnt	Microsoft link rejected
+Umsetzung eingestellt	Fulfilment stopped
+Umsetzung erledigt	Fulfilment done
+Umsetzung fehlgeschlagen	Fulfilment failed
+Umsetzung wiederholt	Fulfilment retried
+Update-Kanal geändert	Update channel changed
+Vertretung angelegt	Deputy added
+Vertretung beendet	Deputy ended
+Verwaltung geändert	Administration changed
+Netze der Verwaltung geändert	Administration networks changed
+Zeitplan gelöscht	Schedule deleted
+Zusatzstufe entzogen	Extra level revoked
+Zusatzstufe vergeben	Extra level granted
+Zwei-Faktor eingerichtet	Two-factor set up
+Zwei-Faktor-Code falsch	Two-factor code wrong
+Zwei-Faktor zurückgesetzt	Two-factor reset
+Ticket angelegt	Ticket created
+Keine Entscheidung wartet auf dich	No decision is waiting for you
+1 Entscheidung wartet auf dich	1 decision is waiting for you
+{} Entscheidungen warten auf dich	{} decisions are waiting for you
+{} offene Anträge insgesamt	{} open requests in total
+
+Tastatur	Keyboard
+Prüfung	Review
+Person, Seite oder Bereich suchen	Search for a person, page or area
+Zwischen den Bereichen wechseln	Switch between sections
+Verwaltung öffnen	Open administration
+Diese Hilfe öffnen	Open this help
+Dialog schließen	Close dialog
+Hilfe	Help
+, {} Std.	, {} h
+gilt bis {}	valid until {}
+Zweite Person	Second person
+freigegeben	approved
+Was ist schiefgegangen?	What went wrong?
+Früher	Earlier
+Später	Later
+Auf der Übersicht	On the overview
+Zeitraum verschieben	Move the time range
+Kachel groß ansehen	View tile large
+Antrag wählen	Select a request
+Inspektor öffnen	Open the inspector
+Antrag genehmigen	Approve the request
+Zurück zur Übersicht	Back to the overview
+Beantragen	Request access
+Geräte und Checklisten	Devices and checklists
+IT-Aufgaben	IT tasks
+IT-Aufgaben offen	IT tasks open
+Offene IT-Aufgaben	Open IT tasks
+Auf dieser Seite	On this page
+Der Schritt im Zielsystem (AD, Entra ID, Dateiserver, Exchange), der aus einer genehmigten Änderung folgt. Ein Recht gilt erst als wirksam, wenn die IT-Aufgabe erledigt ist.	The step in the target system (AD, Entra ID, file server, Exchange) that follows from an approved change. A permission only takes effect once the IT task is done.
+Konten und Geräte	Accounts and devices
+Mit Person vergleichen	Compare with person
+{}, Version {}	{}, version {}
+{}, zuletzt benutzt {}	{}, last used {}
+, {} weitergegeben	, {} passed on
+{}, fällig {}, gestartet {} von {}, {} von {} entschieden, {} entzogen	{}, due {}, started {} by {}, {} of {} decided, {} revoked
+{}, {}, {}, Führungskraft {}	{}, {}, {}, manager {}
+von Hand, {}	manually, {}
+Sammelantrag für {}, {} Rechte	Bulk request for {}, {} permissions
+{}, ohne Person in Pakt	{}, no person in Pakt
+1 Gruppe, angelegt {}	1 group, created {}
+keine Person, {}	no person, {}
+, aus dem Abgleich	, from reconciliation
+Konto, in keiner Kontogruppe	Account, in no account group
+, bis {}	, until {}
+{}, {}, {}, {}, Führungskraft {}	{}, {}, {}, {}, manager {}
+, seit {} Tagen	, for {} days
+Konto, Mitglied in {}	Account, member of {}
+, verweigert	, denied
+{}, {} Personen	{}, {} people
+{} Mitglieder, {}, {}	{} members, {}, {}
+, stundenweise	, hourly
+eingerichtet, Pflicht	set up, required
+Kontogruppe, {} Mitglieder	Account group, {} members
+{} Zeilen, {} für dich	{} rows, {} for you
+Zeile {}, {}	Line {}, {}
+Rolle: {}	Role: {}
+{}, fällig	{}, due
+{}, gestartet {} von {}{}	{}, started {} by {}{}
+, hier nicht änderbar	, not changeable here
+, eskaliert	, escalated
+, prüft {}	, reviewed by {}
+Person: {}, {}	Person: {}, {}
+Zugang nur mit eigenem Konto, Sitzung endet nach 30 Minuten ohne Aktivität	Access only with your own account, session ends after 30 minutes of inactivity
+{}, fällig {}	{}, due {}
+Recht: {}	Permission: {}
+{}, {} Wiederherstellungscodes übrig	{}, {} recovery codes left
+„{}“, beantragt von {} am {}	"{}", requested by {} on {}
+{}, {} laufen	{}, {} running
+, {}, prüft {}	, {}, reviewed by {}
+{} Gruppen, angelegt {}	{} groups, created {}
+{} offen, {} für dich	{} open, {} for you
+{} behalten, {} entzogen, {} offen	{} kept, {} revoked, {} open
+{} von {}, Frist {}	{} of {}, due {}
+Pflicht, fehlt noch	required, still missing
+direkt, außerdem {}	direct, also {}
+, gesperrt	, locked
+Kontogruppe, 1 Mitglied	Account group, 1 member
+{} von {} am {}, Grund: {}	{} by {} on {}, reason: {}
+direkt, gilt für alles darunter	direct, applies to everything below
+{}, bis {}	{}, until {}
+{}, Risiko {}	{}, risk {}
+freiwillig, aus	optional, off
+vorhanden, {}	held, {}
+{}, angelegt von {}	{}, created by {}
+, seit gestern	, since yesterday
+zuletzt gemeldet {}, Abgleich {}	last report {}, reconciliation {}
+{}, {}, Risiko {}{}	{}, {}, risk {}{}
+, seit heute	, since today
+Person: {}, keine E-Mail	Person: {}, no email
+Hier stehen die Personen, bei denen du als Führungskraft eingetragen bist. Eintritt melden: Daten, Ausstattung und Rechte in einem Formular. Austritt melden: Die IT bekommt sofort ihre Liste, du siehst den Fortschritt. Rechte beantragst du an der Person; „Nicht mehr nötig“ wird ein Antrag auf Entzug.	These are the people you are entered as manager for. Report a joiner: details, equipment and access in one form. Report a leaver: IT gets its list right away and you see the progress. Request access on the person; “No longer needed” becomes a removal request.
+Diese Seite gibt es für Führungskräfte nicht.	This page is not available to managers.
+Jetzt umsetzen dürfen Admins, wer im Bereich „Verwalten“ hat, und die Gruppe, die Konten sperrt.	Only admins, people with “Manage” in the area and the group that disables accounts can carry this out now.
+Du bist bei niemandem als Führungskraft eingetragen.	You are not entered as manager for anyone.
+Bitte mindestens ein Recht wählen oder beschreiben, was fehlt.	Please choose at least one access right or describe what is missing.
+Höchstens 25 Rechte auf einmal.	At most 25 access rights at once.
+Deiner eigenen Person ist kein Bereich zugeordnet. Bitte die Personalabteilung fragen.	Your own person record has no area. Please ask HR.
+Technische Konten legt die IT an.	Technical accounts are created by IT.
+Diese Frage gibt es im Eintrittsformular nicht (mehr). Bitte die Seite neu laden.	This question is not (or no longer) part of the joiner form. Please reload the page.
+Bitte den letzten Arbeitstag angeben.	Please enter the last working day.
+Der Austritt kann nicht vor dem Eintritt liegen.	The leaving date cannot be before the start date.
+Externe haben immer ein Enddatum. Bitte ein neues Datum melden.	Externals always have an end date. Please report a new date.
+Es ist kein Austritt gemeldet.	No leaving date has been reported.
+Austritt {} · IT {} von {}	Leaving {} · IT {} of {}
+ab {}	from {}
+Entzug „{}“ beantragt	Removal of “{}” requested
+„{}“ beantragt	“{}” requested
+{} · wartet auf {}	{} · waiting for {}
+Mein Team ({})	My team ({})
+Mein Team	My team
+Deine Mitarbeitenden und ihre Rechte. Eintritte und Austritte meldest du hier; die IT bekommt alles, was zu tun ist.	Your team and their access. Report joiners and leavers here; IT gets everything that needs doing.
+Austritt melden	Report leaver
+Austritt zurücknehmen	Withdraw leaving date
+Austritt zurückgenommen.	Leaving date withdrawn.
+Austritt zum {}	Leaving on {}
+fristlos	without notice
+IT: {} von {} Punkten erledigt	IT: {} of {} items done
+Eintritt: {} von {} Punkten noch offen	Joining: {} of {} items still open
+Keine Rechte.	No access rights.
+über Rolle {}	via role {}
+Rolle passt nicht mehr	Role no longer fits
+Entzug beantragt	Removal requested
+Nicht mehr nötig	No longer needed
+Recht suchen	Search access rights
+z. B. Postfach, Ordner, Lizenz	e.g. mailbox, folder, licence
+Nichts gefunden. Unten unter „Fehlt etwas?“ beschreiben.	Nothing found. Describe it below under “Anything missing?”.
+Eintritt gemeldet: {}. Die IT und die Freigaben sind informiert.	Joiner reported: {}. IT and the approvers have been informed.
+Eintritt melden	Report joiner
+Erster Arbeitstag	First working day
+Extern (befristet, z. B. Leiharbeit)	External (fixed term, e.g. temporary staff)
+Keine Fragen hinterlegt.	No questions set up.
+Wie bei	Same as
+– Kollegin oder Kollegen wählen –	– choose a colleague –
+Fehlt etwas?	Anything missing?
+Recht, das es noch nicht gibt, z. B. Adobe Creative Cloud	Access that does not exist yet, e.g. Adobe Creative Cloud
+Recht beantragt. Die Freigabe läuft, du siehst den Stand an der Person.	Access requested. Approval is under way; you can see the status on the person.
+Recht beantragen für {}	Request access for {}
+Wofür wird das Recht gebraucht?	What is the access needed for?
+Hinweis an die Verwaltung geschickt.	Note sent to the administrators.
+„{}“ nicht mehr nötig	“{}” no longer needed
+Rolle „{}“ passt nicht mehr	Role “{}” no longer fits
+Das wird ein Antrag auf Entzug. Jemand anderes gibt ihn frei, danach entfernt die IT das Recht.	This becomes a removal request. Someone else approves it, then IT removes the access.
+Rollen verwaltet die Verwaltung des Bereichs. Sie bekommt deinen Hinweis.	Roles are managed by the area's administrators. They will receive your note.
+Austritt gemeldet: {}. Die IT hat ihre Liste bekommen.	Leaver reported: {}. IT has received its list.
+Austritt melden: {}	Report leaver: {}
+Die IT bekommt sofort ihre Liste: Konten sperren, Rechte entziehen, Geräte zurücknehmen. Du siehst hier den Fortschritt.	IT gets its list right away: disable accounts, remove access, collect devices. You can follow the progress here.
+z. B. eigene Kündigung, Vertragsende	e.g. resignation, end of contract
+Fristlos: Die IT wird sofort mit Vorrang benachrichtigt.	Without notice: IT is notified immediately with priority.
+Austrittsakte	Leaver file
+Austritt von {} jetzt umsetzen?	Carry out leaving of {} now?
+Alle Rechte und Rollen werden sofort entzogen, offene Anträge zurückgezogen und die Konten zum Sperren gemeldet. Das lässt sich nicht rückgängig machen.	All access and roles are removed immediately, open requests withdrawn and the accounts reported for disabling. This cannot be undone.
+Jetzt umsetzen	Carry out now
+Austritt umgesetzt. Die Entzüge stehen jetzt als Aufgaben in der Akte.	Leaving carried out. The removals are now tasks in the file.
+Austrittsakte: {}	Leaver file: {}
+Alles, was beim Austritt zu tun ist: die Liste der IT, Rückgaben und die Rechte, die entzogen werden.	Everything to do when someone leaves: IT's list, returns and the access that will be removed.
+ohne Angabe	not given
+Fortschritt	Progress
+{} von {} erledigt	{} of {} done
+vollständig	complete
+Liste der IT	IT's list
+Keine Punkte. Austrittspunkte entstehen aus den Vorlagen unter Verwaltung → Checklisten.	No items. Leaver items come from the templates under Administration → Checklists.
+Rechte, die entzogen werden	Access that will be removed
+wird am {} entzogen	removed on {}
+Entzüge und Sperren	Removals and disabling
+Frage an die Führungskraft	Question for the manager
+Frage an die Führungskraft: erscheint im Eintrittsformular von „Mein Team“ und entsteht nur, wenn sie angekreuzt wird	Question for the manager: appears in the “My team” joiner form and is only created when ticked
+Austrittsakte öffnen	Open leaver file
+Das Vertragsende kann nicht vor dem ersten Arbeitstag liegen.	The end of contract cannot be before the first working day.
+Diesen Austritt hat die Personalabteilung oder die Verwaltung geplant. Bitte dort ändern lassen.	This leaving date was planned by HR or the administrators. Please ask them to change it.
+{} · befristet bis {}	{} · fixed term until {}
+Art (vorgeschlagen)	Type (suggested)
+Microsoft-Lizenzen	Microsoft licences
+Teams und Gruppen	Teams and groups
+Postfächer und Verteiler	Mailboxes and distribution lists
+Ordnerberechtigungen	Folder permissions
+Anwendungen	Applications
+Fernzugriff	Remote access
+am {}	on {}
+bereitgestellt	provided
+erledigt am {}	done on {}
+beantragt, IT noch offen	requested, IT still open
+Noch nichts gewählt	Nothing selected yet
+1 Recht gewählt	1 permission selected
+{} Rechte gewählt	{} permissions selected
+1 Eintrag	1 entry
+{} Einträge	{} entries
+{} gewählt	{} selected
+hohes Risiko	high risk
+seit heute	since today
+seit 1 Tag	for 1 day
+seit {} Tagen	for {} days
+{} fehlgeschlagen	{} failed
+{} überfällig	{} overdue
+Aufgabe	Task
+Punkte	Items
+Standardpaket	Standard package
+Noch keine Rechte. Übernimm Microsoft-Lizenzen, Portale und mehr aus dem Standardpaket.	No rights yet. Take over Microsoft licenses, portals and more from the standard package.
+Standardpaket öffnen	Open standard package
+Nichts ausgewählt.	Nothing selected.
+Unbekannter Eintrag im Standardpaket.	Unknown entry in the standard package.
+Die zuständige Gruppe gibt es nicht.	The responsible group does not exist.
+1 Eintrag übernommen	1 entry taken over
+{} Einträge übernommen	{} entries taken over
+{} übernommen, {} schon vorhanden	{} taken over, {} already there
+Standardpaket übernehmen	Take over standard package
+Wähle, was deine Firma nutzt. Alles wird ein normaler Eintrag und bleibt änderbar.	Choose what your company uses. Everything becomes a normal entry and stays editable.
+Suchen	Search
+z. B. Business Premium, Laptop, VPN	e.g. Business Premium, laptop, VPN
+{} übernehmen	Take over {}
+zuständig	responsible
+{} von {} gewählt	{} of {} selected
+Alle wählen	Select all
+bereits angelegt	already created
+Microsoft-Lizenzen, Portale und Ausstattung zum Übernehmen	Microsoft licenses, portals and equipment to take over
+Microsoft 365 Business (bis 300 Personen)	Microsoft 365 Business (up to 300 people)
+Für Firmen bis 300 Personen.	For companies with up to 300 people.
+Microsoft 365 Enterprise	Microsoft 365 Enterprise
+Ohne Obergrenze; die EEA-Pakete ohne Teams brauchen zusätzlich Microsoft Teams EEA.	No upper limit; the EEA plans without Teams also need Microsoft Teams EEA.
+Frontline (Schicht, Produktion, Filiale)	Frontline (shifts, production, branches)
+Für Beschäftigte ohne eigenen PC.	For employees without their own PC.
+Zusatzlizenzen	Add-on licenses
+Zusätze zu einem Paket: Teams, Copilot, Exchange, Visio, Planner und Project, Power Platform.	Add-ons to a plan: Teams, Copilot, Exchange, Visio, Planner and Project, Power Platform.
+Sicherheit und Verwaltung	Security and management
+Einzeln, wenn sie nicht schon im Paket enthalten sind.	Separately, if not already included in the plan.
+Portale und Anwendungen	Portals and applications
+Allgemein benannt; nach dem Übernehmen an eure Systeme anpassen.	Named generically; adapt to your systems after taking them over.
+Zugang von außen ins Firmennetz.	Access to the company network from outside.
+Ausstattung (Frage an die Führungskraft)	Equipment (question for the manager)
+Die Führungskraft kreuzt beim Eintritt an, was nötig ist.	The manager ticks what is needed when someone joins.
+Checklistenpunkte bei Ein- und Austritt	Checklist items for joining and leaving
+Entstehen bei jedem Ein- bzw. Austritt für die zuständige Gruppe.	Created for the responsible group whenever someone joins or leaves.
+genehmigt, Umsetzung läuft	approved, being implemented
+{} beantragt, {} übersprungen: hat die Person schon oder ist schon beantragt.	{} requested, {} skipped: the person already has it or it is already requested.
+Verlängern darf nur der Sponsor oder die Personalabteilung. Ein früheres Vertragsende kannst du melden.	Only the sponsor or HR can extend this. You can report an earlier contract end.
+Die Person hat alles Gewählte schon, oder es ist schon beantragt.	The person already has everything selected, or it has already been requested.
+Der Schlüssel eines Administratorkontos darf nur lesen. Für schreibende Anbindungen gibt es ein eigenes Konto mit den nötigen Stufen.	The key of an administrator account may only read. For write integrations, use a separate account with the levels it needs.
+Der Schlüssel eines Administratorkontos darf nur lesen. Lege für schreibende Anbindungen ein eigenes Konto mit den nötigen Stufen an.	The key of an administrator account may only read. For write integrations, create a separate account with the levels it needs.
+Dich selbst als Führungskraft einzutragen, überlässt du jemand anderem.	Someone else enters you as manager.
+Deine eigene Rückgabe und deine Austrittsliste hakt jemand anderes ab.	Someone else ticks off your own return and your exit list.
+Rechte mit hohem Risiko und privilegierte Rechte gehören nicht in eine Rolle mit Regel: Sie gingen sofort an alle, auf die die Regel passt. Beantrage sie einzeln mit Freigabe oder nimm sie in eine Rolle ohne Regel.	Rights with high risk and privileged rights do not belong in a role with a rule: they would go at once to everyone the rule matches. Request them one by one with approval, or put them in a role without a rule.
+Das Administratorkonto hat noch sein Startpasswort. Bitte zuerst die Administratorrolle entziehen (vier Augen).	The administrator account still has its initial password. Please revoke the administrator role first (four-eyes principle).
+Ein Administratorkonto bekommt kein Einmalpasswort. Bitte zuerst die Administratorrolle entziehen (vier Augen).	An administrator account does not get a one-time password. Please revoke the administrator role first (four-eyes principle).
+„{}“ passt auf mehrere Personen; bitte die Personalnummer angeben.	"{}" matches several people; please give the personnel number.
+Sponsor „{}“ gibt es nicht.	Sponsor "{}" does not exist.
+{} sperren und die Administratorrolle entziehen	Lock {} and revoke the administrator role
+gesperrt, Administratorrolle entzogen	locked, administrator role revoked
+Passkey ohne Passwort für ein Konto nur mit Microsoft-Anmeldung	Passkey without password for an account limited to Microsoft sign-in
+{} überholt (Aufgabe inzwischen geschlossen)	{} obsolete (task closed in the meantime)
+#{} „{}“ bei {}: {} {} ist überholt, die Aufgabe wurde inzwischen geschlossen; bitte das Ticket schließen	#{} "{}" for {}: {} {} is obsolete, the task was closed in the meantime; please close the ticket

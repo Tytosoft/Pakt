@@ -1,0 +1,52 @@
+# Dependency checks with cargo-deny (tools/supply-chain.sh): known vulnerabilities
+# (RustSec), yanked versions, licences and sources. If a check fails, there is no release.
+
+[graph]
+targets = ["x86_64-unknown-linux-gnu", "wasm32-unknown-unknown"]
+
+[advisories]
+version = 2
+yanked = "deny"
+# Exceptions only with a justification and the date of review; review again at the next major update at the latest.
+ignore = [
+    # Marvin attack: affects operations with the private RSA key (decryption, signing).
+    # Pakt uses `rsa` only to verify Microsoft signatures (OIDC) with public keys; private
+    # keys exist only in tests. No secret that could leak. Reviewed on 2026-11-21.
+    { id = "RUSTSEC-2023-0071", reason = "nur Signaturprüfung mit öffentlichen Schlüsseln (oidc.rs)" },
+    # Timing behaviour of crypto-bigint 0.5 (via p256/elliptic-curve 0.13) with secret numbers. Pakt
+    # uses p256 only to verify passkey signatures: public key, public signature, no
+    # secrets. Fixed only in p256 0.14. Reviewed on 2026-11-21.
+    { id = "RUSTSEC-2026-0387", reason = "nur ECDSA-Prüfung mit öffentlichen Werten (webauthn.rs)" },
+]
+
+[licenses]
+version = 2
+confidence-threshold = 0.9
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "Unicode-3.0",
+]
+
+# Our own crates (publish = false) are licensed under AGPL-3.0 (LICENSE) and are not checked.
+[licenses.private]
+ignore = true
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+# Our own crates depend on each other via paths.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
