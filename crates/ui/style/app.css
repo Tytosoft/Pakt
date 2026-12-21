@@ -862,7 +862,7 @@ progress.bar.wide { max-width: 26.25rem; }
   .pick-row { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Placeholder without a key so that the counters in the navigation line up. */
+/* Placeholder for menu items without a shortcut: never shown. */
 .rg-nav-item kbd.nokey { visibility: hidden; }
 
 /* Notice on small devices (see body above). */
@@ -874,7 +874,8 @@ progress.bar.wide { max-width: 26.25rem; }
 
 /* ------------------------------------------------------------------ Page layout */
 /* The background lets the navigation column visually reach all the way down, also on long pages. */
-.rg { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); grid-template-rows: 3rem minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--bar) calc(13.5rem - 1px), var(--line) calc(13.5rem - 1px) 13.5rem, var(--bg) 13.5rem); }
+/* Wide enough for the longest menu label in German and English ("Geräte und Checklisten") on one line. */
+.rg { --side-w: 15rem; display: grid; grid-template-columns: var(--side-w) minmax(0, 1fr); grid-template-rows: 3rem minmax(0, 1fr); min-height: 100vh; background: linear-gradient(to right, var(--bar) calc(var(--side-w) - 1px), var(--line) calc(var(--side-w) - 1px) var(--side-w), var(--bg) var(--side-w)); }
 .rg.nav-shut { grid-template-columns: 3.5rem minmax(0, 1fr); background: linear-gradient(to right, var(--bar) calc(3.5rem - 1px), var(--line) calc(3.5rem - 1px) 3.5rem, var(--bg) 3.5rem); }
 
 .rg-top { grid-column: 1 / -1; position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 0.75rem; height: 3rem; padding: 0 0.75rem; border-bottom: 1px solid var(--line); background: var(--bar); }
@@ -900,14 +901,17 @@ progress.bar.wide { max-width: 26.25rem; }
 
 .rg-side { align-self: start; position: sticky; top: 3rem; height: calc(100vh - 3rem); display: flex; flex-direction: column; gap: 0.625rem; padding: 0.625rem 0.5rem; border-right: 1px solid var(--line); background: var(--bar); overflow-y: auto; }
 .rg-nav { display: grid; gap: 1px; }
-.rg-nav-item { position: relative; display: grid; grid-template-columns: 1.125rem minmax(0, 1fr) auto auto; gap: 0.625rem; align-items: center; padding: 0.4375rem 0.5625rem; color: var(--ink-2); font-weight: 500; text-align: left; }
+.rg-nav-item { position: relative; display: grid; grid-template-columns: 1.125rem minmax(0, 1fr); gap: 0.625rem; align-items: center; padding: 0.4375rem 0.5625rem; color: var(--ink-2); font-weight: 500; text-align: left; }
 .rg-nav-item:hover { background: var(--hover); color: var(--ink); }
 .rg-nav-item.on { background: var(--surface-2); color: var(--ink); box-shadow: inset 2px 0 0 var(--accent); }
 .rg-nav-item .ico { color: var(--muted); }
 .rg-nav-item.on .ico { color: var(--accent-text); }
-.rg-nav-item em { padding: 0 0.375rem; background: var(--accent-soft); color: var(--accent-text); font-family: var(--mono); font-size: 0.8125rem; font-style: normal; }
-.rg-nav-item kbd { opacity: 0; transition: opacity .15s; }
+.rg-nav-item em { grid-column: 3; grid-row: 1; padding: 0 0.375rem; background: var(--accent-soft); color: var(--accent-text); font-family: var(--mono); font-size: 0.8125rem; font-style: normal; }
+.rg-nav-l { white-space: nowrap; }
+/* Only a counter opens a third column; the shortcut takes no room of its own: on hover it shows in place of the counter. */
+.rg-nav-item kbd { position: absolute; top: 50%; right: 0.5625rem; transform: translateY(-50%); opacity: 0; transition: opacity .15s; }
 .rg-nav-item:hover kbd, .rg-nav-item:focus-visible kbd { opacity: 1; }
+.rg-nav-item:is(:hover, :focus-visible):has(kbd:not(.nokey)) em { visibility: hidden; }
 .rg-side-foot { display: flex; align-items: center; gap: 0.625rem; margin-top: auto; padding: 0.625rem 0.5rem; border-top: 1px solid var(--line); font-size: 0.8125rem; }
 .rg-side-t { display: grid; }
 /* Version at the bottom of the navigation; administrators also see an available update here. */
@@ -924,7 +928,7 @@ progress.bar.wide { max-width: 26.25rem; }
 /* Collapsed: icons only, number as a dot. */
 .nav-shut .rg-nav-item { grid-template-columns: 1.125rem; justify-content: center; padding: 0.5625rem 0; }
 .nav-shut .rg-nav-l, .nav-shut .rg-nav-item kbd, .nav-shut .rg-side-t { display: none; }
-.nav-shut .rg-nav-item em { position: absolute; top: 2px; right: 0.25rem; padding: 0 0.25rem; font-size: 0.625rem; }
+.nav-shut .rg-nav-item em { grid-column: auto; grid-row: auto; position: absolute; top: 2px; right: 0.25rem; padding: 0 0.25rem; font-size: 0.625rem; }
 .nav-shut .rg-side-foot { justify-content: center; padding: 0.625rem 0; }
 .nav-shut .rg-ver { justify-content: center; padding: 0.375rem 0 0.625rem; }
 .nav-shut .rg-ver-t, .nav-shut .rg-ver-l, .nav-shut .rg-ver-ok { display: none; }
