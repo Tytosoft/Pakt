@@ -27,6 +27,7 @@ mod operations;
 mod pages;
 mod protocol;
 mod reauth;
+mod request_page;
 mod security;
 mod settings;
 mod setup;

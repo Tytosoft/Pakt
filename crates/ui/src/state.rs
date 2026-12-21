@@ -153,6 +153,8 @@ pub enum Page {
     Person(i64),
     Roles,
     Requests,
+    /// One request with its effect, the place for critical decisions.
+    Request(i64),
     Shop,
     Tasks,
     Sync,
@@ -416,6 +418,7 @@ impl Page {
             Page::Person(id) => format!("person{id}"),
             Page::Roles => "rollen".into(),
             Page::Requests => "antraege".into(),
+            Page::Request(id) => format!("antrag{id}"),
             Page::Shop => "katalog".into(),
             Page::Tasks => "umsetzung".into(),
             Page::Sync => "abgleich".into(),
@@ -451,6 +454,9 @@ impl Page {
                 if let Some(id) = other.strip_prefix("pruefung") {
                     return id.parse().ok().map(Page::Review);
                 }
+                if let Some(id) = other.strip_prefix("antrag") {
+                    return id.parse().ok().map(Page::Request);
+                }
                 if let Some(id) = other.strip_prefix("austritt") {
                     return id.parse().ok().map(Page::Offboarding);
                 }
@@ -465,6 +471,7 @@ impl Page {
         match self {
             Page::Person(_) => Page::People,
             Page::Offboarding(_) => Page::Tasks,
+            Page::Request(_) => Page::Requests,
             Page::Review(_) | Page::Privacy => Page::Reports,
             Page::Admin(_) => Page::Admin(AdminTab::Accounts),
             other => other,
@@ -478,7 +485,7 @@ impl Page {
             Page::Equipment => "Geräte und Checklisten",
             Page::People | Page::Person(_) => "Personen",
             Page::Roles => "Rollen",
-            Page::Requests => "Anträge",
+            Page::Requests | Page::Request(_) => "Anträge",
             Page::Shop => "Beantragen",
             Page::Tasks => "IT-Aufgaben",
             Page::Sync => "Abgleich",
@@ -1506,4 +1513,17 @@ impl AppState {
 
 pub fn use_app() -> AppState {
     expect_context::<AppState>()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Page;
+
+    #[test]
+    fn request_page_round_trips() {
+        assert_eq!(Page::from_slug("antrag42"), Some(Page::Request(42)));
+        assert_eq!(Page::Request(42).slug(), "antrag42");
+        assert_eq!(Page::from_slug("antraege"), Some(Page::Requests));
+        assert_eq!(Page::Request(42).section(), Page::Requests);
+    }
 }

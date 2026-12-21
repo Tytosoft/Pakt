@@ -33,6 +33,7 @@ pub fn routed(overview: fn() -> AnyView) -> impl IntoView {
         Page::People => view! { <PeoplePage/> }.into_any(),
         Page::Person(id) => view! { <PersonPage id=id/> }.into_any(),
         Page::Requests => view! { <RequestsPage/> }.into_any(),
+        Page::Request(id) => view! { <crate::request_page::RequestPage id=id/> }.into_any(),
         Page::Roles => view! { <RolesPage/> }.into_any(),
         Page::Shop => view! { <crate::shop::ShopPage/> }.into_any(),
         Page::Tasks => view! { <TasksPage/> }.into_any(),
