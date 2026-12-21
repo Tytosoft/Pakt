@@ -9,6 +9,7 @@ mod data;
 mod equipment;
 mod folders;
 pub mod health;
+mod impact;
 mod import;
 mod me;
 mod offboarding;
@@ -155,6 +156,8 @@ pub fn router(state: AppState) -> Router {
         .route("/conflicts", get(data::conflicts))
         .route("/requests", get(requests::requests).post(requests::create_request))
         .route("/requests/batch", post(requests::create_batch))
+        .route("/requests/{id}", get(requests::request))
+        .route("/requests/{id}/impact", get(requests::impact))
         .route("/shop/{person_id}", get(shop::page))
         .route("/shop/check", post(shop::check))
         .route("/views", get(views::list).post(views::save))

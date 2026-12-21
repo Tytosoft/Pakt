@@ -263,6 +263,16 @@ def main():
     _, reqs = graf.get("/api/requests")
     sod = next(r for r in reqs if r["what"] == "ERP · Zahlungen freigeben")
     check("request shows conflict", "Buchungen erfassen" in sod["conflict"], sod["conflict"])
+    status, one = graf.get(f"/api/requests/{sod['id']}")
+    check("single request by id", status == 200 and one["id"] == sod["id"] and one["what"] == sod["what"], str(one)[:200])
+    status, impact = graf.get(f"/api/requests/{sod['id']}/impact")
+    items = impact.get("items", []) if status == 200 else []
+    check("impact: conflicting right is kept, with reason",
+          any(i["title"] == "ERP · Buchungen erfassen" and i["state"] == "kept" and i["conflict"] for i in items), str(impact))
+    check("impact: requested right is added",
+          any(i["title"] == "ERP · Zahlungen freigeben" and i["state"] == "added" for i in items), str(impact))
+    check("impact: unrelated rights stay hidden", all(i["title"].startswith("ERP") or i["conflict"] for i in items), str(items))
+    check("unknown request: 404", graf.get("/api/requests/999999")[0] == 404 and graf.get("/api/requests/999999/impact")[0] == 404)
     check("manager approves (1 of 2)", graf.post(f"/api/requests/{sod['id']}/decision", {"approve": True})[1]["status"] == "open")
     status, value = admin.post(f"/api/requests/{sod['id']}/decision", {"approve": True})
     check("last approval without confirmation rejected", status == 409 and value["code"] == "sod_conflict", str(value))

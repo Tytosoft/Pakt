@@ -5,16 +5,16 @@ use axum::Json;
 use axum::extract::{Path, State};
 use axum::http::StatusCode;
 use model::dto::{
-    Change, CommentInput, CommentView, Decision, NewBatch, NewRequest, PersonSummary, RequestStatus, RequestView, Risk,
-    Step, System,
+    Change, CommentInput, CommentView, Decision, NewBatch, NewRequest, PersonSummary, RequestImpact, RequestStatus,
+    RequestView, Risk, Step, System,
 };
 use sqlx::PgConnection;
 
-use super::clean_text;
 use super::data::{
     NewGrant, assign_membership, catalog_row, conflict_error, ensure_active, holdings, insert_direct_grant, membership,
     remove_direct_grant, role_applies, role_row, until_text, visible_person,
 };
+use super::{clean_text, impact};
 use crate::approvals::{self, Acting, ApprovalRec, RequestCtx};
 use crate::auth::Viewer;
 use crate::db::scoped;
@@ -215,6 +215,97 @@ pub async fn requests(State(st): State<AppState>, viewer: Viewer) -> ApiResult<J
     let acting = Acting::load(&st.pool, &viewer).await?;
     let mut tx = scoped(&st.pool, viewer.account.id).await?;
     Ok(Json(visible_requests(&mut tx, &viewer, &acting, Filter::All).await?))
+}
+
+/// One request, with the same visibility as the list.
+pub async fn request(State(st): State<AppState>, viewer: Viewer, Path(id): Path<i64>) -> ApiResult<Json<RequestView>> {
+    let acting = Acting::load(&st.pool, &viewer).await?;
+    let mut tx = scoped(&st.pool, viewer.account.id).await?;
+    visible_requests(&mut tx, &viewer, &acting, Filter::One(id))
+        .await?
+        .into_iter()
+        .next()
+        .map(Json)
+        .ok_or_else(ApiError::not_found)
+}
+
+/// What changes for the person if the request is approved: only the rights that matter for the decision.
+pub async fn impact(State(st): State<AppState>, viewer: Viewer, Path(id): Path<i64>) -> ApiResult<Json<RequestImpact>> {
+    let mut tx = scoped(&st.pool, viewer.account.id).await?;
+    let row = visible_row(&mut tx, &viewer, id).await?;
+    let wanted: Vec<(i64, String, String, String)> = match (row.catalog_id, row.role_id) {
+        (Some(catalog_id), _) => {
+            sqlx::query_as("SELECT id, title, system, name FROM catalog WHERE id = $1")
+                .bind(catalog_id)
+                .fetch_all(&mut *tx)
+                .await?
+        }
+        (None, Some(role_id)) => {
+            sqlx::query_as(
+                "SELECT c.id, c.title, c.system, c.name FROM role_items ri JOIN catalog c ON c.id = ri.catalog_id
+                 WHERE ri.role_id = $1",
+            )
+            .bind(role_id)
+            .fetch_all(&mut *tx)
+            .await?
+        }
+        (None, None) => Vec::new(),
+    };
+    let wanted: Vec<impact::Wanted> = wanted
+        .into_iter()
+        .map(|(catalog_id, title, system, name)| impact::Wanted {
+            group: impact::group_key(&title, &name),
+            catalog_id,
+            title,
+            system,
+        })
+        .collect();
+    let rows: Vec<(i64, String, String, String, Option<String>)> = sqlx::query_as(
+        "SELECT g.catalog_id, c.title, c.system, c.name, r.name FROM person_grants g
+         JOIN catalog c ON c.id = g.catalog_id LEFT JOIN roles r ON r.id = g.role_id
+         WHERE g.person_id = $1 ORDER BY g.catalog_id",
+    )
+    .bind(row.person_id)
+    .fetch_all(&mut *tx)
+    .await?;
+    let mut held: Vec<impact::Held> = Vec::new();
+    for (catalog_id, title, system, name, role) in rows {
+        if held.last().is_none_or(|h| h.catalog_id != catalog_id) {
+            held.push(impact::Held {
+                group: impact::group_key(&title, &name),
+                catalog_id,
+                title,
+                system,
+                direct: false,
+                roles: Vec::new(),
+            });
+        }
+        let entry = held.last_mut().expect("pushed above");
+        match role {
+            Some(role) => entry.roles.push(rights::role_title(&role)),
+            None => entry.direct = true,
+        }
+    }
+    let ids: Vec<i64> = wanted.iter().map(|w| w.catalog_id).chain(held.iter().map(|h| h.catalog_id)).collect();
+    let conflicts: Vec<(i64, i64, String)> =
+        sqlx::query_as("SELECT a_id, b_id, reason FROM catalog_conflicts WHERE a_id = ANY ($1) AND b_id = ANY ($1)")
+            .bind(&ids)
+            .fetch_all(&mut *tx)
+            .await?;
+    let role_title = match row.role_id {
+        Some(role_id) => sqlx::query_scalar::<_, String>("SELECT name FROM roles WHERE id = $1")
+            .bind(role_id)
+            .fetch_optional(&mut *tx)
+            .await?
+            .map(|name| rights::role_title(&name)),
+        None => None,
+    };
+    let target = match &role_title {
+        Some(title) => impact::Target::Role(title),
+        None => impact::Target::Right,
+    };
+    let items = impact::build(parse_change(&row.change), target, &wanted, &held, &conflicts);
+    Ok(Json(RequestImpact { items }))
 }
 
 // ---------------------------------------------------------------- Submitting
@@ -452,7 +543,7 @@ pub(super) async fn notify_open(
     if let Some(ctx) = approvals::load_ctx(&mut *conn, id).await? {
         let to = approvals::recipients(&mut *conn, &ctx).await?;
         let body = format!("{body}\nEs fehlt: {}.", ctx.waiting_for());
-        notify::queue(&mut *conn, &to, subject, &body, &notify::link(&st.config, "antraege")).await?;
+        notify::queue(&mut *conn, &to, subject, &body, &notify::link(&st.config, &format!("antrag{id}"))).await?;
     }
     Ok(())
 }
@@ -489,7 +580,7 @@ pub async fn create_request(
     let subject = format!("Neuer Antrag: {} „{}“ für {}", input.change.label(), item.target, person.name);
     let body = format!("{} beantragt{}: {reason}", viewer.name(), duration_text(&item));
     notify_open(&st, &mut tx, id, &subject, &body).await?;
-    notify::channel(&mut tx, &subject, &body, &notify::link(&st.config, "antraege")).await?;
+    notify::channel(&mut tx, &subject, &body, &notify::link(&st.config, &format!("antrag{id}"))).await?;
     let view = one_request(&mut tx, &viewer, &acting, id).await?;
     tx.commit().await?;
     let extra = if item.conflict.is_empty() { String::new() } else { format!(" · Konflikt: {}", item.conflict) };
@@ -647,7 +738,7 @@ pub async fn decide(
         viewer.name().to_string()
     };
     let requester: Vec<i64> = row.requested_by.into_iter().collect();
-    let requests_link = notify::link(&st.config, "antraege");
+    let requests_link = notify::link(&st.config, &format!("antrag{id}"));
 
     if !input.approve {
         let reason = clean_text(&input.reason, "Die Begründung der Ablehnung", 3, 500)?;
@@ -852,7 +943,7 @@ pub async fn withdraw(State(st): State<AppState>, viewer: Viewer, Path(id): Path
             &requester,
             &format!("Zurückgezogen: „{}“ für {}", row.title, row.person_name),
             &format!("{} hat den Antrag zurückgezogen.", viewer.name()),
-            &notify::link(&st.config, "antraege"),
+            &notify::link(&st.config, &format!("antrag{id}")),
         )
         .await?;
     }
@@ -925,7 +1016,7 @@ pub async fn add_comment(
         &to,
         &format!("Rückfrage zu „{}“ für {}", row.title, row.person_name),
         &format!("{}: {text}", viewer.name()),
-        &notify::link(&st.config, "antraege"),
+        &notify::link(&st.config, &format!("antrag{id}")),
     )
     .await?;
     tx.commit().await?;
