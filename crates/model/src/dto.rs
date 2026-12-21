@@ -871,6 +871,11 @@ pub struct EventView {
     pub tone: Tone,
 }
 
+/// High risk or a segregation-of-duties conflict: decided only on the request's own page, never with a quick button.
+pub fn review_needed(risk: Risk, conflict: &str) -> bool {
+    risk == Risk::High || !conflict.is_empty()
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct RequestView {
     pub id: i64,
@@ -911,6 +916,39 @@ pub struct RequestView {
     /// Approved and fulfilled: no task from this decision is still open (not even a failed one).
     #[serde(default)]
     pub effective: bool,
+}
+
+impl RequestView {
+    pub fn needs_review(&self) -> bool {
+        review_needed(self.risk, &self.conflict)
+    }
+}
+
+/// How a right changes if a request is approved.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum ImpactState {
+    Kept,
+    Added,
+    Removed,
+}
+
+/// One right on the request's page: only rights that matter for the decision.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ImpactItem {
+    pub catalog_id: i64,
+    pub title: String,
+    pub system: System,
+    pub state: ImpactState,
+    /// "direkt" or the roles the right comes from; empty for new rights.
+    pub via: String,
+    /// Reason of a segregation-of-duties conflict with the request, if any.
+    pub conflict: String,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct RequestImpact {
+    pub items: Vec<ImpactItem>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -2937,6 +2975,13 @@ pub struct VersionInfo {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn needs_review_for_high_risk_or_conflict() {
+        assert!(!review_needed(Risk::Low, ""));
+        assert!(review_needed(Risk::High, ""));
+        assert!(review_needed(Risk::Medium, "x"));
+    }
 
     #[test]
     fn right_kind_suggest() {
