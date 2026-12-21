@@ -104,7 +104,8 @@ pub fn PaktShell() -> impl IntoView {
                     <button class="rg-me-btn" title={t("Mein Konto")} on:click=move |_| st.go(Page::Account)>
                         <Avatar initials={me_initials(st)} id=0/>
                         <span class="rg-me-t">{move || me_name(st)}<small>{move || me_role(st)}</small></span>
-                        <span class=move || if mfa_on(st) { "rg-lamp" } else { "rg-lamp off" }
+                        <span class=move || if mfa_on(st) { "rg-lamp" } else { "rg-lamp off" } role="img"
+                            aria-label=move || if mfa_on(st) { t("Angemeldet mit zweitem Faktor") } else { t("Ohne zweiten Faktor angemeldet") }
                             title=move || if mfa_on(st) { t("Angemeldet mit zweitem Faktor") } else { t("Ohne zweiten Faktor angemeldet") }></span>
                     </button>
                     <button class="rg-logout" on:click=move |_| st.logout()>{t("Abmelden")}</button>
@@ -143,7 +144,7 @@ pub fn PaktShell() -> impl IntoView {
                     }}
                 </nav>
                 <div class="rg-side-foot">
-                    <span class=move || if mfa_on(st) { "rg-lamp" } else { "rg-lamp off" }></span>
+                    <span class=move || if mfa_on(st) { "rg-lamp" } else { "rg-lamp off" } aria-hidden="true"></span>
                     <span class="rg-side-t">
                         {move || if mfa_on(st) { t("Zweiter Faktor aktiv") } else { t("Ohne zweiten Faktor") }}
                         <small>{t("Abmeldung nach 30 Min. ohne Aktivität")}</small>

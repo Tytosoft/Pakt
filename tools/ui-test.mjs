@@ -27,6 +27,25 @@ const failed = [];
 // Last step before a console error, so that an error without a stack can be attributed to a place.
 let lastStep = "Start";
 const where = (page) => `${new URL(page.url()).hash || "/"} after '${lastStep}'`;
+// Status must not rely on colour alone: coloured tags carry a symbol, lamps a name, no bare coloured dots.
+async function colourOnly(page) {
+  return page.evaluate(() => {
+    const found = [];
+    for (const el of document.querySelectorAll(".tag.ok, .tag.warn, .tag.bad")) {
+      if (el.querySelector(".ico")) continue;
+      const before = getComputedStyle(el, "::before");
+      const mask = before.maskImage || before.webkitMaskImage;
+      if (!mask || mask === "none") found.push(el.textContent.trim());
+    }
+    for (const el of document.querySelectorAll(".dot")) found.push(`dot: ${el.title || el.parentElement.textContent.trim()}`);
+    for (const el of document.querySelectorAll(".lamp, .rg-lamp")) {
+      // A lamp needs a name, unless the text right next to it already says the state (legend, sidebar).
+      const named = el.getAttribute("aria-label") || (el.getAttribute("aria-hidden") === "true" && el.parentElement.textContent.trim());
+      if (!el.closest(".legend") && !named) found.push(`lamp without a name in ${el.parentElement.className}`);
+    }
+    return found;
+  });
+}
 function check(label, ok, detail = "") {
   lastStep = label;
   if (ok) {
@@ -305,6 +324,7 @@ await go(k, "antraege");
 await k.waitForSelector(".req-row");
 check("requests with approval buttons", (await k.locator(".req-row button", { hasText: "Genehmigen" }).count()) >= 1);
 const criticalRows = k.locator(".req-row").filter({ hasText: /Risiko hoch|Funktionstrennung/ });
+check("requests list: no status by colour alone", (await colourOnly(k)).length === 0, JSON.stringify(await colourOnly(k)));
 check("requests list: no quick approval for critical requests", (await criticalRows.locator("button", { hasText: /^Genehmigen$|^Als Ausnahme/ }).count()) === 0);
 check("approval chain visible", (await k.locator(".req-row .kette .st").count()) >= 3 && (await k.locator(".req-row .kette .st.fertig").count()) >= 1);
 await k.locator(".req-row", { hasText: "CRM, Benutzer" }).getByText("Ablehnen").first().click();
@@ -634,6 +654,7 @@ check("admin dashboard: six key figures", (await a.locator(".pn.stat").count()) 
 check("admin dashboard: schedule tile without centre point", !(await a.locator(".tile[data-tile=zeitplan]").innerText()).includes("·"));
 check("admin dashboard: timeline of the connections", (await a.locator(".lane-svg").count()) >= 4, String(await a.locator(".lane-svg").count()));
 check("no keyboard shortcut bar", (await a.locator(".db-keys").count()) === 0);
+check("admin dashboard: no status by colour alone", (await colourOnly(a)).length === 0, JSON.stringify(await colourOnly(a)));
 
 // Critical requests (high risk or segregation of duties) are decided on their own page.
 const openRequests = await a.evaluate(async () => (await (await fetch("/api/requests")).json()).filter((r) => r.status === "open"));
@@ -920,6 +941,7 @@ await a.fill("#group-name", "Admins mit Passkey");
 await a.check("#group-passkey");
 await a.click("form >> text=Anlegen");
 check("group with passkey requirement created", ...(await expectToast(a, "Kontogruppe angelegt")));
+check("groups: no status by colour alone", (await colourOnly(a)).length === 0, JSON.stringify(await colourOnly(a)));
 const passkeyCard = a.locator(".group-card", { hasText: "Admins mit Passkey" });
 check("card shows 'Passkey only' and 2FA requirement", (await passkeyCard.innerText()).includes("Nur Passkey") && (await passkeyCard.innerText()).includes("2FA Pflicht"));
 

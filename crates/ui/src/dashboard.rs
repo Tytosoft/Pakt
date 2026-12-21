@@ -1305,7 +1305,7 @@ fn lane_view(lane: RunLane) -> impl IntoView {
                     <rect class=class x=x y="0" width=w height="20"><title>{title}</title></rect>
                 }).collect_view()}
             </svg>
-            <span class="lane-last"><span class=format!("lamp st-{}", lane.state.slug())></span>{lane.last.clone()}</span>
+            <span class="lane-last"><span class=format!("lamp st-{}", lane.state.slug()) role="img" aria-label={t(lane.state.label())} title={t(lane.state.label())}></span>{lane.last.clone()}</span>
         </div>
     }
 }

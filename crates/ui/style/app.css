@@ -172,12 +172,16 @@ input[type="search"]::-webkit-search-cancel-button { display: none; }
 .tag.warn { background: var(--warn-bg); color: var(--warn); }
 .tag.bad { background: var(--bad-bg); color: var(--bad); }
 .tag.info { background: var(--info-bg); color: var(--info); }
+/* Never colour alone: every coloured state carries its own shape (tick, triangle, octagon), drawn in the text colour.
+   Tags that bring their own icon keep it. */
+.tag.ok { --sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5l4 4L14 4' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3C/svg%3E"); }
+.tag.warn { --sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M8 1l7.5 14H.5zM7 6v4.5h2V6zm0 5.75v2h2v-2z'/%3E%3C/svg%3E"); }
+.tag.bad { --sym: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill-rule='evenodd' d='M5 .5h6L15.5 5v6L11 15.5H5L.5 11V5zM7 3.75v5.5h2v-5.5zm0 7v2h2v-2z'/%3E%3C/svg%3E"); }
+:is(.tag.ok, .tag.warn, .tag.bad):not(:has(> .ico))::before {
+  content: ""; flex: none; width: 0.8125em; height: 0.8125em; background: currentColor;
+  -webkit-mask: var(--sym) center / contain no-repeat; mask: var(--sym) center / contain no-repeat;
+}
 
-.dot { display: inline-block; width: 0.5rem; height: 0.5rem; border-radius: 0; background: var(--muted); flex: none; }
-.dot.ok { background: var(--ok); }
-.dot.warn { background: var(--warn); }
-.dot.bad { background: var(--bad); }
-.dot.neutral { background: var(--line-2); }
 
 .chip { display: inline-flex; align-items: center; gap: 0.4375rem; padding: 0.25rem 0.625rem; border-radius: 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-size: 0.8125rem; font-weight: 500; }
 .chip.mono { font-size: 0.8125rem; }
@@ -1061,6 +1065,9 @@ progress.bar.wide { max-width: 26.25rem; }
 .st-none { fill: var(--st-none); background: var(--st-none); }
 .lamp { display: inline-block; width: 0.5625rem; height: 0.5625rem; flex: none; }
 .lamp.st-none { box-shadow: inset 0 0 0 1px var(--line-3); }
+/* Shape per state, so that the lamps also read without colour: square ok, triangle warning, diamond error. */
+.lamp.st-warn, .rg-lamp.off { width: 0.6875rem; height: 0.625rem; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.lamp.st-error { width: 0.6875rem; height: 0.6875rem; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .legend { display: flex; flex-wrap: wrap; gap: 1rem; padding: 0.625rem 0.75rem 0.75rem; font-size: 0.8125rem; color: var(--ink-2); }
 .legend > span { display: inline-flex; align-items: center; gap: 0.375rem; }
 
@@ -1611,3 +1618,5 @@ button.dr-who:hover b { color: var(--accent-text); }
 .rq-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.75rem 1.25rem; margin-top: 1rem; padding: 0.875rem 1.125rem; background: var(--surface); border: 1px solid var(--line); }
 .rq-bar .check { margin-right: auto; font-weight: 550; }
 .rq-missing { max-width: 36rem; }
+.firm-has { display: inline-flex; color: var(--ok); }
+.firm-has .ico { width: 0.875rem; height: 0.875rem; }

@@ -729,7 +729,7 @@ fn group_card(
                     members.into_iter().map(|(account_id, member, has_mfa)| view! {
                         <span class="chip member">
                             {member}
-                            {(mfa_required && !has_mfa).then(|| view! { <span class="dot bad" title={t("2FA fehlt noch")}></span> })}
+                            {(mfa_required && !has_mfa).then(|| view! { <span class="tag warn">{t("2FA fehlt noch")}</span> })}
                             <button class="chip-x" aria-label={t("Aus der Gruppe entfernen")} on:click=move |_| run_change(st, refresh, "Mitglied entfernt.", async move {
                                 api::change("delete", &format!("/api/admin/groups/{id}/members/{account_id}"), &st.csrf(), &()).await
                             })><Icon name="x"/></button>

@@ -864,7 +864,7 @@ fn subject_drawer(
                             title={if has { t("Hat hier Zugriff") } else { t("Noch kein Zugriff") }}
                             on:click=move |_| ui.drawer_firm.set(Some(rid))>
                             <span class={format!("firm-sq tiny c{}", rid.rem_euclid(6))}>{mark(&r.name)}</span>{r.name.clone()}
-                            {has.then(|| view! { <span class="dot ok"></span> })}
+                            {has.then(|| view! { <span class="firm-has" role="img" aria-label={t("Hat hier Zugriff")}><Icon name="check"/></span> })}
                         </button>
                     }
                 }).collect_view()}
