@@ -432,9 +432,22 @@ const chart = await k.locator(".ts-svg").boundingBox();
 await k.mouse.move(chart.x + chart.width * 0.6, chart.y + chart.height * 0.4);
 check("dashboard: tooltip on hover", (await k.locator(".ts-tip").count()) === 1);
 await k.mouse.move(5, 5);
+// Fail one request without taking the entire test instance offline.
+const failOnce = (page, path) => page.route(path, route => route.fulfill({
+  status: 409, json: { code: "test_error", message: "Testfehler" },
+}), { times: 1 });
+await failOnce(k, "**/api/dashboard?*");
+await k.click("#db-refresh");
+await k.waitForSelector("#db-retry");
+check("same filters retain visibly stale results", await k.locator(".pn.stat").count() === managerStats
+  && (await k.locator(".db-fail").innerText()).includes("letzte erfolgreiche"));
 await k.click("#db-filter");
+await failOnce(k, "**/api/dashboard?*");
 await k.selectOption("#var-risk", "high");
-await k.waitForTimeout(900);
+await k.waitForSelector("#db-retry");
+check("failed filter change clears previous figures", await k.locator(".pn.stat, .db .loading").count() === 0);
+await k.click("#db-retry");
+await k.waitForSelector(".db .pn.stat");
 check("variable is in the address", k.url().includes("risiko=high"), k.url());
 check("variable filters the table", (await k.locator(".pt tbody .tag").allInnerTexts()).every((t) => t === "hoch"));
 await k.reload();
@@ -479,6 +492,27 @@ await k.waitForSelector(".db .pn.stat");
 await k.click("#db-range");
 check("automatic refresh stays after reloading", (await k.locator("#db-interval").inputValue()) === "300"
   && (await k.evaluate(() => localStorage.getItem("pakt-refresh"))) === "300");
+// Keep the simulated clock separate from all other sessions.
+for (const seconds of [60, 300]) {
+  const ctx = await browser.newContext({ storageState: await k.context().storageState() });
+  const poll = await ctx.newPage();
+  await poll.clock.install();
+  await poll.addInitScript(s => localStorage.setItem("pakt-refresh", String(s)), seconds);
+  await poll.goto(BASE + "/#uebersicht");
+  await poll.waitForSelector(".db .pn.stat");
+  await poll.waitForLoadState("networkidle");
+  const calls = [];
+  poll.on("request", r => { if (r.url().includes("/api/")) calls.push(r); });
+  const update = poll.waitForResponse(r => r.url().includes("/api/dashboard?"));
+  await poll.clock.fastForward(seconds * 1000);
+  await update;
+  check("automatic refresh stays in background at " + seconds + "s", calls.length > 0
+    && calls.every(r => r.headers()["x-pakt-background"] === "1"));
+  const manual = poll.waitForRequest(r => r.url().includes("/api/dashboard?"));
+  await poll.click("#db-refresh");
+  check("manual refresh counts as activity", !(await manual).headers()["x-pakt-background"]);
+  await ctx.close();
+}
 await k.selectOption("#db-interval", "0");
 await k.click(".db-bar h1");
 await k.keyboard.press("t");
@@ -628,7 +662,14 @@ await a.fill("#passkey-name", "Laptop Büro");
 await a.click("#passkey-add");
 check("passkey set up via the browser", ...(await expectToast(a, "Passkey eingerichtet")));
 check("passkey in the list", (await a.locator(".list-row", { hasText: "Laptop Büro" }).count()) === 1);
+await failOnce(a, "**/api/logout");
 await a.click(".rg-logout");
+await a.waitForSelector("#logout-retry");
+check("failed logout locks the view without claiming success", await a.locator(".rg, #login-passkey").count() === 0
+  && !(await a.locator("body").innerText()).includes("Abgemeldet."));
+await a.click("#logout-retry");
+await a.waitForSelector("#login-passkey");
+await a.reload();
 await a.waitForSelector("#login-passkey");
 check("login page offers Microsoft and passkey", (await a.locator("#login-sso").count()) === 1);
 await a.click("#login-passkey");
@@ -965,6 +1006,15 @@ await a.locator(".shop-pick").first().click();
 await a.waitForSelector(".conflict");
 check("conflict before submitting, button disabled", await a.locator("#cart-send").isDisabled());
 await a.screenshot({ path: "/out/konflikt.png", fullPage: true });
+await a.check("#cart-accept");
+await a.locator(".shop-pick.on").first().click();
+await failOnce(a, "**/api/shop/check");
+await a.locator(".shop-pick").first().click();
+await a.waitForSelector("#cart-retry");
+check("failed validation blocks submission", await a.locator("#cart-send").isDisabled());
+await a.click("#cart-retry");
+await a.waitForSelector("#cart-accept");
+check("new validation needs new consent", !await a.isChecked("#cart-accept") && await a.isDisabled("#cart-send"));
 await a.locator(".conflict-side", { hasText: "Ordner Marketing, lesen" }).locator(".conflict-keep").click();
 await a.waitForSelector(".give-up");
 await a.waitForTimeout(800);

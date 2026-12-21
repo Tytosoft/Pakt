@@ -2699,3 +2699,12 @@ gesperrt, Administratorrolle entzogen	locked, administrator role revoked
 Passkey ohne Passwort für ein Konto nur mit Microsoft-Anmeldung	Passkey without password for an account limited to Microsoft sign-in
 {} überholt (Aufgabe inzwischen geschlossen)	{} obsolete (task closed in the meantime)
 #{} „{}“ bei {}: {} {} ist überholt, die Aufgabe wurde inzwischen geschlossen; bitte das Ticket schließen	#{} "{}" for {}: {} {} is obsolete, the task was closed in the meantime; please close the ticket
+Abmeldung läuft …	Signing out …
+Abmeldung nicht bestätigt	Sign-out not confirmed
+Die Sitzung kann noch aktiv sein. Bitte versuche erneut, dich abzumelden.	Your session may still be active. Please try signing out again.
+Erneut abmelden	Try signing out again
+Angezeigt wird der letzte erfolgreiche Stand.	Showing the last successful update.
+Erneut versuchen	Try again
+Konflikte werden geprüft …	Checking for conflicts …
+Konfliktprüfung fehlgeschlagen.	Conflict check failed.
+Diese Rechte können nicht gemeinsam beantragt werden. Wähle eines aus.	These permissions cannot be requested together. Choose one.

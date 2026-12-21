@@ -98,6 +98,9 @@ pub struct ConflictSide {
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct CartConflict {
+    /// False when the batch would be rejected even with explicit consent.
+    #[serde(default)]
+    pub exception_allowed: bool,
     pub reason: String,
     pub a: ConflictSide,
     pub b: ConflictSide,

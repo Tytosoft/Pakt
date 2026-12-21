@@ -103,6 +103,14 @@ pub fn App() -> impl IntoView {
         <div class=move || if st.is_light() { "app light" } else { "app" }>
             {move || match st.phase.get() {
                 Phase::Loading => view! { <div class="auth"><p class="loading">{t("Lädt …")}</p></div> }.into_any(),
+                Phase::SigningOut => view! { <div class="auth"><p role="status">{t("Abmeldung läuft …")}</p></div> }.into_any(),
+                Phase::LogoutFailed => view! {
+                    <div class="auth"><div class="auth-card">
+                        <h1 role="alert">{t("Abmeldung nicht bestätigt")}</h1>
+                        <p class="auth-lead">{t("Die Sitzung kann noch aktiv sein. Bitte versuche erneut, dich abzumelden.")}</p>
+                        <button id="logout-retry" class="btn pri wide" on:click=move |_| st.logout()>{t("Erneut abmelden")}</button>
+                    </div></div>
+                }.into_any(),
                 Phase::Setup => view! { <crate::setup::SetupPage/> }.into_any(),
                 Phase::Login => view! { <LoginPage/> }.into_any(),
                 Phase::MfaVerify => view! { <MfaVerifyPage/> }.into_any(),

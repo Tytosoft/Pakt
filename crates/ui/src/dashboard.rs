@@ -49,6 +49,21 @@ fn shift_end(iso: &str, delta: i64) -> String {
     format!("{:04}-{:02}-{:02}", target.get_utc_full_year(), target.get_utc_month() + 1, target.get_utc_date())
 }
 
+#[derive(Debug, PartialEq)]
+enum Refresh {
+    NewQuery,
+    Manual,
+    Timer,
+}
+
+fn refresh_kind(previous: Option<&(String, u32)>, query: &str, revision: u32) -> Refresh {
+    match previous {
+        Some((old, rev)) if old == query && *rev == revision => Refresh::Timer,
+        Some((old, _)) if old == query => Refresh::Manual,
+        _ => Refresh::NewQuery,
+    }
+}
+
 #[component]
 pub fn DashboardPage() -> impl IntoView {
     let st = use_app();
@@ -56,13 +71,46 @@ pub fn DashboardPage() -> impl IntoView {
     let failed = RwSignal::new(String::new());
     let query = Memo::new(move |_| st.dash.with(|d| d.api_query()));
     let seq = StoredValue::new(0u32);
-    Effect::new(move |_| {
+    // A timer tick refreshes only this page, never the global foreground revision.
+    let tick = RwSignal::new(0u32);
+    Effect::new(move |previous: Option<(String, u32)>| {
+        tick.get();
         let q = query.get();
-        st.revision.get();
+        let revision = st.revision.get();
+        let refresh = refresh_kind(previous.as_ref(), &q, revision);
+        if refresh == Refresh::NewQuery {
+            data.set(None);
+            failed.set(String::new());
+        }
+        let path = format!("/api/dashboard?{q}");
         let mine = seq.get_value() + 1;
         seq.set_value(mine);
         spawn_local(async move {
-            let result = api::get::<Dashboard>(&format!("/api/dashboard?{q}")).await;
+            let result = if refresh == Refresh::Timer {
+                // The schedule tile uses the overview, the "my work" tile the task counts. Refresh them
+                // without the foreground reload, which would count as activity and extend the session.
+                match api::get_background::<model::dto::Overview>("/api/overview").await {
+                    Ok(overview) => {
+                        if seq.try_get_value() != Some(mine) {
+                            return;
+                        }
+                        st.overview.set(Some(overview));
+                        if let Ok(tasks) = api::get_background::<model::dto::TasksPage>("/api/tasks").await {
+                            st.tasks_mine.set(tasks.mine);
+                        }
+                        if let Ok(work) = api::get_background::<model::dto::MyWork>("/api/my/work").await {
+                            st.work_total.set(work.total);
+                        }
+                        if seq.try_get_value() != Some(mine) {
+                            return;
+                        }
+                        api::get_background::<Dashboard>(&path).await
+                    }
+                    Err(err) => Err(err),
+                }
+            } else {
+                api::get::<Dashboard>(&path).await
+            };
             if seq.try_get_value() != Some(mine) {
                 return;
             }
@@ -82,6 +130,7 @@ pub fn DashboardPage() -> impl IntoView {
                 }
             }
         });
+        (q, revision)
     });
 
     // Refresh automatically as long as the dashboard is open.
@@ -101,7 +150,7 @@ pub fn DashboardPage() -> impl IntoView {
                             || st.reject.get_untracked().is_some()
                             || st.confirm.with_untracked(|c| c.is_some());
                         if !busy {
-                            st.reload();
+                            tick.update(|n| *n = n.wrapping_add(1));
                         }
                     },
                     std::time::Duration::from_secs(secs as u64),
@@ -134,9 +183,14 @@ pub fn DashboardPage() -> impl IntoView {
             <Toolbar data=data editing=editing filter=filter/>
             <Show when=move || filter.get()><Variables/></Show>
             {move || (!failed.get().is_empty()).then(|| view! {
-                <p class="banner warn db-fail"><Icon name="alert"/>{failed.get()}</p>
+                <div class="banner warn db-fail" role="alert">
+                    <Icon name="alert"/>{failed.get()}
+                    {data.with(|d| d.is_some()).then(|| t("Angezeigt wird der letzte erfolgreiche Stand."))}
+                    <button id="db-retry" class="btn sm" on:click=move |_| st.reload()>{t("Erneut versuchen")}</button>
+                </div>
             })}
             {move || match (data.get(), mode.get()) {
+                (None, _) if !failed.get().is_empty() => ().into_any(),
                 (None, _) => loading(),
                 (Some(d), None) => grid(st, d, layout, editing, hover_panel).into_any(),
                 (Some(d), Some(DashPanel::Requests)) => requests_view(st, d).into_any(),
@@ -1619,5 +1673,26 @@ fn log_panel(st: AppState, d: Dashboard) -> impl IntoView {
             }}
             {audit.then(|| view! { <button class="pn-link" on:click=move |_| st.go(Page::Reports)>{t("Im Protokoll suchen")}<Icon name="arrow"/></button> })}
         </section>
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{Refresh, refresh_kind};
+
+    #[test]
+    fn only_a_timer_refresh_preserves_idle_time() {
+        let prior = ("days=7".to_string(), 3);
+        assert_eq!(refresh_kind(None, "days=7", 3), Refresh::NewQuery);
+        assert_eq!(refresh_kind(Some(&prior), "days=7", 3), Refresh::Timer);
+        assert_eq!(refresh_kind(Some(&prior), "days=7", 4), Refresh::Manual);
+    }
+
+    #[test]
+    fn a_changed_filter_always_discards_the_old_view() {
+        let prior = ("days=7".to_string(), 3);
+        for revision in [3, 4] {
+            assert_eq!(refresh_kind(Some(&prior), "days=7&risk=high", revision), Refresh::NewQuery);
+        }
     }
 }

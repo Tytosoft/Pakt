@@ -162,6 +162,14 @@ pub async fn post<B: Serialize, T: DeserializeOwned>(path: &str, csrf: &str, bod
     parse(&send(Verb::Post, path, csrf, encode(body)).await?)
 }
 
+/// Only the logout endpoint's 204 confirms that the session and cookie were cleared.
+pub async fn logout(csrf: &str) -> Result<(), ApiError> {
+    match send_status(Verb::Post, "/api/logout", csrf, encode(&())).await? {
+        (204, _) => Ok(()),
+        _ => Err(ApiError::Network),
+    }
+}
+
 /// For responses without a body (204).
 pub async fn post_unit<B: Serialize>(path: &str, csrf: &str, body: &B) -> Result<(), ApiError> {
     send(Verb::Post, path, csrf, encode(body)).await.map(|_| ())

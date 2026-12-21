@@ -565,6 +565,8 @@ pub enum Phase {
     /// No account yet: setup wizard.
     Setup,
     Login,
+    SigningOut,
+    LogoutFailed,
     MfaVerify,
     MfaSetup,
     /// The user must replace the initial password.
@@ -1021,6 +1023,10 @@ impl AppState {
 
     /// API errors: session problems lead to login, everything else is reported.
     pub fn handle(self, err: ApiError) {
+        // A late response from the previous page must not dismiss the locked screen.
+        if matches!(self.phase.get_untracked(), Phase::SigningOut | Phase::LogoutFailed) {
+            return;
+        }
         match err {
             ApiError::Unauthorized => {
                 self.me.set(None);
@@ -1139,7 +1145,12 @@ impl AppState {
                     checking.set_value(true);
                     checked_at.set_value(js_sys::Date::now());
                     spawn_local(async move {
-                        match api::get_background::<SessionInfo>("/api/session").await {
+                        let result = api::get_background::<SessionInfo>("/api/session").await;
+                        if self.phase.get_untracked() != Phase::Ready {
+                            checking.set_value(false);
+                            return;
+                        }
+                        match result {
                             Ok(info) if info.state == SessionState::Full => {
                                 let at = js_sys::Date::now();
                                 server_deadline.set_value(at + info.idle_left as f64 * 1000.0);
@@ -1296,14 +1307,30 @@ impl AppState {
     }
 
     pub fn logout(self) {
+        if self.phase.get_untracked() == Phase::SigningOut {
+            return;
+        }
+        self.phase.set(Phase::SigningOut);
         self.approvals.set(Vec::new());
         self.reset_session_clock();
+        self.confirm.set(None);
+        self.reject.set(None);
+        self.palette.set(false);
+        self.help.set(false);
+        self.notes_open.set(false);
+        self.notes.set(None);
+        self.close_toast();
+        self.me.set(None);
+        self.overview.set(None);
+        self.persons.set(Vec::new());
+        self.cart.set(crate::shop::Cart::default());
+        self.tasks_mine.set(0);
+        self.work_total.set(0);
         spawn_local(async move {
-            let _ = api::post_unit("/api/logout", &self.csrf(), &()).await;
-            self.me.set(None);
-            self.overview.set(None);
-            self.persons.set(Vec::new());
-            self.cart.set(crate::shop::Cart::default());
+            if api::logout(&self.csrf()).await.is_err() {
+                self.phase.set(Phase::LogoutFailed);
+                return;
+            }
             self.csrf.set(String::new());
             self.phase.set(Phase::Login);
             self.notify("Abgemeldet.");

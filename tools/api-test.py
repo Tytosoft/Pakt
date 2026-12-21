@@ -1160,7 +1160,9 @@ def round7a(args, admin, kraemer, lang, kaya, hr, auditor, pid, cid):
     lh = pid["Markus Schulz"]
     status, result = hr.post("/api/shop/check", {"person_id": lh, "items": [{"catalog_id": cid["CRM, Benutzer"]}, {"catalog_id": cid["Ordner Marketing, lesen"]}]})
     check("conflict within the cart", status == 200 and len(result["conflicts"]) == 1 and not result["conflicts"][0]["a"]["held"] and result["conflicts"][0]["a"]["key"].startswith("c"), str(result))
+    check("two direct items cannot be requested as an exception", result["conflicts"][0]["exception_allowed"] is False)
     status, result = hr.post("/api/shop/check", {"person_id": pid["Tim Roth"], "items": [{"catalog_id": cid["ERP · Zahlungen freigeben"]}]})
+    check("conflict with an existing right permits an explicit request", result["conflicts"][0]["exception_allowed"] is True)
     side = next(s for c in result["conflicts"] for s in (c["a"], c["b"]) if s["held"])
     check("conflict with a right from a role: cannot be given up", side["title"] == "ERP · Buchungen erfassen" and not side["removable"] and "Rolle" in side["via"], str(side))
     admin.post(f"/api/persons/{lh}/grants", {"catalog_id": cid["CRM, Benutzer"], "reason": "für den Warenkorbtest"})

@@ -270,9 +270,16 @@ pub async fn cart_conflicts(
                 .unwrap_or_default(),
         }
     };
+    // Match the unconditional conflicts_within check in requests::create_batch.
+    let direct: HashSet<_> = items.iter().filter_map(|item| item.catalog_id).collect();
     Ok(pairs
         .into_iter()
-        .map(|(a_id, a, b_id, b, reason)| CartConflict { reason, a: side(a_id, a), b: side(b_id, b) })
+        .map(|(a_id, a, b_id, b, reason)| CartConflict {
+            exception_allowed: !(direct.contains(&a_id) && direct.contains(&b_id)),
+            reason,
+            a: side(a_id, a),
+            b: side(b_id, b),
+        })
         // The cart does not cause existing violations unrelated to it.
         .filter(|c| !(c.a.held && c.b.held))
         .collect())

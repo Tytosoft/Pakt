@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # All checks with one command, on Linux and Windows (Git Bash or WSL).
-#   tools/check.sh unit    unit tests (cargo test -p model -p server, in the build container)
+#   tools/check.sh unit    unit tests (cargo test --workspace, in the build container)
 #   tools/check.sh api     API test against a fresh test instance (tools/test-stack.sh, needs Python 3)
 #   tools/check.sh ui      click-through test with Playwright against a fresh test instance (in a container)
 #   tools/check.sh a11y    accessibility (WCAG 2.2 A/AA, axe-core) against a fresh test instance
@@ -23,7 +23,7 @@ python_cmd() {
 
 unit() {
     docker run --rm -v "$DROOT:/src" -v pakt-target:/src/target -v pakt-cargo:/usr/local/cargo/registry \
-        -w /src "$BUILDER_IMAGE" cargo test -p model -p server
+        -w /src "$BUILDER_IMAGE" cargo test --workspace
 }
 api() {
     bash "$ROOT/tools/test-stack.sh"

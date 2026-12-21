@@ -397,11 +397,27 @@ fn line(st: AppState, item: ShopItem) -> impl IntoView {
     }
 }
 
-/// Cart with conflict resolver and submit.
+/// Only the exact selection returned by a successful check can be submitted.
+#[derive(Clone)]
+enum Validation {
+    Empty,
+    Pending,
+    Failed,
+    Checked(Cart, Vec<CartConflict>),
+}
+
+impl Validation {
+    fn allows(&self, cart: &Cart, accepted: bool) -> bool {
+        matches!(self, Self::Checked(checked, conflicts)
+            if checked == cart && (conflicts.is_empty() || (accepted && conflicts.iter().all(|c| c.exception_allowed))))
+    }
+}
+
 #[component]
 fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
     let st = use_app();
-    let conflicts = RwSignal::new(Vec::<CartConflict>::new());
+    let validation = RwSignal::new(Validation::Empty);
+    let retry = RwSignal::new(0u32);
     let accept = RwSignal::new(false);
     let reason = RwSignal::new(String::new());
     let until = RwSignal::new(String::new());
@@ -418,24 +434,35 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
     };
     // Check for segregation of duties again on every change.
     Effect::new(move |_| {
+        retry.get();
+        accept.set(false);
         let cart = st.cart.get();
         let mine = seq.get_value() + 1;
         seq.set_value(mine);
         let items: Vec<ShopItem> = chosen();
         let Some(person_id) = cart.person.filter(|_| !items.is_empty()) else {
-            conflicts.set(Vec::new());
+            validation.set(Validation::Empty);
             return;
         };
+        validation.set(Validation::Pending);
         let body = CartInput {
             person_id,
             items: items.iter().map(|i| i.batch()).collect(),
             give_up: cart.give_up.iter().map(|g| g.0).collect(),
         };
         spawn_local(async move {
-            if let Ok(check) = api::post::<_, CartCheck>("/api/shop/check", &st.csrf(), &body).await
-                && seq.try_get_value() == Some(mine)
-            {
-                conflicts.try_set(check.conflicts);
+            let result = api::post::<_, CartCheck>("/api/shop/check", &st.csrf(), &body).await;
+            if seq.try_get_value() != Some(mine) {
+                return;
+            }
+            match result {
+                Ok(check) => {
+                    validation.try_set(Validation::Checked(cart, check.conflicts));
+                }
+                Err(err) => {
+                    validation.try_set(Validation::Failed);
+                    st.handle(err);
+                }
             }
         });
     });
@@ -443,9 +470,12 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
     // Shortest maximum duration in the cart: then the expiry date is mandatory.
     let limit = move || chosen().iter().filter(|i| !i.privileged).filter_map(|i| i.max_days).min();
     let has_normal = move || chosen().iter().any(|i| !i.privileged);
-    let ready = move || !busy.get() && !chosen().is_empty() && (conflicts.with(|c| c.is_empty()) || accept.get());
+    let ready = move || !busy.get() && st.cart.with(|cart| validation.with(|v| v.allows(cart, accept.get())));
     let send = move |ev: leptos::ev::SubmitEvent| {
         ev.prevent_default();
+        if !ready() {
+            return;
+        }
         let cart = st.cart.get_untracked();
         let Some(person_id) = cart.person else { return };
         let body = NewBatch {
@@ -504,14 +534,25 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
                 }.into_any()
             }}
             {move || {
-                let list = conflicts.get();
+                let list = match validation.get() {
+                    Validation::Empty => return ().into_any(),
+                    Validation::Pending => return view! { <p role="status">{t("Konflikte werden geprüft …")}</p> }.into_any(),
+                    Validation::Failed => return view! {
+                        <div class="banner warn" role="alert">
+                            {t("Konfliktprüfung fehlgeschlagen.")}
+                            <button id="cart-retry" type="button" class="btn sm" on:click=move |_| retry.update(|n| *n += 1)>{t("Erneut versuchen")}</button>
+                        </div>
+                    }.into_any(),
+                    Validation::Checked(_, list) => list,
+                };
+                let can_accept = list.iter().all(|c| c.exception_allowed);
                 (!list.is_empty()).then(|| view! {
                     <div class="cart-conflicts" role="alert">
                         <p class="banner warn"><Icon name="alert"/>{t("Funktionstrennung: Diese Rechte soll niemand zugleich haben. Was soll bleiben?")}</p>
                         {list.into_iter().map(|c| conflict(st, c)).collect_view()}
-                        <label class="check"><input id="cart-accept" type="checkbox" prop:checked=move || accept.get() on:change=move |ev| accept.set(event_target_checked(&ev))/>{t("Beides beantragen: als Ausnahme, die Freigabe entscheidet")}</label>
+                        {can_accept.then(|| view! { <label class="check"><input id="cart-accept" type="checkbox" prop:checked=move || accept.get() on:change=move |ev| accept.set(event_target_checked(&ev))/>{t("Beides beantragen: als Ausnahme, die Freigabe entscheidet")}</label> })}
                     </div>
-                })
+                }).into_any()
             }}
             <form class="form" on:submit=send>
                 <label class="field"><span>{t("Begründung")}</span>
@@ -572,6 +613,9 @@ fn conflict(st: AppState, c: CartConflict) -> impl IntoView {
     view! {
         <div class="conflict">
             <small class="muted">{c.reason.clone()}</small>
+            {(!c.exception_allowed).then(|| view! {
+                <p class="warn-text">{t("Diese Rechte können nicht gemeinsam beantragt werden. Wähle eines aus.")}</p>
+            })}
             {side(c.a.clone(), c.b.clone())}
             {side(c.b.clone(), c.a.clone())}
         </div>
@@ -584,4 +628,53 @@ pub fn open_for(st: AppState, person: i64) {
         st.cart.set(Cart { person: Some(person), ..Default::default() });
     }
     st.go(Page::Shop);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn conflict(exception_allowed: bool) -> CartConflict {
+        let side = |catalog_id| ConflictSide {
+            catalog_id,
+            title: String::new(),
+            key: format!("c{catalog_id}"),
+            held: false,
+            removable: false,
+            via: String::new(),
+        };
+        CartConflict { exception_allowed, reason: String::new(), a: side(1), b: side(2) }
+    }
+
+    #[test]
+    fn only_a_successful_check_allows_submission() {
+        let cart = Cart { person: Some(1), keys: vec!["c1".into()], ..Default::default() };
+        for state in [Validation::Empty, Validation::Pending, Validation::Failed] {
+            assert!(!state.allows(&cart, true));
+        }
+        assert!(Validation::Checked(cart.clone(), vec![]).allows(&cart, false));
+    }
+
+    #[test]
+    fn consent_applies_only_to_the_checked_cart() {
+        let mut cart = Cart { person: Some(1), keys: vec!["c1".into()], ..Default::default() };
+        let checked = Validation::Checked(cart.clone(), vec![conflict(true)]);
+        assert!(!checked.allows(&cart, false));
+        assert!(checked.allows(&cart, true));
+        cart.keys.push("c2".into());
+        assert!(!checked.allows(&cart, true));
+        cart.keys.pop();
+        cart.person = Some(2);
+        assert!(!checked.allows(&cart, true));
+        cart.person = Some(1);
+        cart.give_up.push((3, "CRM".into()));
+        assert!(!checked.allows(&cart, true));
+    }
+
+    #[test]
+    fn a_blocking_conflict_prevents_mixed_exceptions() {
+        let cart = Cart { person: Some(1), keys: vec!["c1".into(), "c2".into()], ..Default::default() };
+        let checked = Validation::Checked(cart.clone(), vec![conflict(true), conflict(false)]);
+        assert!(!checked.allows(&cart, true));
+    }
 }
