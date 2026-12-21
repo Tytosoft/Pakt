@@ -867,9 +867,7 @@ Fristen gespeichert.	Retention periods saved.
 Funktion	Function
 Funktionstrennung	Segregation of duties
 Funktionstrennung ({})	Segregation of duties ({})
-Funktionstrennung bewusst übergehen	Deliberately override segregation of duties
 Funktionstrennung innerhalb des Antrags: {}.	Segregation of duties within the request: {}.
-Funktionstrennung: bitte im Inspektor bewusst als Ausnahme genehmigen.	Segregation of duties: please approve deliberately as an exception in the inspector.
 Funktionstrennung: Diese Rechte soll niemand zugleich haben. Was soll bleiben?	Segregation of duties: nobody should hold these permissions at the same time. Which should stay?
 Funktionstrennung: {}	Segregation of duties: {}
 „{}“ und „{}“: {}	"{}" and "{}": {}
@@ -2721,3 +2719,5 @@ Freigabeweg	Approval path
 {} am {}	{} on {}
 Du bist dran	Your turn
 Ich habe den Konflikt geprüft.	I have reviewed the conflict.
+Prüfen: {}	Review: {}
+Ausführlich prüfen	Review in detail

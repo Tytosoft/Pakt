@@ -1768,17 +1768,21 @@ pub fn request_actions(st: AppState, r: &RequestView) -> AnyView {
     let withdraw = r
         .can_withdraw
         .then(|| view! { <button class="btn sm" on:click=move |_| st.withdraw(id)>{t("Zurückziehen")}</button> });
+    if r.can_decide && r.needs_review() {
+        return view! {
+            <span class="btns">
+                <button class="btn sm pri rq-review" on:click=move |_| st.go(Page::Request(id))>{t("Prüfen")}</button>
+            </span>
+        }
+        .into_any();
+    }
     if r.can_decide {
-        let conflict = !r.conflict.is_empty();
         return (move || {
             if st.approving(id) {
                 return pending_approval(st).into_any();
             }
-            let approve = if conflict {
-                view! { <button class="btn sm pri" title={t("Funktionstrennung bewusst übergehen")} on:click=move |_| st.approve(vec![id], true)>{t("Als Ausnahme genehmigen")}</button> }.into_any()
-            } else {
-                view! { <button class="btn sm pri" on:click=move |_| st.decide(id, true)>{t("Genehmigen")}</button> }.into_any()
-            };
+            let approve =
+                view! { <button class="btn sm pri" on:click=move |_| st.decide(id, true)>{t("Genehmigen")}</button> };
             view! {
                 <span class="btns">
                     <button class="btn sm" on:click=move |_| st.decide(id, false)>{t("Ablehnen")}</button>
@@ -2185,7 +2189,7 @@ pub fn RequestsPage() -> impl IntoView {
                     }
                     // Bulk requests: approve all open ones I may decide at once.
                     let batch_ids = |batch: i64, all: &[RequestView]| -> Vec<i64> {
-                        all.iter().filter(|x| x.batch_id == Some(batch) && x.can_decide && x.conflict.is_empty()).map(|x| x.id).collect()
+                        all.iter().filter(|x| x.batch_id == Some(batch) && x.can_decide && !x.needs_review()).map(|x| x.id).collect()
                     };
                     let all = items.clone();
                     let mut shown_batches: Vec<i64> = Vec::new();

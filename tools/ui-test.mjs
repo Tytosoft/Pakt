@@ -60,7 +60,9 @@ async function session(user, setup = true) {
   // Over HTTP with hostnames the browser ignores COOP; that is only so in the test environment.
   page.on("console", (msg) => {
     // The tests provoke 409 on purpose (e.g. self-lockout); the browser reports that as an error.
-    if (msg.type() === "error" && !msg.text().includes("Cross-Origin-Opener-Policy header has been ignored") && !msg.text().includes("status of 409")) {
+    // The unknown request #antrag999999 answers 404 on purpose.
+    const expected404 = msg.text().includes("status of 404") && page.url().includes("#antrag999999");
+    if (msg.type() === "error" && !msg.text().includes("Cross-Origin-Opener-Policy header has been ignored") && !msg.text().includes("status of 409") && !expected404) {
       problems.push(`${user} (${where(page)}): ${msg.text()}`);
     }
   });
@@ -302,6 +304,8 @@ check("search finds former page names (catalogue → request)", k.url().includes
 await go(k, "antraege");
 await k.waitForSelector(".req-row");
 check("requests with approval buttons", (await k.locator(".req-row button", { hasText: "Genehmigen" }).count()) >= 1);
+const criticalRows = k.locator(".req-row").filter({ hasText: /Risiko hoch|Funktionstrennung/ });
+check("requests list: no quick approval for critical requests", (await criticalRows.locator("button", { hasText: /^Genehmigen$|^Als Ausnahme/ }).count()) === 0);
 check("approval chain visible", (await k.locator(".req-row .kette .st").count()) >= 3 && (await k.locator(".req-row .kette .st.fertig").count()) >= 1);
 await k.locator(".req-row", { hasText: "CRM, Benutzer" }).getByText("Ablehnen").first().click();
 await k.waitForSelector(".dialog");
@@ -630,6 +634,37 @@ check("admin dashboard: six key figures", (await a.locator(".pn.stat").count()) 
 check("admin dashboard: schedule tile without centre point", !(await a.locator(".tile[data-tile=zeitplan]").innerText()).includes("·"));
 check("admin dashboard: timeline of the connections", (await a.locator(".lane-svg").count()) >= 4, String(await a.locator(".lane-svg").count()));
 check("no keyboard shortcut bar", (await a.locator(".db-keys").count()) === 0);
+
+// Critical requests (high risk or segregation of duties) are decided on their own page.
+const openRequests = await a.evaluate(async () => (await (await fetch("/api/requests")).json()).filter((r) => r.status === "open"));
+const sodRequest = openRequests.find((r) => r.conflict && r.can_decide);
+check("an open conflict request the administrator may decide", !!sodRequest, JSON.stringify(openRequests.map((r) => r.what)));
+const sodRow = a.locator(".pt tbody tr", { hasText: sodRequest.what });
+check("dashboard: critical request only offers Prüfen", (await sodRow.locator(".rq-review").count()) === 1 && (await sodRow.locator(".rg-sq.yes").count()) === 0);
+await sodRow.locator(".rq-review").click();
+await a.waitForSelector("#request-page .rq-compare");
+check("Prüfen opens the request page", a.url().includes(`#antrag${sodRequest.id}`), a.url());
+check("request page compares today and after approval", (await a.locator(".rq-col").count()) === 2
+  && (await a.locator(".rq-line.add").count()) >= 1 && (await a.locator(".rq-line .rq-flag").count()) >= 1);
+check("exception only after confirming the review", await a.isDisabled("#rq-approve"));
+await a.check("#rq-checked");
+check("confirmation enables the exception", await a.isEnabled("#rq-approve"));
+await a.screenshot({ path: "/out/antrag.png", fullPage: true });
+await a.click("#rq-reject");
+await a.waitForSelector(".dialog");
+check("reject from the request page asks for a reason", (await a.locator("#reject-reason").count()) === 1);
+await a.keyboard.press("Escape");
+const decidedRequest = (await a.evaluate(async () => (await (await fetch("/api/requests")).json()))).find((r) => r.status !== "open");
+if (decidedRequest) {
+  await go(a, `antrag${decidedRequest.id}`);
+  await a.waitForSelector("#request-page .rq-bar");
+  check("decided request: status instead of buttons", (await a.locator("#rq-approve, #rq-reject").count()) === 0);
+}
+await go(a, "antrag999999");
+await a.waitForSelector(".rq-missing");
+check("unknown request: hint with a way back", (await a.locator(".rq-missing button", { hasText: "Zur Antragsliste" }).count()) === 1);
+await go(a, "uebersicht");
+await a.waitForSelector(".db .pn.stat");
 check("administrator lands on the overview without 2FA setup", (await a.locator(".rg").count()) === 1);
 await go(a, "konto");
 check("recommendation and button for 2FA under My account", (await a.locator(".banner.warn", { hasText: "Empfehlung" }).count()) === 1);

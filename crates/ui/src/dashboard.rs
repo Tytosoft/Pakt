@@ -275,11 +275,11 @@ fn keyboard(st: AppState, data: RwSignal<Option<Dashboard>>, hover_panel: RwSign
                     st.fail("Diesen Antrag kannst du nicht entscheiden.");
                 } else if key == "r" {
                     st.decide(r.id, false);
-                } else if r.conflict.is_empty() {
-                    st.decide(r.id, true);
+                } else if r.needs_review() {
+                    // Critical: decided only on the request's own page.
+                    st.go(Page::Request(r.id));
                 } else {
-                    st.dash.update(|d| d.view = Some(DashPanel::Requests));
-                    st.fail("Funktionstrennung: bitte im Inspektor bewusst als Ausnahme genehmigen.");
+                    st.decide(r.id, true);
                 }
             }
             (_, "v") => {
@@ -1381,7 +1381,8 @@ fn requests_table(st: AppState, d: Dashboard, full: bool, wide: bool) -> impl In
                 <tbody>
                     {list.into_iter().map(|r| {
                         let id = r.id;
-                        let can = r.can_decide && r.conflict.is_empty();
+                        let can = r.can_decide && !r.needs_review();
+                        let review = r.can_decide && r.needs_review();
                         view! {
                             <tr class=move || if st.dash.with(|d| d.request == Some(id)) { "on" } else { "" }
                                 on:click=move |_| st.dash.update(|d| { d.request = Some(id); d.view = Some(DashPanel::Requests); })>
@@ -1402,6 +1403,10 @@ fn requests_table(st: AppState, d: Dashboard, full: bool, wide: bool) -> impl In
                                 })}
                                 <td>{risk_tag(r.risk)}</td>
                                 <td class="pt-act">
+                                    {review.then(|| view! {
+                                        <button class="btn sm pri rq-review" aria-label=tf!("Prüfen: {}", r.what)
+                                            on:click=move |ev| { ev.stop_propagation(); st.go(Page::Request(id)); }>{t("Prüfen")}</button>
+                                    })}
                                     {can.then(|| {
                                         let what = r.what.clone();
                                         move || if st.approving(id) {
@@ -1524,17 +1529,16 @@ fn inspector(st: AppState, r: RequestView) -> impl IntoView {
             </div>
             <div class="insp-f">
                 <button class="btn sm" on:click=move |_| st.go(Page::Person(person))>{t("Zur Person")}</button>
-                {if r.can_decide {
+                <button class="btn sm" on:click=move |_| st.go(Page::Request(id))>{t("Ausführlich prüfen")}</button>
+                {if r.can_decide && r.needs_review() {
+                    view! { <button class="btn sm pri rq-review" on:click=move |_| st.go(Page::Request(id))>{t("Prüfen")}</button> }.into_any()
+                } else if r.can_decide {
                     (move || if st.approving(id) {
                         crate::pages::pending_approval(st).into_any()
                     } else {
                         view! {
                             <button class="btn sm danger" on:click=move |_| st.decide(id, false)>{t("Ablehnen ")}<kbd>"r"</kbd></button>
-                            {if conflict {
-                                view! { <button class="btn sm pri" on:click=move |_| st.approve(vec![id], true)>{t("Als Ausnahme genehmigen")}</button> }.into_any()
-                            } else {
-                                view! { <button class="btn sm pri" on:click=move |_| st.decide(id, true)>{t("Genehmigen ")}<kbd>"a"</kbd></button> }.into_any()
-                            }}
+                            <button class="btn sm pri" on:click=move |_| st.decide(id, true)>{t("Genehmigen ")}<kbd>"a"</kbd></button>
                         }.into_any()
                     }).into_any()
                 } else if r.can_withdraw {
