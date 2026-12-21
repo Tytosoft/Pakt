@@ -1392,7 +1392,7 @@ fn requests_table(st: AppState, d: Dashboard, full: bool, wide: bool) -> impl In
                                     </button>
                                     {(!r.conflict.is_empty()).then(|| view! { <small class="warn-text">{t("Funktionstrennung")}</small> })}
                                 </td>
-                                <td class="dim">{r.person_name.clone()}</td>
+                                <td class="pt-who">{r.person_name.clone()}</td>
                                 {full.then(|| view! { <td class="dim">{r.area_name.clone()}</td> })}
                                 <td class={if r.escalated { "num mono warn-text" } else { "num mono" }}>{waiting(r.waiting_days)}</td>
                                 {chain.then(|| view! {
