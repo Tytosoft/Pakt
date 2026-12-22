@@ -249,7 +249,7 @@ pub fn ShopPage() -> impl IntoView {
         <div class="pg">
             <header class="pg-head">
                 <div>
-                    <h1>{t("Beantragen")}</h1>
+                    <h1>{t("Neuer Antrag")}</h1>
                     <p class="pg-sub">{t("Rechte und Rollen für eine Person zusammenstellen und als einen Antrag abschicken. Konflikte mit der Funktionstrennung klärst du vor dem Absenden.")}</p>
                 </div>
                 <label class="flt shop-person">
@@ -285,7 +285,6 @@ pub fn ShopPage() -> impl IntoView {
                                     let mut list = vec![
                                         Filter::select("Art", "shop-kind", kind, move || all_and(kinds())),
                                         Filter::select("Risiko", "shop-risk", risk, || opts(&[("", "alle"), ("low", "gering"), ("medium", "mittel"), ("high", "hoch")])),
-                                        Filter::select("Zeigen", "shop-state", state, || opts(&[("", "alles"), ("free", "noch nicht vorhanden"), ("team", "im Team üblich"), ("held", "schon vorhanden")])),
                                     ];
                                     if !colleagues.is_empty() {
                                         let colleagues = colleagues.clone();
@@ -305,6 +304,12 @@ pub fn ShopPage() -> impl IntoView {
                                     <ExportMenu list="Katalog" table=move |_| table()/>
                                 }
                             />
+                            <div id="shop-state" class="seg shop-state" role="group" aria-label={t("Zeigen")}>
+                                {[("", "Alle"), ("free", "Noch nicht vorhanden"), ("team", "Im Team üblich"), ("held", "Schon vorhanden")].into_iter().map(|(value, label)| view! {
+                                    <button type="button" class=move || if state.get() == value { "seg-btn on" } else { "seg-btn" } data-value=value
+                                        aria-pressed=move || (state.get() == value).to_string() on:click=move |_| state.set(value.into())>{t(label)}</button>
+                                }).collect_view()}
+                            </div>
                             {move || (!colleague.get().is_empty()).then(|| view! {
                                 <div class="shop-tools">
                                     <button id="shop-add-all" class="btn sm" on:click=add_all><Icon name="plus"/>{t("Alles Fehlende in den Warenkorb")}</button>
@@ -382,8 +387,10 @@ fn peers_text(item: &ShopItem) -> Option<String> {
 }
 
 fn tile(st: AppState, item: ShopItem) -> impl IntoView {
+    let key = item.key.clone();
+    let inside = Memo::new(move |_| st.cart.with(|c| c.keys.contains(&key)));
     view! {
-        <article class={if item.state == ShopState::Free { "shop-tile" } else { "shop-tile off" }}>
+        <article class={if item.state == ShopState::Free { "shop-tile" } else { "shop-tile off" }} class:on=move || inside.get()>
             <header>
                 <span class={format!("gr-ico s-{}", item.system.slug())}><Icon name=key_icon(&item)/></span>
                 <span class={tag_class(item.risk.tone())}>{tf!("Risiko {}", t(item.risk.label()))}</span>
@@ -521,6 +528,10 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
     view! {
         <aside id="cart" class="card-box cart" aria-label={t("Warenkorb")}>
             <h3>{move || tf!("Warenkorb ({})", st.cart.with(|c| c.keys.len() + c.give_up.len()))}</h3>
+            {move || data.with(|d| d.as_ref().map(|d| view! {
+                <p class="cart-who"><crate::widgets::Avatar initials=d.person.initials.clone() id=d.person.id/>
+                    <span><b>{d.person.name.clone()}</b><small class="muted">{d.person.area_name.clone()}</small></span></p>
+            }))}
             {move || {
                 let items = chosen();
                 let give_up = st.cart.with(|c| c.give_up.clone());
@@ -571,7 +582,7 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
             }}
             <form class="form" on:submit=send>
                 <label class="field"><span>{t("Begründung")}</span>
-                    <textarea id="cart-reason" rows="2" required minlength="3" maxlength="500" prop:value=move || reason.get() on:input=move |ev| reason.set(event_target_value(&ev))></textarea>
+                    <textarea id="cart-reason" rows="2" placeholder={t("Wofür wird der Zugriff gebraucht?")} required minlength="3" maxlength="500" prop:value=move || reason.get() on:input=move |ev| reason.set(event_target_value(&ev))></textarea>
                 </label>
                 {move || has_normal().then(|| view! {
                     <label class="field"><span>{move || match limit() { Some(days) => tf!("Befristet bis (höchstens {} Tage)", days), None => t("Befristet bis (leer = unbefristet)").to_string() }}</span>

@@ -114,14 +114,19 @@ pub fn PaktShell() -> impl IntoView {
             <aside class="rg-side">
                 <nav class="rg-nav" aria-label={t("Bereiche")}>
                     {move || {
-                        let mut last = 0u8;
-                        st.nav_items()
+                        let mut last = None;
+                        let items = st.nav_items();
+                        items.clone()
                         .into_iter()
                         .map(|(page, label, icon, key)| {
                             let group = crate::state::nav_group(page);
-                            let separator = group != last;
-                            last = group;
+                            let first = last != Some(group);
+                            let divided = first && last.is_some();
+                            last = Some(group);
+                            let heading = crate::state::nav_heading(&items, group).filter(|_| first);
+                            let separator = divided && heading.is_none();
                             view! {
+                                {heading.map(|text| view! { <p class={if divided { "rg-nav-h sep" } else { "rg-nav-h" }}>{t(text)}</p> })}
                                 <button
                                     class=move || match (st.page.get().section() == page, separator) {
                                         (true, true) => "rg-nav-item on sep",

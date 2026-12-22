@@ -8,6 +8,9 @@ die Versionen beider Dateien gleich. Unterstützungszeiträume: [docs/de/release
 
 - **Prüfseite je Antrag**: Auswirkung, Konflikte und Freigabekette an einer Stelle. Anträge mit hohem Risiko oder
   einem Konflikt bei der Funktionstrennung lassen sich nur dort entscheiden.
+- **Anträge**: Nummer, Person und Bereich stehen vorn, ein Konflikt über die ganze Breite. „Zurück zur Liste“ stellt
+  Filter, Sortierung und Position wieder her, und die Prüfseite nennt, wer nach der eigenen Freigabe noch fehlt.
+- **Menü**: Überschriften für die Gruppen; „Aufgaben“ heißt jetzt „Meine Aufgaben“, „Beantragen“ heißt „Neuer Antrag“.
 - **Warenkorb**: Eine Zusammenfassung über dem Knopf zeigt Umfang, Kosten pro Monat und Jahr, die kürzeste Laufzeit und
   den Stand der Konfliktprüfung. Inhalte von Rollen zählen mit, Rechte ohne hinterlegten Preis werden genannt.
 - **Katalog**: Kacheln zeigen Titel, Status, Risiko und Preis; Freigabekette, Owner und Inhalt klappen unter „Details“ auf.

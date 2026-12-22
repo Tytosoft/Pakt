@@ -9,6 +9,9 @@ German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
 - **Review page per request**: impact, conflicts and approval chain in one place. Requests with high risk or a
   segregation-of-duties conflict can only be decided there.
+- **Requests**: number, person and area come first, a conflict takes the full width. "Back to the list" restores filters,
+  sorting and position, and the review page names who is still missing after your own approval.
+- **Menu**: headings for the groups; "Tasks" is now "My tasks", "Request access" is now "New request".
 - **Cart**: a summary above the button shows scope, cost per month and year, the shortest duration and the state of the
   conflict check. Contents of roles count, and rights without a recorded price are named.
 - **Catalogue**: tiles show title, status, risk and price; approval chain, owner and contents unfold under "Details".

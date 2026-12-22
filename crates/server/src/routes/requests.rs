@@ -125,6 +125,10 @@ fn ctx_of(row: &RequestRow) -> RequestCtx {
 fn request_view(row: RequestRow, viewer: &Viewer, acting: &Acting) -> RequestView {
     let ctx = ctx_of(&row);
     let status = parse_status(&row.status);
+    let mine = match status {
+        RequestStatus::Open => acting.choose(&ctx).map(|(_, steps)| steps).unwrap_or_default(),
+        _ => Vec::new(),
+    };
     let own = row.requested_by == Some(viewer.account.id);
     let open = status == RequestStatus::Open;
     let manage = viewer.level(row.area_id).can_manage();
@@ -147,10 +151,10 @@ fn request_view(row: RequestRow, viewer: &Viewer, acting: &Acting) -> RequestVie
         valid_until: row.valid_until,
         approvals: ctx.approvals.iter().map(ApprovalRec::label).collect(),
         conflict: row.conflict,
-        can_decide: open && acting.can_decide(&ctx),
+        can_decide: !mine.is_empty(),
         can_withdraw: open && (own || manage),
         own,
-        steps: ctx.step_views(),
+        steps: ctx.step_views(&mine),
         waiting_for: if open { ctx.waiting_for() } else { String::new() },
         decision_reason: row.decision_reason,
         batch_id: row.batch_id,

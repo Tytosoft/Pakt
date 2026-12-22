@@ -72,7 +72,7 @@ Response types are in `crates/model/src/dto.rs`, `browse.rs` and `setup.rs` (sam
 | `POST /api/requests` | submit a request (`NewRequest`) |
 | `POST /api/requests/batch` | submit several items as one (`NewBatch`); `give_up` gives up permissions in the same request, `strict` rejects open conflicts with 409 |
 | `POST /api/requests/{id}/decision` | approve or reject (`Decision`) |
-| `GET /api/shop/{person_id}` | "Request access" page for a person: state, approval chain, how many in the team have it (`ShopPage`) |
+| `GET /api/shop/{person_id}` | "New request" page for a person: state, approval chain, how many in the team have it (`ShopPage`) |
 | `POST /api/shop/check` | segregation-of-duties conflicts of a cart (`CartInput` → `CartCheck`) |
 | `POST /api/reviews/{id}/advice` | apply recommendations of a recertification (`ReviewBulk`) |
 | `POST /api/reviews/{id}/items/{item}/forward` | pass an entry on ("Not sure") |

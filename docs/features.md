@@ -78,7 +78,7 @@ charts are inline SVG without a library and without `style` attributes.
 - **Approval chain** per request: line manager, Manage in the area, owner, second person. Default: Manage in the area,
   the owner if set, a second person for high risk; adjustable per permission or role. If the owner is missing, cannot
   see the area or is affected personally, "Manage in the area" steps in.
-- **Request access with a cart**: collect permissions and roles for a person (tiles or table, "like a colleague", what
+- **New request with a cart**: collect permissions and roles for a person (tiles or table, "like a colleague", what
   is usual in the team, approval chain per entry) and submit them as one request. Segregation-of-duties conflicts are
   resolved before submitting: leave one out, give up an existing one in the same request, or deliberately request an
   exception.

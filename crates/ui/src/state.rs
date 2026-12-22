@@ -376,6 +376,14 @@ pub fn store(key: &str, value: &str) {
     }
 }
 
+/// Where a request's own page was opened from: the way back leads there, with filters, sorting and scroll position.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Origin {
+    pub page: Page,
+    params: Vec<(String, String)>,
+    scroll: f64,
+}
+
 /// Navigation: page, label, icon, keyboard shortcut.
 pub type NavItem = (Page, &'static str, &'static str, &'static str);
 
@@ -383,9 +391,9 @@ pub type NavItem = (Page, &'static str, &'static str, &'static str);
 /// The number keys belong to the page, not to the position in the list.
 pub const NAV: [NavItem; 10] = [
     (Page::Overview, "Übersicht", "grid", "1"),
-    (Page::Work, "Aufgaben", "check", "2"),
+    (Page::Work, "Meine Aufgaben", "check", "2"),
     (Page::Requests, "Anträge", "inbox", "5"),
-    (Page::Shop, "Beantragen", "cart", ""),
+    (Page::Shop, "Neuer Antrag", "cart", ""),
     (Page::People, "Personen", "users", "3"),
     (Page::Roles, "Rollen", "layers", "4"),
     (Page::Equipment, "Geräte und Checklisten", "key", "7"),
@@ -394,13 +402,30 @@ pub const NAV: [NavItem; 10] = [
     (Page::Reports, "Berichte", "chart", "9"),
 ];
 
-/// Group of the sidebar; a divider separates the groups (no heading).
+/// Group of the sidebar; a divider separates the groups, see [`nav_heading`].
 pub fn nav_group(page: Page) -> u8 {
     match page {
         Page::Overview | Page::Work | Page::Requests | Page::Shop | Page::Team => 0,
         Page::People | Page::Roles | Page::Equipment => 1,
         Page::Admin(_) => 3,
         _ => 2,
+    }
+}
+
+/// Attempts (every 50 ms) to restore the scroll position while the content is still loading.
+const SCROLL_TRIES: u32 = 100;
+
+/// Heading of a group; headings only help when there is something to tell apart: with few entries there are none.
+pub fn nav_heading(items: &[NavItem], group: u8) -> Option<&'static str> {
+    let size = |group: u8| items.iter().filter(|item| nav_group(item.0) == group).count();
+    if (0..=2).filter(|group| size(*group) > 1).count() < 2 {
+        return None;
+    }
+    match group {
+        0 => Some("Arbeitsbereich"),
+        1 => Some("Personen und Ausstattung"),
+        2 => Some("IT und Berichte"),
+        _ => None,
     }
 }
 
@@ -486,7 +511,7 @@ impl Page {
             Page::People | Page::Person(_) => "Personen",
             Page::Roles => "Rollen",
             Page::Requests | Page::Request(_) => "Anträge",
-            Page::Shop => "Beantragen",
+            Page::Shop => "Neuer Antrag",
             Page::Tasks => "IT-Aufgaben",
             Page::Sync => "Abgleich",
             Page::Reports | Page::Review(_) => "Berichte",
@@ -600,6 +625,8 @@ pub struct AppState {
     pub failure: RwSignal<(u32, String)>,
     /// Values of the current page in the address (tab, filters) so that reloading and links keep them.
     pub params: RwSignal<Vec<(String, String)>>,
+    /// The view a request's own page was opened from.
+    pub origin: RwSignal<Option<Origin>>,
     /// Approvals that can still be withdrawn: request and 'deliberately allow exception'.
     pub approvals: RwSignal<Vec<(i64, bool)>>,
     approval_seq: RwSignal<u32>,
@@ -669,6 +696,7 @@ impl AppState {
             } else {
                 parse_params(query)
             }),
+            origin: RwSignal::new(None),
             approvals: RwSignal::new(Vec::new()),
             approval_seq: RwSignal::new(0),
             confirm: RwSignal::new(None),
@@ -768,9 +796,22 @@ impl AppState {
             _ => {}
         }
         let params = if matches!(page, Page::Overview | Page::Account) { Vec::new() } else { parse_params(&query) };
-        if self.page.get_untracked() != page || self.params.get_untracked() != params {
+        let before = self.page.get_untracked();
+        if before != page || self.params.get_untracked() != params {
             self.params.set(params);
             self.page.set(page);
+            let origin = self.origin.get_untracked();
+            match page {
+                // Opened via the address or "Forward": an older origin only counts if it was the page just left.
+                Page::Request(_) if origin.as_ref().is_some_and(|o| o.page != before) => self.origin.set(None),
+                Page::Request(_) => {}
+                _ if matches!(before, Page::Request(_)) => {
+                    if let Some(origin) = origin.filter(|o| o.page == page) {
+                        self.restore_scroll(page, origin.scroll, SCROLL_TRIES);
+                    }
+                }
+                _ => {}
+            }
         }
     }
 
@@ -962,24 +1003,70 @@ impl AppState {
     }
 
     pub fn go(self, page: Page) {
+        self.open(page, None);
+    }
+
+    /// Back from a request to the view it was opened from; without one to the list of requests.
+    pub fn leave_request(self) {
+        match self.origin.get_untracked() {
+            Some(origin) => self.open(origin.page, Some(origin)),
+            None => self.go(Page::Requests),
+        }
+    }
+
+    /// Scroll to `top` as soon as the content is there again (it is loaded only after the change of page).
+    fn restore_scroll(self, page: Page, top: f64, tries: u32) {
+        if top <= 0.0 || tries == 0 {
+            return;
+        }
+        set_timeout(
+            move || {
+                let Some(window) = web_sys::window() else { return };
+                // Meanwhile elsewhere, or already scrolled by hand.
+                if self.page.get_untracked() != page || window.scroll_y().unwrap_or(0.0) > 0.0 {
+                    return;
+                }
+                let loading = window
+                    .document()
+                    .and_then(|d| d.query_selector("#inhalt .loading, #inhalt:empty").ok().flatten())
+                    .is_some();
+                if loading {
+                    self.restore_scroll(page, top, tries - 1);
+                } else {
+                    window.scroll_to_with_x_and_y(0.0, top);
+                }
+            },
+            std::time::Duration::from_millis(50),
+        );
+    }
+
+    fn open(self, page: Page, back: Option<Origin>) {
         let page = if self.is_team_only() && !Self::team_allows(page) { Page::Team } else { page };
         if self.unsaved.get_untracked() {
             if self.page.get_untracked() == page {
                 return;
             }
             self.palette.set(false);
-            self.guard(move || self.go(page));
+            self.guard(move || self.open(page, back.clone()));
             return;
         }
         self.palette.set(false);
         self.notes_open.set(false);
+        let current = self.page.get_untracked();
+        if matches!(page, Page::Request(_)) && !matches!(current, Page::Request(_)) {
+            let scroll = web_sys::window().and_then(|w| w.scroll_y().ok()).unwrap_or(0.0);
+            self.origin.set(Some(Origin { page: current, params: self.params.get_untracked(), scroll }));
+        }
         // Tabs and filters belong to the page; the new one starts with its default values.
-        if self.page.get_untracked() != page {
-            self.params.set(Vec::new());
+        if current != page {
+            self.params.set(back.as_ref().map(|o| o.params.clone()).unwrap_or_default());
         }
         self.page.set(page);
         if let Some(window) = web_sys::window() {
             window.scroll_to_with_x_and_y(0.0, 0.0);
+        }
+        if let Some(origin) = back {
+            self.restore_scroll(page, origin.scroll, SCROLL_TRIES);
         }
     }
 
@@ -1529,7 +1616,16 @@ pub fn use_app() -> AppState {
 
 #[cfg(test)]
 mod tests {
-    use super::Page;
+    use super::{ADMIN_NAV, NAV, Page, TEAM_NAV, nav_heading};
+
+    #[test]
+    fn headings_only_with_several_groups() {
+        assert_eq!(nav_heading(&NAV, 0), Some("Arbeitsbereich"));
+        assert_eq!(nav_heading(&NAV, 1), Some("Personen und Ausstattung"));
+        assert_eq!(nav_heading(&NAV, 2), Some("IT und Berichte"));
+        assert_eq!(nav_heading(&[NAV.as_slice(), &[ADMIN_NAV]].concat(), 3), None);
+        assert_eq!(nav_heading(&[TEAM_NAV], 0), None);
+    }
 
     #[test]
     fn request_page_round_trips() {

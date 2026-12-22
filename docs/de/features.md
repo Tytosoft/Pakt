@@ -75,7 +75,7 @@ Personendaten). Die Diagramme sind Inline-SVG ohne Bibliothek und ohne `style`-A
 - **Freigabekette** je Antrag: Vorgesetzte, Verwalten im Bereich, Owner, zweite Person. Standard: Verwalten im Bereich,
   Owner falls gesetzt, bei hohem Risiko eine zweite Person; je Recht oder Rolle einstellbar. Fehlt der Owner, sieht er
   den Bereich nicht oder ist er selbst betroffen, springt „Verwalten im Bereich“ ein.
-- **Beantragen mit Warenkorb**: für eine Person Rechte und Rollen sammeln (Kacheln oder Tabelle, „wie Teamkollege“,
+- **Neuer Antrag mit Warenkorb**: für eine Person Rechte und Rollen sammeln (Kacheln oder Tabelle, „wie Teamkollege“,
   was im Team üblich ist, Freigabekette je Eintrag) und als einen Antrag abschicken. Konflikte mit der
   Funktionstrennung klärt man vor dem Absenden: eines weglassen, ein vorhandenes im selben Antrag abgeben oder
   bewusst als Ausnahme beantragen.

@@ -958,6 +958,9 @@ pub struct StepView {
     pub label: String,
     /// Who completed the step, otherwise empty.
     pub done_by: String,
+    /// The account asking would complete this step by approving now.
+    #[serde(default)]
+    pub mine: bool,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

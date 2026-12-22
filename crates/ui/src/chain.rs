@@ -50,13 +50,12 @@ fn stations(r: &RequestView) -> Vec<Station> {
         } else if r.status == RequestStatus::Approved {
             // Approved but without a name on the step (older requests, granted directly): show as done.
             ("fertig", "✓".to_string(), t("freigegeben").to_string())
+        } else if stage.mine {
+            taken = true;
+            ("jetzt", t("Du").to_string(), t("du bist dran").to_string())
         } else if pending && !taken {
             taken = true;
-            if r.can_decide {
-                ("jetzt", t("Du").to_string(), t("du bist dran").to_string())
-            } else {
-                ("dran", "…".to_string(), tr(&stage.label))
-            }
+            ("dran", "…".to_string(), tr(&stage.label))
         } else if r.status == RequestStatus::Rejected && !taken {
             taken = true;
             ("abgelehnt", "×".to_string(), t("abgelehnt").to_string())

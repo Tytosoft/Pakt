@@ -1786,9 +1786,10 @@ pub fn request_actions(st: AppState, r: &RequestView) -> AnyView {
         .can_withdraw
         .then(|| view! { <button class="btn sm" on:click=move |_| st.withdraw(id)>{t("Zurückziehen")}</button> });
     if r.can_decide && r.needs_review() {
+        let conflict = !r.conflict.is_empty();
         return view! {
             <span class="btns">
-                <button class="btn sm pri rq-review" on:click=move |_| st.go(Page::Request(id))>{t("Prüfen")}</button>
+                <button class="btn sm pri rq-review" on:click=move |_| st.go(Page::Request(id))>{if conflict { t("Konflikt prüfen") } else { t("Antrag prüfen") }}</button>
             </span>
         }
         .into_any();
@@ -1826,8 +1827,16 @@ pub fn request_actions(st: AppState, r: &RequestView) -> AnyView {
         .into_any()
 }
 
+/// What a request is about, as a sentence: „CRM, Benutzer“ erteilen.
+pub fn request_title(r: &RequestView) -> String {
+    match r.change {
+        model::dto::Change::Grant => tf!("„{}“ erteilen", r.what),
+        model::dto::Change::Revoke => tf!("„{}“ entziehen", r.what),
+    }
+}
+
 /// A request row, the same everywhere (requests, My tasks, person).
-/// On the left the request reads as a sentence, in the middle the chain, on the right the decision.
+/// On the left who and what, in the middle risk and chain, on the right the decision; a conflict below, full width.
 /// Long reasons and warnings are cut to two lines; the full text is in the tooltip.
 /// With `comments` there are 'Ask a question' and the expandable queries.
 pub fn request_row(st: AppState, r: RequestView, comments: Option<RwSignal<Option<i64>>>) -> impl IntoView {
@@ -1840,29 +1849,30 @@ pub fn request_row(st: AppState, r: RequestView, comments: Option<RwSignal<Optio
         let text = tf!("wartet seit {}{}", days, if r.escalated { t(", eskaliert") } else { "" });
         view! { <small class={if r.escalated { "warn-text" } else { "muted" }}>{text}</small> }
     });
-    let conflict = tf!("Funktionstrennung: {}", r.conflict);
     let decision = tf!("Grund: {}", r.decision_reason);
     view! {
         <div class={if r.escalated { "req-row escalated" } else { "req-row" }}>
             <span class={format!("gr-ico s-{}", r.system.slug())}><Icon name=icon/></span>
             <div class="req-what">
-                <b class="req-title">{format!("{} „{}“", t(r.change.label()), r.what)}{r.hours.map(|h| tf!(", {} Std.", h))}</b>
-                <p class="req-sub">
+                <p class="req-who">
+                    <span class="mono">{format!("#{id}")}</span>
                     <button class="req-person" on:click=move |_| st.go(Page::Person(person))>{r.person_name.clone()}</button>
                     <span>{r.area_name.clone()}</span>
+                </p>
+                <b class="req-title">{request_title(&r)}{r.hours.map(|h| tf!(", {} Std.", h))}</b>
+                <p class="req-sub">
                     <span>{tf!("beantragt von {} am {}", r.requested_by, r.created)}</span>
                     {(!r.valid_until.is_empty()).then(|| view! { <span>{tf!("gilt bis {}", r.valid_until)}</span> })}
                 </p>
-                {(!r.reason.is_empty()).then(|| view! { <p class="req-reason" title=r.reason.clone()>{r.reason.clone()}</p> })}
-                {(!r.conflict.is_empty()).then(|| view! { <p class="req-warn" title=conflict.clone()><Icon name="alert"/><span>{conflict.clone()}</span></p> })}
+                {(!r.reason.is_empty()).then(|| view! { <p class="req-reason" title=r.reason.clone()>{format!("„{}“", r.reason)}</p> })}
                 {(!r.decision_reason.is_empty()).then(|| view! { <p class="req-reason" title=decision.clone()>{decision.clone()}</p> })}
             </div>
             <div class="req-chain">
-                {steps_view(&r)}
                 <span class="req-facts">
                     <span class={tag_class(r.risk.tone())}>{tf!("Risiko {}", t(r.risk.label()))}</span>
                     {wait}
                 </span>
+                {steps_view(&r)}
             </div>
             <div class="req-side">
                 {request_actions(st, &r)}
@@ -1872,6 +1882,9 @@ pub fn request_row(st: AppState, r: RequestView, comments: Option<RwSignal<Optio
                     </button>
                 })}
             </div>
+            {(!r.conflict.is_empty()).then(|| view! {
+                <p class="req-warn"><Icon name="alert"/><span><b>{t("Konflikt bei der Funktionstrennung")}</b>": "{r.conflict.clone()}</span></p>
+            })}
             {comments.map(|open| move || (open.get() == Some(id)).then(|| view! { <div class="req-comments">{comments_view(st, id)}</div> }))}
         </div>
     }
@@ -2160,14 +2173,23 @@ pub fn RequestsPage() -> impl IntoView {
             <header class="pg-head">
                 <div>
                     <h1>{t("Anträge")}</h1>
-                    <p class="pg-sub">{t("Anträge aus den Bereichen, die du siehst. Unter jedem Antrag steht, welche Freigaben noch fehlen.")}</p>
+                    <p class="pg-sub">{move || match st.decidable() {
+                        0 => t("Anträge aus den Bereichen, die du siehst. Bei jedem Antrag steht, welche Freigaben noch fehlen.").into_any(),
+                        n => view! {
+                            <b>{if n == 1 { t("1 Antrag wartet auf deine Entscheidung.").to_string() } else { tf!("{} Anträge warten auf deine Entscheidung.", n) }}</b>
+                            " "<button class="linkbtn" on:click=move |_| st.go(Page::Work)>{t("Zu meinen Aufgaben")}</button>
+                        }.into_any(),
+                    }}</p>
                 </div>
+                {move || (!st.areas_with(Level::Request).is_empty()).then(|| view! {
+                    <button id="request-new" class="btn pri" on:click=move |_| st.go(Page::Shop)><Icon name="plus"/>{t("Neuer Antrag")}</button>
+                })}
             </header>
             <FilterBar
                 lead=move || view! {
                     <div class="seg" role="group" aria-label={t("Auswahl")}>
                         {seg("offen", "Offen")}
-                        {seg("meine", "Meine")}
+                        {seg("meine", "Von mir gestellt")}
                         {seg("alle", "Alle")}
                     </div>
                 }
@@ -2202,7 +2224,7 @@ pub fn RequestsPage() -> impl IntoView {
                         return view! { <p class="pg-empty">{t("Diesen Antrag gibt es nicht oder du darfst ihn nicht sehen.")}</p> }.into_any();
                     }
                     if items.is_empty() {
-                        return view! { <p class="pg-empty">{t("Keine Anträge. Neue entstehen auf der Seite einer Person über „Recht beantragen“ oder „Rolle beantragen“.")}</p> }.into_any();
+                        return view! { <p class="pg-empty">{t("Keine Anträge. Einen neuen stellst du über „Neuer Antrag“ oder auf der Seite einer Person.")}</p> }.into_any();
                     }
                     // Bulk requests: approve all open ones I may decide at once.
                     let batch_ids = |batch: i64, all: &[RequestView]| -> Vec<i64> {
@@ -2212,6 +2234,9 @@ pub fn RequestsPage() -> impl IntoView {
                     let mut shown_batches: Vec<i64> = Vec::new();
                     view! {
                         <div class="req-table">
+                            <div class="req-head">
+                                <span>{t("Antrag und Person")}</span><span>{t("Freigabeweg")}</span><span>{t("Aktionen")}</span>
+                            </div>
                             {items.into_iter().map(|r| {
                                 let first_of_batch = r.batch_id.filter(|b| !shown_batches.contains(b));
                                 if let Some(b) = first_of_batch { shown_batches.push(b); }
@@ -2686,7 +2711,8 @@ impl Hit {
 fn old_names(page: Page) -> &'static [&'static str] {
     match page {
         Page::Overview => &["Dashboard"],
-        Page::Shop => &["Katalog", "Catalogue"],
+        Page::Shop => &["Beantragen", "Request access", "Katalog", "Catalogue"],
+        Page::Work => &["Aufgaben", "Tasks"],
         Page::Equipment => &["Ausstattung", "Equipment"],
         Page::Tasks => &["Umsetzung", "Fulfilment"],
         _ => &[],

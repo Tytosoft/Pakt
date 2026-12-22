@@ -123,7 +123,6 @@ Alle Rollen sind im letzten Jahr bestätigt worden.	All roles have been confirme
 Alle Schritte	All steps
 Allen entziehen	Remove from all
 Allen zuordnen	Assign to all
-alles	everything
 Alles entschieden.	Everything decided.
 Alles Fehlende in den Warenkorb	Add everything missing to the cart
 alles im Zeitplan	all on schedule
@@ -998,7 +997,6 @@ Im neuen Bereich fehlt dir die Stufe „Anfragen“.	You lack the "request" leve
 im Programm gepflegt	maintained in the program
 Im Protokoll suchen	Search the audit log
 Im Team	In the team
-im Team üblich	usual in the team
 im Warenkorb	in the cart
 im Zielsystem, aber nicht in Pakt	in the target system but not in Pakt
 Import	Import
@@ -1062,7 +1060,6 @@ kein Zugriff	no access
 Kein Zugriff auf die App? Wiederherstellungscode nutzen	No access to the app? Use a recovery code
 keine	none
 keine Agenten eingerichtet	no agents set up
-Keine Anträge. Neue entstehen auf der Seite einer Person über „Recht beantragen“ oder „Rolle beantragen“.	No requests. New ones are created on a person's page via "Request permission" or "Request role".
 Keine Ausstattung erfasst. Mit „Neu“ legst du Schlüssel, Karten und Geräte an und gibst sie danach aus.	No equipment recorded. With "New" you add keys, cards and devices and then issue them.
 Keine Benachrichtigungen.	No notifications.
 Keine Bereiche	No areas
@@ -1174,7 +1171,6 @@ Mandanten-ID (Tenant) oder Aussteller	Tenant ID or issuer
 Max	Max
 Mehrere Werte mit Komma trennen (gilt dann einer davon). Leer heißt egal. Alle ausgefüllten Merkmale müssen passen.	Separate several values with commas (any one of them matches). Empty means any. All filled-in attributes must match.
 Mein Konto	My account
-Meine	Mine
 Meine Aufgaben	My tasks
 meldet sich	reporting
 Mi	Wed
@@ -1308,7 +1304,6 @@ noch nicht benutzt	not used yet
 Noch nicht bereit: Mindestens eine Prüfung schlägt fehl.	Not ready yet: at least one check fails.
 noch nicht gelaufen	not run yet
 noch nicht rezertifiziert	not recertified yet
-noch nicht vorhanden	not held yet
 noch nichts übertragen	nothing transferred yet
 noch nie	never
 noch nie gemeldet: {}	never reported: {}
@@ -1563,7 +1558,7 @@ Rückgaben	Returns
 Rückkehr	return
 Sa	Sat
 Sammelantrag mit {} Rechten gestellt.	Bulk request with {} permissions submitted.
-Sammelt unter „Beantragen“ Rechte und Rollen für eine Person; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.	Collects permissions and roles for one person under "Request access"; it is submitted as one request with several items, optionally giving up others.
+Sammelt unter „Neuer Antrag“ Rechte und Rollen für eine Person; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.	Collects permissions and roles for one person under "New request"; it is submitted as one request with several items, optionally giving up others.
 Schließen	Close
 Schlüssel	Key
 Schlüssel anlegen	Create key
@@ -1573,7 +1568,6 @@ Schlüssel zum Abtippen	Key for manual entry
 Schlüssel, Karten, Geräte	Keys, cards, devices
 Schlüssel, nur jetzt sichtbar: 	Key, visible only now: 
 Schon erledigt.	Already done.
-schon vorhanden	already held
 Schreiben	Write
 Schritte	Steps
 schweigt seit {}	silent since {}
@@ -2311,7 +2305,6 @@ Dieses Passwort ist leicht zu erraten (bekanntes Wort, Jahreszahl, Zahlen- oder 
 Die Person hat „{}“ schon über die Rolle {}.	The person already has "{}" via the role {}.
 „{}“ gilt bis {}. Für eine Verlängerung bitte ein späteres Enddatum angeben.	"{}" is valid until {}. For an extension, please enter a later end date.
 Alles, wofür du gerade zuständig bist. Erledigtes verschwindet von selbst.	Everything you are currently responsible for. Done items disappear by themselves.
-Anträge aus den Bereichen, die du siehst. Unter jedem Antrag steht, welche Freigaben noch fehlen.	Requests from the areas you can see. Each request shows which approvals are still missing.
 bis {} Personen	up to {} people
 Pakt ist für Computer ausgelegt. Auf diesem Gerät ist die Darstellung verkleinert.	Pakt is designed for computers. On this device the view is scaled down.
 Sicherheitsupdate {}	Security update {}
@@ -2740,3 +2733,34 @@ keine zusätzlichen Kosten	no additional cost
 {} Abgaben	{} given up
 Details	Details
 Details zu {}	Details of {}
+Arbeitsbereich	Workspace
+Personen und Ausstattung	People and equipment
+IT und Berichte	IT and reports
+Neuer Antrag	New request
+„{}“ erteilen	Grant “{}”
+{} für {}	{} for {}
+Konflikt prüfen	Review conflict
+Antrag prüfen	Review request
+Von mir gestellt	Submitted by me
+Anträge aus den Bereichen, die du siehst. Bei jedem Antrag steht, welche Freigaben noch fehlen.	Requests from the areas you can see. Each request shows which approvals are still missing.
+1 Antrag wartet auf deine Entscheidung.	1 request is waiting for your decision.
+{} Anträge warten auf deine Entscheidung.	{} requests are waiting for your decision.
+Zu meinen Aufgaben	To my tasks
+Keine Anträge. Einen neuen stellst du über „Neuer Antrag“ oder auf der Seite einer Person.	No requests. Create one via "New request" or on a person's page.
+Antrag und Person	Request and person
+Zurück zur Liste	Back to the list
+Zurück zu meinen Aufgaben	Back to my tasks
+Zurück	Back
+Nach deiner Freigabe	After your approval
+Deine Entscheidung	Your decision
+Für eine Ausnahme bestätigst du zuerst, dass du den Konflikt geprüft hast.	For an exception, first confirm that you have reviewed the conflict.
+Freigabe im Bereich	Approval in the area
+jemand anderes mit „Verwalten“ im Bereich	someone else with "manage" in the area
+eine zweite Person	a second person
+Damit sind alle Freigaben erteilt.	That completes all approvals.
+Danach fehlt noch: {}.	Still needed after that: {}.
+{} hat bereits {}. Neu dazu käme {}. Regel: {}.	{} already has {}. This would add {}. Rule: {}.
+Noch nicht vorhanden	Not held yet
+Im Team üblich	Usual in the team
+Schon vorhanden	Already held
+Wofür wird der Zugriff gebraucht?	What is the access needed for?

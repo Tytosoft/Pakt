@@ -94,7 +94,7 @@ const TERMS: [(&str, &str); 20] = [
     ),
     (
         "Warenkorb",
-        "Sammelt unter „Beantragen“ Rechte und Rollen für eine Person; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.",
+        "Sammelt unter „Neuer Antrag“ Rechte und Rollen für eine Person; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.",
     ),
     (
         "Empfehlung",

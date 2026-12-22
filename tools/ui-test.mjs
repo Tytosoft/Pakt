@@ -320,7 +320,7 @@ await k.locator(".role-box").first().waitFor({ timeout: 8000 }).catch(() => {});
 check("search jumps to the role", (await k.inputValue("#role-search")) === "Rolle Vertrieb" && (await k.locator(".role-box").count()) >= 1, await k.inputValue("#role-search"));
 await k.keyboard.press("Control+k");
 await k.locator(".pal input").fill("Katalog");
-await k.locator(".pal-item", { hasText: "Gehe zu Beantragen" }).first().click({ timeout: 5000 });
+await k.locator(".pal-item", { hasText: "Gehe zu Neuer Antrag" }).first().click({ timeout: 5000 });
 await k.waitForTimeout(300);
 check("search finds former page names (catalogue → request)", k.url().includes("#katalog"), k.url());
 
@@ -676,6 +676,13 @@ await a.waitForSelector("#request-page .rq-compare");
 check("Prüfen opens the request page", a.url().includes(`#antrag${sodRequest.id}`), a.url());
 check("request page compares today and after approval", (await a.locator(".rq-col").count()) === 2
   && (await a.locator(".rq-line.add").count()) >= 1 && (await a.locator(".rq-line .rq-flag").count()) >= 1);
+const conflictText = await a.locator(".rq-conflict").innerText();
+check("conflict names both sides and the rule", /hat bereits „.+“/.test(conflictText) && /Neu dazu käme „.+“/.test(conflictText) && conflictText.includes("Regel:"), conflictText);
+const ownSteps = (sodRequest.steps || []).filter((s) => s.mine).length;
+check("'your turn' at every step the own approval completes", ownSteps > 0 && (await a.locator(".rq-you").count()) === ownSteps, String(ownSteps));
+const afterText = await a.locator(".rq-after").innerText({ timeout: 3000 }).catch(() => "");
+check("who is missing after the own approval", afterText.includes(sodRequest.steps.some((s) => !s.done_by && !s.mine) ? "Danach fehlt noch:" : "Damit sind alle Freigaben erteilt."), afterText);
+check("the decision has its own heading", (await a.locator(".rq-bar h3", { hasText: "Deine Entscheidung" }).count()) === 1);
 check("exception only after confirming the review", await a.isDisabled("#rq-approve"));
 await a.check("#rq-checked");
 check("confirmation enables the exception", await a.isEnabled("#rq-approve"));
@@ -693,6 +700,61 @@ if (decidedRequest) {
 await go(a, "antrag999999");
 await a.waitForSelector(".rq-missing");
 check("unknown request: hint with a way back", (await a.locator(".rq-missing button", { hasText: "Zur Antragsliste" }).count()) === 1);
+
+// The way back restores the view the request was opened from.
+const normalSize = a.viewportSize();
+await a.setViewportSize({ width: 1280, height: 420 });
+const openFromList = async () => {
+  await go(a, "antraege?risiko=high");
+  await a.waitForSelector(".req-row .rq-review");
+  return a.evaluate(() => {
+    window.scrollTo(0, 150);
+    const top = window.scrollY;
+    document.querySelector(".req-row .rq-review").click();
+    return top;
+  });
+};
+const listTop = await openFromList();
+await a.waitForSelector("#request-page .rq-compare");
+check("request page: way back to the list", (await a.locator("#rq-back").innerText({ timeout: 3000 }).catch(() => "")).includes("Zurück zur Liste"));
+await a.locator(".rq-crumbs button").first().click();
+await a.waitForSelector("#req-risk", { state: "attached" });
+await a.waitForTimeout(1500);
+check("back to the list keeps the filter", (await a.locator("#req-risk").inputValue()) === "high" && a.url().includes("risiko=high"), a.url());
+const backTop = await a.evaluate(() => window.scrollY);
+check("back to the list keeps the position", listTop > 0 && Math.abs(backTop - listTop) <= 2, `${backTop} instead of ${listTop}`);
+await openFromList();
+await a.waitForSelector("#request-page .rq-compare");
+await a.locator(".rg-nav-item", { has: a.locator(".rg-nav-l", { hasText: /^Anträge$/ }) }).click();
+await a.waitForSelector("#req-risk", { state: "attached" });
+check("the menu opens the list without filters", (await a.locator("#req-risk").inputValue()) === "");
+await a.setViewportSize(normalSize);
+await go(a, "uebersicht");
+await a.locator(".pt-act .rq-review").first().click();
+await a.waitForSelector("#request-page .rq-compare");
+await a.locator("#rq-back", { hasText: "Zurück zur Übersicht" }).click({ timeout: 3000 }).catch(() => {});
+check("opened from the overview: back to the overview", await a.waitForSelector(".db .pn.stat", { timeout: 5000 }).then(() => true, () => false), a.url());
+
+// Requests list: heading, own column names, and readable in a narrow window.
+await go(a, "antraege");
+await a.waitForSelector(".req-row .rq-review");
+check("requests: how many wait for a decision", (await a.locator(".pg-sub", { hasText: /\d+ Antr(ag|äge) wart(et|en) auf deine Entscheidung/ }).count()) === 1);
+check("requests: button for a new request", (await a.locator("#request-new").count()) === 1);
+check("requests: conflicts have their own button text", (await a.locator(".req-row", { has: a.locator(".req-warn") }).locator(".rq-review").allInnerTexts()).every((x) => x === "Konflikt prüfen"));
+// 1024 px is the narrowest width Pakt is made for (min-width in app.css).
+await a.setViewportSize({ width: 1024, height: 768 });
+await a.waitForTimeout(300);
+check("1024 px: requests without horizontal scrolling", await a.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+check("1024 px: the conflict takes the full width of the row", await a.locator(".req-row", { has: a.locator(".req-warn") }).first().evaluate((row) => {
+  const [warn, what, side] = [".req-warn", ".req-what", ".req-side"].map((c) => row.querySelector(c).getBoundingClientRect());
+  return Math.abs(warn.left - what.left) <= 1 && Math.abs(warn.right - side.right) <= 1;
+}));
+await a.screenshot({ path: "/out/antraege-1024.png", fullPage: true });
+await go(a, `antrag${sodRequest.id}`);
+await a.waitForSelector("#request-page .rq-compare");
+check("1024 px: request page without horizontal scrolling", await a.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+await a.screenshot({ path: "/out/antrag-1024.png", fullPage: true });
+await a.setViewportSize(normalSize);
 await go(a, "uebersicht");
 await a.waitForSelector(".db .pn.stat");
 check("administrator lands on the overview without 2FA setup", (await a.locator(".rg").count()) === 1);
@@ -820,7 +882,7 @@ await expectToast(f, "umgesetzt");
 await f.waitForTimeout(800);
 const sameGroup = f.locator(`#work-tasks details.pgrp[data-person="${workPerson}"]`);
 check("My tasks: group stays open after an action", (await sameGroup.count()) === 0 || (await sameGroup.getAttribute("open")) !== null);
-check("My tasks: number in the navigation", /\d/.test(await a.locator(".rg-nav-item", { has: a.locator(".rg-nav-l", { hasText: /^Aufgaben$/ }) }).innerText()));
+check("My tasks: number in the navigation", /\d/.test(await a.locator(".rg-nav-item", { has: a.locator(".rg-nav-l", { hasText: /^Meine Aufgaben$/ }) }).innerText()));
 await a.screenshot({ path: "/out/aufgaben.png", fullPage: true });
 
 await go(a, "ausstattung");
@@ -929,7 +991,7 @@ await a.waitForSelector(".rg");
 await a.waitForTimeout(800);
 check("English: navigation translated", (await a.locator(".rg-nav").innerText()).includes("People"));
 check("English navigation", (await a.locator(".rg-nav-item", { hasText: "IT tasks" }).count()) === 1
-  && (await a.locator(".rg-nav-item", { hasText: "Request access" }).count()) === 1
+  && (await a.locator(".rg-nav-item", { hasText: "New request" }).count()) === 1
   && (await a.locator(".rg-nav-item", { hasText: "Devices and checklists" }).count()) === 1);
 await go(a, "personen");
 check("English: page titles", (await a.locator("h1").first().innerText()) === "People");
@@ -1006,8 +1068,10 @@ await fresh.click("#help-toggle");
 await fresh.waitForSelector("#glossary");
 check("help also explains the next page", (await fresh.locator("#help-page", { hasText: "Regel" }).count()) === 1);
 await fresh.keyboard.press("Escape");
+const headings = await a.locator(".rg-nav-h").allInnerTexts();
+check("navigation: headings for the three groups", headings.join("|") === "Arbeitsbereich|Personen und Ausstattung|IT und Berichte", headings.join("|"));
 check("navigation with new names", (await a.locator(".rg-nav-item", { hasText: "IT-Aufgaben" }).count()) === 1
-  && (await a.locator(".rg-nav-item", { hasText: "Beantragen" }).count()) === 1
+  && (await a.locator(".rg-nav-item", { hasText: "Neuer Antrag" }).count()) === 1
   && (await a.locator(".rg-nav-item", { hasText: "Geräte und Checklisten" }).count()) === 1
   && (await a.locator(".rg-nav-item", { hasText: "Abgleich" }).count()) === 1
   && (await a.locator(".rg-nav-item", { hasText: "Übersicht" }).count()) === 1);
@@ -1060,10 +1124,13 @@ await k.selectOption("#shop-kind", "folder");
 const folderTiles = await k.locator(".shop-tile").allInnerTexts();
 check("filter type shows only folder rights", folderTiles.length > 0 && folderTiles.every((x) => x.includes("Ordner")), String(folderTiles.length));
 await k.selectOption("#shop-kind", "");
-await k.selectOption("#shop-state", "free");
+await k.locator("#shop-state [data-value=free]").click({ timeout: 3000 }).catch(() => {});
+check("segment 'not held yet' hides what the person has", (await k.locator(".shop-tile").count()) > 0 && (await k.locator(".shop-tile.off").count()) === 0);
 await k.locator(".shop-tile", { hasText: "Ordner Finanzen, ändern" }).locator(".shop-pick").click();
 await k.locator(".shop-tile", { hasText: "Rolle Messeteam" }).locator(".shop-pick").click();
 check("cart counts along", (await k.locator("#cart h3").innerText()).includes("(2)"));
+check("cart names the person", (await k.locator("#cart .cart-who", { hasText: "Elif Kaya" }).count()) === 1);
+check("tiles in the cart are marked", (await k.locator(".shop-tile.on").count()) === 2);
 await k.screenshot({ path: "/out/katalog.png", fullPage: true });
 await k.waitForSelector("#cart-sum-conflicts .tag.ok");
 const sum = await k.locator("#cart-sum").innerText();

@@ -62,6 +62,11 @@ for (const scheme of ["dark", "light"]) {
     await page.waitForTimeout(1300);
     await audit(page, `${scheme} ${hash}`);
   }
+  const requests = await page.evaluate(async () => (await (await fetch("/api/requests")).json()));
+  await page.goto(`${BASE}/#antrag${requests.find((r) => r.conflict && r.can_decide).id}`);
+  await page.reload();
+  await page.waitForSelector("#request-page .rq-compare");
+  await audit(page, `${scheme} request page`);
   const persons = await page.evaluate(async () => (await (await fetch("/api/persons")).json()));
   await page.goto(`${BASE}/#person${persons.find((p) => p.name === "Anna Becker").id}`);
   await page.reload();

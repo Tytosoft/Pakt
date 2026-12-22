@@ -336,6 +336,7 @@ def main():
     check("request submitted", status == 201, str(req))
     _, listed = kaya.get("/api/requests")
     check("delegate may decide", next(r for r in listed if r["id"] == req["id"])["can_decide"])
+    check("steps name what the own approval completes", all(any(s["mine"] for s in r["steps"]) == r["can_decide"] for r in listed), str(listed)[:300])
     status, value = kaya.post(f"/api/requests/{req['id']}/decision", {"approve": True})
     check("approved as delegate", status == 200 and value["status"] == "approved" and "Vertretung für Thomas Krämer" in value["decided_by"], str(value))
 

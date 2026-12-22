@@ -213,7 +213,8 @@ impl RequestCtx {
         }
     }
 
-    pub fn step_views(&self) -> Vec<StepView> {
+    /// `mine`: the steps an approval by the account asking would complete.
+    pub fn step_views(&self, mine: &[Step]) -> Vec<StepView> {
         self.chain
             .iter()
             .map(|step| StepView {
@@ -225,6 +226,7 @@ impl RequestCtx {
                     .find(|a| parse(&a.steps).contains(step))
                     .map(ApprovalRec::label)
                     .unwrap_or_default(),
+                mine: mine.contains(step),
             })
             .collect()
     }
@@ -279,10 +281,6 @@ impl Acting {
             let steps = ctx.steps_for(ident, self.actor_id);
             (!steps.is_empty()).then_some((ident, steps))
         })
-    }
-
-    pub fn can_decide(&self, ctx: &RequestCtx) -> bool {
-        self.choose(ctx).is_some()
     }
 }
 
@@ -456,6 +454,20 @@ mod tests {
         assert_eq!(default_chain(Risk::High, true), vec![Step::Area, Step::Owner, Step::Second]);
         assert!(check(&[Step::Second]).is_err());
         assert_eq!(check(&[Step::Owner, Step::Manager]).unwrap(), vec![Step::Manager, Step::Owner]);
+    }
+
+    #[test]
+    fn steps_show_what_the_own_approval_completes() {
+        let mine = |c: &RequestCtx, who: &Identity| -> Vec<bool> {
+            c.step_views(&c.steps_for(who, who.account_id)).iter().map(|s| s.mine).collect()
+        };
+        // Without an owner, managing the area stands in: one approval completes both steps.
+        let c = ctx(vec![Step::Area, Step::Owner, Step::Second], None, None);
+        assert_eq!(mine(&c, &ident(7, true, None)), [true, true, false]);
+        // The owner may approve before the area does: then the later step is theirs, not the first open one.
+        let c = ctx(vec![Step::Area, Step::Owner], Some(3), None);
+        assert_eq!(mine(&c, &ident(3, false, None)), [false, true]);
+        assert_eq!(mine(&c, &ident(8, false, None)), [false, false]);
     }
 
     #[test]

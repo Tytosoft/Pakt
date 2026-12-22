@@ -1386,7 +1386,7 @@ fn requests_table(st: AppState, d: Dashboard, full: bool, wide: bool) -> impl In
                                 {full.then(|| view! { <td class="mono">{format!("#{id}")}</td> })}
                                 <td>
                                     <button class="pt-open" on:click=move |ev| { ev.stop_propagation(); st.dash.update(|d| { d.request = Some(id); d.view = Some(DashPanel::Requests); }); }>
-                                        {format!("{} „{}“", t(r.change.label()), r.what)}
+                                        {crate::pages::request_title(&r)}
                                     </button>
                                     {(!r.conflict.is_empty()).then(|| view! { <small class="warn-text">{t("Funktionstrennung")}</small> })}
                                 </td>
@@ -1496,7 +1496,7 @@ fn inspector(st: AppState, r: RequestView) -> impl IntoView {
                     {conflict.then(|| view! { <span class="tag warn">{t("Funktionstrennung")}</span> })}
                     {r.escalated.then(|| view! { <span class="tag bad">{t("eskaliert")}</span> })}
                 </div>
-                <h3>{tf!("{} „{}“ für {}", t(r.change.label()), r.what, r.person_name)}</h3>
+                <h3>{tf!("{} für {}", crate::pages::request_title(&r), r.person_name)}</h3>
                 <p class="dim">{tf!("„{}“, beantragt von {} am {}", r.reason, r.requested_by, r.created)}</p>
                 {conflict.then(|| view! {
                     <p class="banner warn"><Icon name="alert"/>{tf!("Funktionstrennung: {}. Genehmigen geht nur als bewusste Ausnahme; sie wird bei der nächsten Rezertifizierung geprüft.", r.conflict)}</p>

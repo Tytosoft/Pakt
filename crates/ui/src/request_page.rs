@@ -3,11 +3,11 @@
 
 use leptos::prelude::*;
 use leptos::task::spawn_local;
-use model::dto::{ImpactItem, ImpactState, RequestImpact, RequestStatus, RequestView};
+use model::dto::{ImpactItem, ImpactState, RequestImpact, RequestStatus, RequestView, Step, StepView};
 
 use crate::api::{self, ApiError};
 use crate::i18n::t;
-use crate::pages::{comments_view, loading, pending_approval};
+use crate::pages::{comments_view, loading, pending_approval, request_title};
 use crate::state::{AppState, Page, use_app};
 use crate::widgets::{Icon, tag_class};
 
@@ -66,16 +66,22 @@ fn request_view(st: AppState, r: RequestView, impact: RequestImpact) -> impl Int
     });
     let today: Vec<ImpactItem> = impact.items.iter().filter(|i| i.state != ImpactState::Added).cloned().collect();
     let after = impact.items.clone();
-    let risk_icon = (r.risk == model::dto::Risk::High).then(|| view! { <Icon name="alert"/> });
+    let conflict_words = conflict_text(&r.person_name, &impact.items).unwrap_or_else(|| r.conflict.clone());
+    let back = t(match st.origin.with_untracked(|o| o.as_ref().map(|o| o.page)) {
+        None | Some(Page::Requests) => "Zurück zur Liste",
+        Some(Page::Overview) => "Zurück zur Übersicht",
+        Some(Page::Work) => "Zurück zu meinen Aufgaben",
+        Some(_) => "Zurück",
+    });
     view! {
         <nav class="rq-crumbs" aria-label={t("Pfad")}>
-            <button class="linklike" on:click=move |_| st.go(Page::Requests)>{t("Anträge")}</button>
+            <button id="rq-back" class="linklike" on:click=move |_| st.leave_request()><Icon name="arrowleft"/>{back}</button>
             <span class="rg-sep">"/"</span>
             <span class="mono">{format!("#{id}")}</span>
         </nav>
         <header class="pg-head rq-head">
             <div>
-                <h1>{format!("{} „{}“", t(r.change.label()), r.what)}</h1>
+                <h1>{request_title(&r)}</h1>
                 <p class="pg-sub">
                     <button class="req-person" on:click=move |_| st.go(Page::Person(person))>{r.person_name.clone()}</button>
                     " · " {r.area_name.clone()}
@@ -83,14 +89,14 @@ fn request_view(st: AppState, r: RequestView, impact: RequestImpact) -> impl Int
                 </p>
             </div>
             <div class="rq-tags">
-                <span class={tag_class(r.risk.tone())}>{risk_icon}{tf!("Risiko {}", t(r.risk.label()))}</span>
+                <span class={tag_class(r.risk.tone())}>{tf!("Risiko {}", t(r.risk.label()))}</span>
                 <span class={tag_class(r.status.tone())}>{t(r.status.label())}</span>
             </div>
         </header>
         {conflict.then(|| view! {
             <div class="banner warn rq-conflict" role="alert">
                 <Icon name="alert"/>
-                <span><b>{t("Konflikt bei der Funktionstrennung")}</b><br/>{r.conflict.clone()}</span>
+                <span><b>{t("Konflikt bei der Funktionstrennung")}</b><br/>{conflict_words}</span>
             </div>
         })}
         <div class="rq-body">
@@ -138,7 +144,7 @@ fn line(i: &ImpactItem, after: bool) -> impl IntoView {
     let source = if i.via.is_empty() { t(i.system.label()).to_string() } else { i.via.clone() };
     let conflict = (!i.conflict.is_empty()).then(|| {
         let reason = tf!("Funktionstrennung: {}", i.conflict);
-        view! { <span class="rq-flag" title=reason.clone() aria-label=reason><Icon name="alert"/></span> }
+        view! { <span class="rq-flag" role="img" title=reason.clone() aria-label=reason><Icon name="alert"/></span> }
     });
     view! {
         <li class=class>
@@ -154,7 +160,7 @@ fn line(i: &ImpactItem, after: bool) -> impl IntoView {
 fn approval_path(r: RequestView) -> impl IntoView {
     let current = r.steps.iter().position(|s| s.done_by.is_empty());
     let open = r.status == RequestStatus::Open;
-    let mine = r.can_decide;
+    let mine = r.steps.iter().any(|s| s.mine);
     view! {
         <aside class="card-box rq-path">
             <h3>{t("Freigabeweg")}</h3>
@@ -165,22 +171,28 @@ fn approval_path(r: RequestView) -> impl IntoView {
                 </li>
                 {r.steps.iter().enumerate().map(|(n, s)| {
                     let done = !s.done_by.is_empty();
-                    let now = open && current == Some(n);
+                    let now = s.mine || (open && !mine && current == Some(n));
                     let class = if done { "done" } else if now { "now" } else { "" };
-                    let note = if done { tf!("freigegeben von {}", s.done_by) } else { crate::i18n::tr(&s.label) };
+                    let note = if done { tf!("freigegeben von {}", s.done_by) } else { who(s) };
                     view! {
                         <li class=class>
                             <span class="rq-dot">{done.then(|| view! { <Icon name="check"/> })}</span>
                             <span>
-                                {t(s.step.label())}
-                                {(now && mine).then(|| view! { <em class="rq-you">{t("Du bist dran")}</em> })}
+                                {t(step_name(s.step))}
+                                {s.mine.then(|| view! { <em class="rq-you">{t("Du bist dran")}</em> })}
                                 <small>{note}</small>
                             </span>
                         </li>
                     }
                 }).collect_view()}
             </ol>
-            {(open && !r.waiting_for.is_empty()).then(|| view! { <p class="muted">{tf!("Es fehlt: {}", r.waiting_for)}</p> })}
+            {if mine {
+                view! { <div class="rq-after"><h4>{t("Nach deiner Freigabe")}</h4><p>{after_text(&r.steps)}</p></div> }.into_any()
+            } else if open && !r.waiting_for.is_empty() {
+                view! { <p class="muted">{tf!("Es fehlt: {}", crate::i18n::tr(&r.waiting_for))}</p> }.into_any()
+            } else {
+                ().into_any()
+            }}
         </aside>
     }
 }
@@ -192,7 +204,11 @@ fn decision_bar(st: AppState, r: &RequestView) -> AnyView {
         let conflict = !r.conflict.is_empty();
         let checked = RwSignal::new(false);
         return view! {
-            <div class="rq-bar">
+            <section class="rq-bar" aria-labelledby="rq-decide">
+                <div class="rq-ask">
+                    <h3 id="rq-decide">{t("Deine Entscheidung")}</h3>
+                    {conflict.then(|| view! { <p class="muted">{t("Für eine Ausnahme bestätigst du zuerst, dass du den Konflikt geprüft hast.")}</p> })}
+                </div>
                 {conflict.then(|| view! {
                     <label class="check"><input id="rq-checked" type="checkbox" prop:checked=move || checked.get()
                         on:change=move |ev| checked.set(event_target_checked(&ev))/>{t("Ich habe den Konflikt geprüft.")}</label>
@@ -215,7 +231,7 @@ fn decision_bar(st: AppState, r: &RequestView) -> AnyView {
                         </span>
                     }.into_any()
                 }}
-            </div>
+            </section>
         }
         .into_any();
     }
@@ -235,4 +251,132 @@ fn decision_bar(st: AppState, r: &RequestView) -> AnyView {
         t("wartet auf andere")
     };
     view! { <div class="rq-bar"><span class={tag_class(r.status.tone())}>{label}</span></div> }.into_any()
+}
+
+/// Name of a step on this page: what happens there, not which level it takes.
+fn step_name(step: Step) -> &'static str {
+    match step {
+        Step::Area => "Freigabe im Bereich",
+        Step::Second => "Zweite Person",
+        other => other.label(),
+    }
+}
+
+/// Name from a label like "Owner: Claudia Graf" (only if exactly one account can take the step).
+fn named(s: &StepView) -> Option<&str> {
+    let prefix = match s.step {
+        Step::Owner => "Owner: ",
+        Step::Manager => "Vorgesetzte: ",
+        _ => return None,
+    };
+    s.label.strip_prefix(prefix)
+}
+
+/// Who can take a step, as second line below its name.
+fn who(s: &StepView) -> String {
+    match (named(s), s.step) {
+        (Some(name), _) => name.to_string(),
+        (None, Step::Second) => t("jemand anderes mit „Verwalten“ im Bereich").to_string(),
+        _ => crate::i18n::tr(&s.label),
+    }
+}
+
+/// What is still missing after the own approval.
+fn after_text(steps: &[StepView]) -> String {
+    let missing: Vec<String> = steps
+        .iter()
+        .filter(|s| s.done_by.is_empty() && !s.mine)
+        .map(|s| match (named(s), s.step) {
+            (Some(name), step) => format!("{name} ({})", t(step.label())),
+            (None, Step::Second) => t("eine zweite Person").to_string(),
+            _ => crate::i18n::tr(&s.label),
+        })
+        .collect();
+    if missing.is_empty() {
+        t("Damit sind alle Freigaben erteilt.").to_string()
+    } else {
+        tf!("Danach fehlt noch: {}.", missing.join(", "))
+    }
+}
+
+/// The conflict in words: what the person has, what would be added, and the rule. Without both sides
+/// (e.g. already decided) there is nothing to tell apart.
+fn conflict_text(person: &str, items: &[ImpactItem]) -> Option<String> {
+    let side = |state: ImpactState| items.iter().filter(move |i| i.state == state && !i.conflict.is_empty());
+    let held: Vec<String> = side(ImpactState::Kept)
+        .map(|i| {
+            if i.via.is_empty() {
+                format!("„{}“", i.title)
+            } else {
+                format!("„{}“ ({})", i.title, crate::i18n::tr(&i.via))
+            }
+        })
+        .collect();
+    let new: Vec<String> = side(ImpactState::Added).map(|i| format!("„{}“", i.title)).collect();
+    if held.is_empty() || new.is_empty() {
+        return None;
+    }
+    let mut rules: Vec<&str> = Vec::new();
+    for item in items.iter().filter(|i| !i.conflict.is_empty()) {
+        let rule = item.conflict.trim().trim_end_matches('.');
+        if !rules.contains(&rule) {
+            rules.push(rule);
+        }
+    }
+    Some(tf!(
+        "{} hat bereits {}. Neu dazu käme {}. Regel: {}.",
+        person,
+        held.join(", "),
+        new.join(", "),
+        rules.join("; ")
+    ))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use model::dto::System;
+
+    fn step(step: Step, label: &str, done_by: &str, mine: bool) -> StepView {
+        StepView { step, label: label.into(), done_by: done_by.into(), mine }
+    }
+
+    #[test]
+    fn after_the_own_approval_only_the_others_are_missing() {
+        let steps = [
+            step(Step::Area, "Verwalten in Buchhaltung", "", true),
+            step(Step::Owner, "Owner: Claudia Graf", "", false),
+            step(Step::Second, "zweite Person mit Verwalten", "", false),
+        ];
+        assert_eq!(after_text(&steps), "Danach fehlt noch: Claudia Graf (Owner), eine zweite Person.");
+        let steps =
+            [step(Step::Area, "Verwalten in X", "Petra Lang", false), step(Step::Owner, "Owner: A B", "", true)];
+        assert_eq!(after_text(&steps), "Damit sind alle Freigaben erteilt.");
+    }
+
+    fn right(title: &str, state: ImpactState, via: &str, conflict: &str) -> ImpactItem {
+        ImpactItem {
+            catalog_id: 1,
+            title: title.into(),
+            system: System::Manual,
+            state,
+            via: via.into(),
+            conflict: conflict.into(),
+        }
+    }
+
+    #[test]
+    fn the_conflict_names_both_sides_and_the_rule() {
+        let rule = "Wer Buchungen erfasst, gibt keine Zahlungen frei";
+        let held = right("ERP · Buchungen erfassen", ImpactState::Kept, "Rolle Buchhaltung", rule);
+        let new = right("ERP · Zahlungen freigeben", ImpactState::Added, "", rule);
+        let other = right("ERP · Lesezugriff", ImpactState::Kept, "direkt", "");
+        assert_eq!(
+            conflict_text("Sara Nowak", &[held.clone(), other, new]).as_deref(),
+            Some(
+                "Sara Nowak hat bereits „ERP · Buchungen erfassen“ (Rolle Buchhaltung). Neu dazu käme „ERP · Zahlungen freigeben“. Regel: Wer Buchungen erfasst, gibt keine Zahlungen frei."
+            )
+        );
+        assert_eq!(conflict_text("Sara Nowak", &[held]), None);
+    }
 }
