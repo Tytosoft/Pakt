@@ -21,7 +21,7 @@ if [ -f "$recipient" ]; then
 fi
 mkdir -p "$LOCAL"
 # age-keygen also writes the public key to stderr.
-output="$(docker run --rm --entrypoint age-keygen "$image" 2>&1)" || fail "age-keygen failed: $output"
+output="$("$ENGINE" run --rm --entrypoint age-keygen "$image" 2>&1)" || fail "age-keygen failed: $output"
 secret="$(printf '%s\n' "$output" | grep -m1 '^AGE-SECRET-KEY-' | tr -d '\r' || true)"
 public="$(printf '%s\n' "$output" | sed -n 's/.*public key: \(age1[0-9a-z]*\).*/\1/p' | head -n 1)"
 [ -n "$secret" ] && [ -n "$public" ] || fail "Unexpected output from age-keygen."

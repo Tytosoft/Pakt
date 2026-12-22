@@ -27,13 +27,19 @@ docs/           features, security (threat model), operations, releases, API, re
 
 ## Building
 
-Everything is built and run inside Linux containers; the host only needs **Docker** and **bash**:
+Everything is built and run inside Linux containers; the host only needs **Docker** (or **Podman**) and **bash**:
 
 - **Linux:** Docker Engine with the Compose plugin (e.g. `sudo pacman -S docker docker-compose` or
   `sudo apt install docker.io docker-compose-v2`), add your user to the `docker` group.
 - **Windows:** Docker Desktop (Linux containers) and [Git for Windows](https://git-scm.com/download/win); run the
   commands in **Git Bash** (or in WSL). That way Smart App Control, which blocks self-compiled programs such as
   `trunk.exe`, does not get in the way either.
+- **Podman instead of Docker (Linux):** works without root and without the `docker` group. The scripts take Docker if
+  your user may use it, otherwise Podman; `PAKT_ENGINE=podman` or the word `podman` in `.local/engine` settles it. In
+  the commands below, write `podman` instead of `docker`. Volumes are not shared between the two. So that containers
+  started with `--detach` come back after a restart: `systemctl --user enable podman-restart.service` and
+  `loginctl enable-linger`. Release images (`tools/supply-chain.sh` without `--quick`) and `tools/installer-e2e.sh`
+  need Docker. In production Pakt runs with Docker ([operations.md](operations.md)).
 
 Rust, trunk and Node.js are not needed on the host.
 
@@ -48,7 +54,7 @@ Rust, trunk and Node.js are not needed on the host.
 | `docker rm -f pakt` | stop |
 
 `dev-admin.sh` writes the hash straight into the database, bypassing the minimum password length and the audit log.
-Use it only for the local instance, which listens on 127.0.0.1 only. Database and keys live in the Docker volume
+Use it only for the local instance, which listens on 127.0.0.1 only. Database and keys live in the volume
 `pakt-data`.
 
 If you prefer building directly on the host (faster while developing): install Rust via `rustup` (toolchain from

@@ -23,7 +23,7 @@ running "$database" || fail "Database container $database is not running. Start 
 
 # Argon2id hash in PHC format (OWASP parameters as in the service); the service reads the parameters from the hash.
 # The password is passed as an environment variable, not as part of a command.
-hash="$(docker run --rm -e "DEV_PASSWORD=$password" python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d sh -c \
+hash="$("$ENGINE" run --rm -e "DEV_PASSWORD=$password" docker.io/library/python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d sh -c \
     "pip install -q --disable-pip-version-check --root-user-action=ignore argon2-cffi >/dev/null 2>&1 && python -I -c 'import os, argon2; print(argon2.PasswordHasher(time_cost=2, memory_cost=19456, parallelism=1).hash(os.environ[\"DEV_PASSWORD\"]))'" \
     | tr -d '\r')" || true
 [[ "$hash" == '$argon2id$'* ]] || fail "Could not create the hash."
@@ -35,6 +35,6 @@ ON CONFLICT (username) DO UPDATE SET password_hash = EXCLUDED.password_hash, is_
 DELETE FROM login_failures;
 SQL
 )"
-printf '%s\n' "$sql" | docker exec -i "$database" psql -U postgres -d pakt -v ON_ERROR_STOP=1 -q \
+printf '%s\n' "$sql" | "$ENGINE" exec -i "$database" psql -U postgres -d pakt -v ON_ERROR_STOP=1 -q \
     -v "user=$user" -v "hash=$hash" >/dev/null || fail "Could not set the password."
 echo "Account $user with password $password ready ($database)."

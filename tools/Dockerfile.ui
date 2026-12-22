@@ -1,6 +1,6 @@
 # Builds the UI on Linux. On Windows, Smart App Control blocks self-compiled
 # tools such as trunk.exe and Cargo's build scripts.
-FROM rust:1-trixie
+FROM docker.io/library/rust:1-trixie
 # Same toolchain as rust-toolchain.toml, so it isn't downloaded again on every run.
 RUN rustup toolchain install stable --profile minimal \
         --target wasm32-unknown-unknown --component rustfmt,clippy \

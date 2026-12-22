@@ -27,13 +27,19 @@ docs/           Funktionen, Sicherheit (Bedrohungsmodell), Betrieb, Versionen, A
 
 ## Bauen und starten
 
-Gebaut und betrieben wird im Linux-Container; auf dem Rechner braucht es nur **Docker** und **bash**:
+Gebaut und betrieben wird im Linux-Container; auf dem Rechner braucht es nur **Docker** (oder **Podman**) und **bash**:
 
 - **Linux:** Docker Engine mit Compose-Plugin (z. B. `sudo pacman -S docker docker-compose` oder
   `sudo apt install docker.io docker-compose-v2`), den eigenen Benutzer in die Gruppe `docker` aufnehmen.
 - **Windows:** Docker Desktop (Linux-Container) und [Git für Windows](https://git-scm.com/download/win); die Befehle
   in **Git Bash** ausführen (oder in WSL). So stört auch Smart App Control nicht, das selbst kompilierte Programme
   wie `trunk.exe` blockiert.
+- **Podman statt Docker (Linux):** läuft ohne Root-Rechte und ohne die Gruppe `docker`. Die Skripte nehmen Docker, wenn
+  der eigene Benutzer es verwenden darf, sonst Podman; `PAKT_ENGINE=podman` oder das Wort `podman` in `.local/engine`
+  legt es fest. In den Befehlen unten steht dann `podman` statt `docker`. Volumes teilen sich die beiden nicht. Damit
+  mit `--detach` gestartete Container nach einem Neustart wiederkommen: `systemctl --user enable podman-restart.service`
+  und `loginctl enable-linger`. Release-Images (`tools/supply-chain.sh` ohne `--quick`) und `tools/installer-e2e.sh`
+  brauchen Docker. Im Echtbetrieb läuft Pakt mit Docker ([operations.md](operations.md)).
 
 Rust, trunk und Node.js werden auf dem Rechner nicht gebraucht.
 
@@ -53,7 +59,7 @@ Wer lieber direkt auf dem Rechner baut (schneller beim Entwickeln, z. B. unter L
 `dev-admin.sh` schreibt den Hash direkt in die Datenbank und umgeht damit die Mindestlänge von 12 Zeichen,
 ohne Eintrag im Protokoll. Nur für die lokale Instanz, die ausschließlich unter 127.0.0.1 lauscht.
 
-Datenbank und Schlüssel liegen im Docker-Volume `pakt-data`.
+Datenbank und Schlüssel liegen im Volume `pakt-data`.
 
 ### Beispieldaten
 

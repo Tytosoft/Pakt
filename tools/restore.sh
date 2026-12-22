@@ -27,7 +27,7 @@ while [ $# -gt 0 ]; do
 done
 
 if [ -z "$file" ]; then
-    exec docker run --rm --entrypoint sh -v "$volume:/backups:ro" "$image" -c \
+    exec "$ENGINE" run --rm --entrypoint sh -v "$volume:/backups:ro" "$image" -c \
         "ls -lh /backups/pakt-*.dump /backups/pakt-*.dump.age 2>/dev/null | grep . || echo 'No backups found.'"
 fi
 [[ "$file" =~ ^pakt-[0-9-]+\.dump(\.age)?$ ]] || fail "Please give only the file name, e.g. pakt-2026-11-21-0230.dump.age"
@@ -44,12 +44,12 @@ fi
 
 was_running=0
 if running "$service"; then
-    docker stop "$service" >/dev/null
+    "$ENGINE" stop "$service" >/dev/null
     was_running=1
     echo "Service $service stopped."
 fi
 restart() {
-    if [ $was_running = 1 ]; then docker start "$service" >/dev/null; echo "Service $service started again."; fi
+    if [ $was_running = 1 ]; then "$ENGINE" start "$service" >/dev/null; echo "Service $service started again."; fi
 }
 trap restart EXIT
 
@@ -61,7 +61,7 @@ if [ $encrypted = 1 ]; then
 fi
 # In the network of the database container with the superuser from db.env, as in production (tools/restore-db.sh):
 # restore into a new database, check, then swap. The previous one stays as <name>_vor_<time>.
-docker run --rm --network "container:$database" "${mounts[@]}" --env-file "$DLOCAL/db.env" -e PGHOST=127.0.0.1 -e TZ=Europe/Berlin \
+"$ENGINE" run --rm --network "container:$database" "${mounts[@]}" --env-file "$DLOCAL/db.env" -e PGHOST=127.0.0.1 -e TZ=Europe/Berlin \
     --entrypoint sh "$image" /restore-db.sh "${args[@]}" \
     || fail "Restore failed (wrong key or damaged file?). The database is unchanged."
 echo "State from $file restored."

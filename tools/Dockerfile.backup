@@ -1,7 +1,7 @@
 # Backups for Pakt: PostgreSQL tools in the same version as the database, plus age (encryption)
 # and rclone (copy to a second destination, e.g. S3). Built by build.sh, tools/test-stack.sh and
 # deploy/compose.yaml.
-FROM postgres:18
+FROM docker.io/library/postgres:18
 # Links the image in the GitHub Container Registry to the repository (source and visibility shown on ghcr.io).
 LABEL org.opencontainers.image.title="Pakt Backup" \
       org.opencontainers.image.source="https://github.com/Tytosoft/Pakt"

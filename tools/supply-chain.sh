@@ -2,7 +2,7 @@
 # Supply-chain check and signed release. Runs on Linux and on Windows in Git Bash or WSL;
 # all tools (cargo-deny, cargo-cyclonedx, Trivy, cosign, Python) come as containers.
 #   tools/supply-chain.sh --quick   only check dependencies (cargo-deny) and generate the bill of materials (SBOM)
-#   tools/supply-chain.sh             additionally build the production image, scan for vulnerabilities (Trivy),
+#   tools/supply-chain.sh             (Docker only) additionally build the production image, scan for vulnerabilities (Trivy),
 #                                     save it as a file, form checksums and sign with cosign
 #   tools/supply-chain.sh --registry ghcr.io/example/pakt
 #                                     additionally push the images pakt and pakt-backup to the registry and
@@ -47,28 +47,28 @@ dout="$DROOT/release/$version"
 mkdir -p "$out"
 # Tool images are pinned by digest (tag kept for readability): they see the release files before they are
 # signed. To update: docker buildx imagetools inspect <image>:<tag> --format '{{.Manifest.Digest}}'
-PYTHON_IMAGE="python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d"
+PYTHON_IMAGE="docker.io/library/python:3.13-alpine@sha256:b47659d21a60135f52f162f9a9234784dcef99bdbaf6cd57c8486bfd0eddb29d"
 COSIGN_IMAGE="gcr.io/projectsigstore/cosign:v2.4.1@sha256:b03690aa52bfe94054187142fba24dc54137650682810633901767d8a3e15b31"
 # cosign runs in the image as its own user and on Linux could not open .local/cosign.key (readable only by you);
 # hence with your own ID.
 COSIGN_AS=(--user "$(id -u):$(id -g)" -e HOME=/tmp)
-TRIVY_IMAGE="aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
+TRIVY_IMAGE="docker.io/aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
 
 step() { echo; echo "== $*"; }
 # What the containers write to release/ and .local/ belongs to the user again in the end (also on abort).
 trap 'give_back "$PYTHON_IMAGE" "release/$version" "release/.scan-$version" "release/.trivy-$version" .local/cosign.key .local/cosign.pub' EXIT
 
 step "Tools (cargo-deny, cargo-cyclonedx)"
-docker build -q -t pakt-audit -f "$DROOT/tools/Dockerfile.audit" "$DROOT/tools" >/dev/null \
+"$ENGINE" build -q -t pakt-audit -f "$DROOT/tools/Dockerfile.audit" "$DROOT/tools" >/dev/null \
     || fail "Image for the check could not be built."
 
 step "Dependencies: vulnerabilities, licences, provenance"
-docker run --rm -v "$DROOT:/src" -v pakt-cargo:/usr/local/cargo/registry -v pakt-advisory:/usr/local/cargo/advisory-dbs \
+"$ENGINE" run --rm -v "$DROOT:/src" -v pakt-cargo:/usr/local/cargo/registry -v pakt-advisory:/usr/local/cargo/advisory-dbs \
     pakt-audit cargo deny --locked check 2>&1 | tee "$out/cargo-deny.txt" \
     || fail "cargo-deny reports problems (see $out/cargo-deny.txt). No release."
 
 step "Bill of materials of the crates (CycloneDX)"
-docker run --rm -v "$DROOT:/src" -v pakt-cargo:/usr/local/cargo/registry pakt-audit \
+"$ENGINE" run --rm -v "$DROOT:/src" -v pakt-cargo:/usr/local/cargo/registry pakt-audit \
     sh -c "cargo cyclonedx --format json --spec-version 1.5 --override-filename sbom >/dev/null && for c in model server ui; do mv crates/\$c/sbom.json /src/release/$version/\$c.cdx.json; done" \
     || fail "SBOM could not be generated."
 
@@ -77,6 +77,9 @@ if [ $quick = 1 ]; then
     echo "Done (quick): $out"
     exit 0
 fi
+
+# Building for several architectures and the common image list come from Docker Buildx.
+[ "$ENGINE" = docker ] || fail "Release images need Docker (with Podman only --quick). The release workflow on GitHub builds them."
 
 step "Sign agent"
 bash "$ROOT/tools/agent-sign.sh" || fail "Agent could not be signed."
@@ -93,28 +96,28 @@ done
 # The runtime image runs commands of the target architecture while building (apt-get). For a foreign architecture
 # Docker must be able to emulate it; otherwise the build aborts with "exec format error".
 for arch in "${archs[@]}"; do
-    docker run --rm --platform "linux/$arch" debian:trixie-slim true >/dev/null 2>&1 \
+    "$ENGINE" run --rm --platform "linux/$arch" debian:trixie-slim true >/dev/null 2>&1 \
         || fail "Docker cannot run linux/$arch. Set up emulation once: docker run --privileged --rm tonistiigi/binfmt --install $arch (docs/releases.md)"
 done
 for arch in "${archs[@]}"; do
     # Without provenance from buildx (that comes with cosign): otherwise there would be a second entry "unknown" per architecture in the image.
-    docker buildx build --platform "linux/$arch" --provenance=false --load -t "pakt:$version-$arch" -f "$DROOT/deploy/Dockerfile" "$DROOT" \
+    "$ENGINE" buildx build --platform "linux/$arch" --provenance=false --load -t "pakt:$version-$arch" -f "$DROOT/deploy/Dockerfile" "$DROOT" \
         || fail "Image for $arch could not be built."
-    docker buildx build --platform "linux/$arch" --provenance=false --load -t "pakt-backup:$version-$arch" -f "$DROOT/tools/Dockerfile.backup" "$DROOT/tools" \
+    "$ENGINE" buildx build --platform "linux/$arch" --provenance=false --load -t "pakt-backup:$version-$arch" -f "$DROOT/tools/Dockerfile.backup" "$DROOT/tools" \
         || fail "Image for the backup ($arch) could not be built."
     # The name per architecture contains only that one; without --platform it also works with the classic image store.
     # Additionally as pakt:<version> and pakt-backup:<version>, as deploy/compose.yaml expects after "docker load"
     # (offline without a registry, deploy/update.sh file ...). Without the backup image compose does not start.
-    docker tag "pakt:$version-$arch" "pakt:$version"
-    docker tag "pakt-backup:$version-$arch" "pakt-backup:$version"
-    docker save -o "$dout/pakt-$version-$arch.tar" "pakt:$version-$arch" "pakt:$version" "pakt-backup:$version" \
+    "$ENGINE" tag "pakt:$version-$arch" "pakt:$version"
+    "$ENGINE" tag "pakt-backup:$version-$arch" "pakt-backup:$version"
+    "$ENGINE" save -o "$dout/pakt-$version-$arch.tar" "pakt:$version-$arch" "pakt:$version" "pakt-backup:$version" \
         || fail "Image for $arch could not be saved as a file."
-    docker rmi "pakt:$version" "pakt-backup:$version" >/dev/null
+    "$ENGINE" rmi "pakt:$version" "pakt-backup:$version" >/dev/null
 done
 
 # Space is tight on the CI runner: the build cache (Rust) is no longer needed after building.
 if [ -n "${CI:-}" ]; then
-    docker builder prune -af >/dev/null 2>&1 || true
+    "$ENGINE" builder prune -af >/dev/null 2>&1 || true
     df -h / | tail -n 1
 fi
 
@@ -131,15 +134,15 @@ mkdir -p "$scan" "$tout"
 dscan="$(docker_path "$scan")"
 dtout="$(docker_path "$tout")"
 for arch in "${archs[@]}"; do
-    docker save -o "$scan/pakt.tar" "pakt:$version-$arch" || fail "Image for $arch could not be saved for Trivy."
-    docker save -o "$scan/pakt-backup.tar" "pakt-backup:$version-$arch" || fail "Backup image for $arch could not be saved for Trivy."
-    docker run --rm -v "$dscan:/s:ro" -v "$dtout:/o" -v pakt-trivy:/root/.cache "$TRIVY_IMAGE" image --quiet \
+    "$ENGINE" save -o "$scan/pakt.tar" "pakt:$version-$arch" || fail "Image for $arch could not be saved for Trivy."
+    "$ENGINE" save -o "$scan/pakt-backup.tar" "pakt-backup:$version-$arch" || fail "Backup image for $arch could not be saved for Trivy."
+    "$ENGINE" run --rm -v "$dscan:/s:ro" -v "$dtout:/o" -v pakt-trivy:/root/.cache "$TRIVY_IMAGE" image --quiet \
         --input "/s/pakt.tar" --format cyclonedx --output "/o/image-$arch.cdx.json" \
         || { rm -rf "$scan" "$tout"; fail "Trivy: bill of materials for $arch could not be generated."; }
     cp "$tout/image-$arch.cdx.json" "$out/image-$arch.cdx.json" || fail "Bill of materials for $arch could not be copied."
     for image in pakt pakt-backup; do
         echo "== $image ($arch)" >> "$out/trivy.txt"
-        docker run --rm -v "$dscan:/s:ro" -v pakt-trivy:/root/.cache "$TRIVY_IMAGE" image --quiet \
+        "$ENGINE" run --rm -v "$dscan:/s:ro" -v pakt-trivy:/root/.cache "$TRIVY_IMAGE" image --quiet \
             --input "/s/$image.tar" --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 >> "$out/trivy.txt" 2>&1 \
             || {
                 rm -rf "$scan" "$tout"; cat "$out/trivy.txt"
@@ -161,15 +164,15 @@ fi
 python_feed=(--feed "/feed/$(basename "${feed:-x}")")
 [ -n "$feed" ] || python_feed=()
 [ -n "$registry" ] && python_feed+=(--registry "$registry")
-read -r channel top_version < <(docker run --rm -v "$DROOT:/src:ro" -v "$dout:/out" "${feed_args[@]}" "$PYTHON_IMAGE" \
+read -r channel top_version < <("$ENGINE" run --rm -v "$DROOT:/src:ro" -v "$dout:/out" "${feed_args[@]}" "$PYTHON_IMAGE" \
     python -I /src/tools/release.py feed /src/CHANGELOG.md "$version" /out/update.json "${python_feed[@]}" | tr -d '\r') \
     || true
 [ -n "${top_version:-}" ] || fail "Update feed could not be generated (see message above)."
 release_url="${GITHUB_RELEASE_URL:-https://github.com/Tytosoft/Pakt/releases/latest/download}"
 PAKT_FEED_URL="${PAKT_FEED_URL:-${release_url%/}/update.json}"
-docker run --rm -v "$DROOT:/src:ro" -v "$dout:/out" "$PYTHON_IMAGE" \
+"$ENGINE" run --rm -v "$DROOT:/src:ro" -v "$dout:/out" "$PYTHON_IMAGE" \
     python -I /src/tools/release.py bundle /src "/out/pakt-deploy-$version.zip" --feed-url "${PAKT_FEED_URL:-}" || fail "Package for the server could not be generated."
-docker run --rm -v "$DROOT:/src:ro" -v "$dout:/out" "$PYTHON_IMAGE" \
+"$ENGINE" run --rm -v "$DROOT:/src:ro" -v "$dout:/out" "$PYTHON_IMAGE" \
     python -I /src/tools/release.py installer /src /out/pakt-installer.sh --base-url "${release_url%/}" \
     --feed-path /update.json --dl-path / || fail "Loader could not be generated."
 
@@ -188,13 +191,13 @@ fi
 pw="COSIGN_PASSWORD=${COSIGN_PASSWORD:-}"
 mkdir -p "$LOCAL"
 if [ ! -f "$LOCAL/cosign.key" ]; then
-    docker run --rm "${COSIGN_AS[@]}" -e "$pw" -v "$DLOCAL:/k" -w /k "$COSIGN_IMAGE" generate-key-pair >/dev/null \
+    "$ENGINE" run --rm "${COSIGN_AS[@]}" -e "$pw" -v "$DLOCAL:/k" -w /k "$COSIGN_IMAGE" generate-key-pair >/dev/null \
         || fail "cosign: key pair could not be generated."
     echo "New key pair: .local/cosign.key (secret) and .local/cosign.pub (publish)."
 fi
 cp "$LOCAL/cosign.pub" "$out/cosign.pub"
 for name in SHA256SUMS "${files[@]}"; do
-    docker run --rm "${COSIGN_AS[@]}" -e "$pw" -v "$DLOCAL:/k:ro" -v "$dout:/r" "$COSIGN_IMAGE" sign-blob --yes --tlog-upload=false \
+    "$ENGINE" run --rm "${COSIGN_AS[@]}" -e "$pw" -v "$DLOCAL:/k:ro" -v "$dout:/r" "$COSIGN_IMAGE" sign-blob --yes --tlog-upload=false \
         --key /k/cosign.key --output-signature "/r/$name.sig" "/r/$name" >/dev/null 2>&1 \
         || fail "cosign: $name could not be signed."
 done
@@ -215,19 +218,19 @@ if [ -n "$registry" ]; then
         # architecture by itself, on x86_64 as on ARM.
         sources=()
         for arch in "${archs[@]}"; do
-            docker tag "$name:$version-$arch" "$target:$version-$arch"
-            docker push "$target:$version-$arch" >/dev/null || fail "Push of $target:$version-$arch failed (docker login?)."
+            "$ENGINE" tag "$name:$version-$arch" "$target:$version-$arch"
+            "$ENGINE" push "$target:$version-$arch" >/dev/null || fail "Push of $target:$version-$arch failed (docker login?)."
             sources+=("$target:$version-$arch")
         done
         tags=(-t "$target:$version")
         for tag in "${moving[@]}"; do tags+=(-t "$target:$tag"); done
-        docker buildx imagetools create "${tags[@]}" "${sources[@]}" >/dev/null \
+        "$ENGINE" buildx imagetools create "${tags[@]}" "${sources[@]}" >/dev/null \
             || fail "Common list for $target:$version could not be created."
-        digest="$(docker buildx imagetools inspect "$target:$version" --format '{{.Manifest.Digest}}' | tr -d '\r')"
+        digest="$("$ENGINE" buildx imagetools inspect "$target:$version" --format '{{.Manifest.Digest}}' | tr -d '\r')"
         [ -n "$digest" ] || fail "Digest of $target:$version not readable."
         ref="${target/#"$registry"/$internal}@$digest"
         # --recursive: the list and every image in it, so that a directly pulled arm64 image can be verified too.
-        docker run --rm --network "$network" "${COSIGN_AS[@]}" -e "$pw" -v "$DLOCAL:/k:ro" "$COSIGN_IMAGE" sign --recursive "${flags[@]}" "$ref" >/dev/null 2>&1 \
+        "$ENGINE" run --rm --network "$network" "${COSIGN_AS[@]}" -e "$pw" -v "$DLOCAL:/k:ro" "$COSIGN_IMAGE" sign --recursive "${flags[@]}" "$ref" >/dev/null 2>&1 \
             || fail "cosign: $ref could not be signed."
         echo "Signed: $target:$version for ${archs[*]} ($digest)"
     done

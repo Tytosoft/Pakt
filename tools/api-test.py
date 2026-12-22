@@ -134,6 +134,18 @@ class Client:
         return self
 
 
+def container_engine():
+    """Docker or Podman: the same choice as in the shell scripts (tools/lib.sh)."""
+    lib = pathlib.Path(__file__).resolve().parent / "lib.sh"
+    chosen = os.environ.get("PAKT_ENGINE", "")
+    if not chosen:
+        run = subprocess.run(["bash", "-c", '. "$1" && echo "$ENGINE"', "_", str(lib)], capture_output=True, text=True)
+        chosen = run.stdout.strip()
+    return chosen or "docker"
+
+
+ENGINE = container_engine()
+
 # TOTP secrets of the accounts set up in the test, for later logins.
 TOTP_SECRETS = {}
 
@@ -143,7 +155,7 @@ def admin_account_id(admin, username):
 
 
 def credentials(container):
-    text = subprocess.run(["docker", "exec", container, "cat", "/data/initial-credentials.txt"], capture_output=True, text=True, check=True).stdout
+    text = subprocess.run([ENGINE, "exec", container, "cat", "/data/initial-credentials.txt"], capture_output=True, text=True, check=True).stdout
     result = {}
     for line in text.splitlines():
         parts = line.split()
@@ -570,9 +582,9 @@ def main():
 
     print("Reminder and escalation")
     open_req = next(r for r in admin.get("/api/requests")[1] if r["status"] == "open")
-    subprocess.run(["docker", "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "pakt", "-q", "-c",
+    subprocess.run([ENGINE, "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "pakt", "-q", "-c",
                     f"UPDATE requests SET created_at = now() - interval '8 days' WHERE id = {open_req['id']}"], check=True, capture_output=True)
-    subprocess.run(["docker", "restart", args.container], check=True, capture_output=True)
+    subprocess.run([ENGINE, "restart", args.container], check=True, capture_output=True)
     for _ in range(30):
         time.sleep(1)
         try:
@@ -903,16 +915,16 @@ def round5(args, creds, admin, auditor, kaya, pid):
     check("copy to the second target", checks.get("Kopie der Sicherung", {}).get("state") == "ok", str(checks.get("Kopie der Sicherung")))
     files = [b["name"] for b in health["backups"]]
     check("backup file with .age", any(f.endswith(".dump.age") for f in files), str(files))
-    listing = subprocess.run(["docker", "run", "--rm", "--entrypoint", "sh", "-v", "bt-test-backups:/b:ro", "-v", "bt-test-backup-copy:/c:ro",
+    listing = subprocess.run([ENGINE, "run", "--rm", "--entrypoint", "sh", "-v", "bt-test-backups:/b:ro", "-v", "bt-test-backup-copy:/c:ro",
                               "pakt-backup", "-c", "ls /b /c"], capture_output=True, text=True).stdout
     check("master key only encrypted in the backup folder", "secret.key.age" in listing and "secret.key\n" not in listing + "\n", listing)
     newest = next(f for f in files if f.endswith(".dump.age"))
     local = str(pathlib.Path(__file__).resolve().parent.parent / ".local")
-    restored = subprocess.run(["docker", "run", "--rm", "--entrypoint", "sh", "-v", "bt-test-backups:/b:ro", "-v", f"{local}:/k:ro",
+    restored = subprocess.run([ENGINE, "run", "--rm", "--entrypoint", "sh", "-v", "bt-test-backups:/b:ro", "-v", f"{local}:/k:ro",
                                "pakt-backup", "-c", f"age -d -i /k/test-backup-identity.txt /b/{newest} | pg_restore --list | grep -c 'TABLE DATA'"],
                               capture_output=True, text=True)
     check("readable with the private key", restored.returncode == 0 and int(restored.stdout.strip() or 0) > 20, restored.stdout + restored.stderr)
-    wrong = subprocess.run(["docker", "run", "--rm", "--entrypoint", "sh", "-v", "bt-test-backups:/b:ro", "pakt-backup", "-c",
+    wrong = subprocess.run([ENGINE, "run", "--rm", "--entrypoint", "sh", "-v", "bt-test-backups:/b:ro", "pakt-backup", "-c",
                             f"age-keygen -o /tmp/k 2>/dev/null && age -d -i /tmp/k /b/{newest} > /dev/null"], capture_output=True, text=True)
     check("not readable with a foreign key", wrong.returncode != 0, wrong.stderr)
 
@@ -1001,7 +1013,7 @@ def round5(args, creds, admin, auditor, kaya, pid):
     status, people = admin.get("/api/persons")
     check("other pages stay reachable, but without admin view", status == 200 and people == [], f"{status} {len(people)}")
     check("outside the networks the account does not count as admin", admin.get("/api/me")[1].get("is_admin") is False)
-    run = subprocess.run(["docker", "exec", args.container, "/src/target/release/server", "admin-networks", "--clear"], capture_output=True, text=True)
+    run = subprocess.run([ENGINE, "exec", args.container, "/src/target/release/server", "admin-networks", "--clear"], capture_output=True, text=True)
     check("emergency exit on the command line", run.returncode == 0 and admin.get("/api/admin")[0] == 200, run.stdout + run.stderr)
 
     print("Round 5: passkey requirement")
@@ -1333,7 +1345,7 @@ def round7(args, admin, lang):
     check("mail and ticket system reachable", found["Mailserver"]["state"] == "ok" and found["Ticketsystem"]["state"] == "ok" and found["Anmeldung mit Microsoft"]["state"] == "ok", str(found["Mailserver"]))
     check("initial passwords, credentials file and sample data reported", found["Startpasswörter"]["state"] == "warn" and found["Zugangsdateien"]["state"] == "warn" and found["Beispieldaten"]["state"] == "warn", str(found["Startpasswörter"]))
     check("backup and restore included", found["Datensicherung"]["state"] == "ok" and found["Wiederherstellungstest"]["state"] == "ok", str(found["Datensicherung"]))
-    run = subprocess.run(["docker", "exec", args.container, "/src/target/release/server", "self-check"], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    run = subprocess.run([ENGINE, "exec", args.container, "/src/target/release/server", "self-check"], capture_output=True, text=True, encoding="utf-8", errors="replace")
     check("same report on the command line, exit 1", run.returncode == 1 and "Betriebsrolle" in run.stdout and "FEHLER" in run.stdout, run.stdout[-300:] + run.stderr[-200:])
 
     print("Round 7: release channels")
@@ -1348,7 +1360,7 @@ def round7(args, admin, lang):
     check("unknown channel rejected", admin.post("/api/admin/channel", {"channel": "nacht"})[0] == 422)
     admin.post("/api/admin/channel", {"channel": "stable"})
     for which, wanted in (("stable", V["next"]), ("preview", V["preview"]), ("security", V["fix"])):
-        run = subprocess.run(["docker", "exec", args.container, "/src/target/release/server", "latest-version", which], capture_output=True, text=True)
+        run = subprocess.run([ENGINE, "exec", args.container, "/src/target/release/server", "latest-version", which], capture_output=True, text=True)
         check(f"command line: latest version {which}", run.returncode == 0 and run.stdout.strip().splitlines()[-1] == wanted, run.stdout + run.stderr)
 
     print("Round 7: agent with one-time code")
@@ -1416,7 +1428,7 @@ def setup_instance(args):
     check("empty instance offers the setup", info and info["setup"] and info["state"] == "none", str(info))
     _, details = fresh.get("/api/setup")
     check("address matches, HTTPS missing", details["open"] and details["address_ok"] and not details["https"], str(details))
-    text = subprocess.run(["docker", "exec", "bt-test-setup", "cat", "/data/setup-code.txt"], capture_output=True, text=True, encoding="utf-8").stdout
+    text = subprocess.run([ENGINE, "exec", "bt-test-setup", "cat", "/data/setup-code.txt"], capture_output=True, text=True, encoding="utf-8").stdout
     code = text.split("Setup code: ", 1)[1].split()[0] if "Setup code" in text else ""
     body = {"code": "AAAA-BBBB-CCCC-DDDD", "company": "Muster AG", "username": "erika.admin", "display_name": "Erika Muster", "email": "erika@example.com", "password": "ein langes Passwort 7"}
     check("wrong code rejected", fresh.post("/api/setup", body)[0] == 403)
@@ -1431,7 +1443,7 @@ def setup_instance(args):
     _, me = fresh.get("/api/me")
     check("logged in as first administrator", me["is_admin"] and me["username"] == "erika.admin" and any(a["name"] == "Muster AG" for a in me["areas"]), str(me)[:200])
     check("not a second time", Client(base, "x").post("/api/setup", dict(body, code=code))[0] == 404 and not Client(base, "x").get("/api/session")[1]["setup"])
-    gone = subprocess.run(["docker", "exec", "bt-test-setup", "ls", "/data"], capture_output=True, text=True).stdout
+    gone = subprocess.run([ENGINE, "exec", "bt-test-setup", "ls", "/data"], capture_output=True, text=True).stdout
     check("code file deleted", "setup-code.txt" not in gone and "initial-credentials.txt" not in gone, gone)
     status, result = fresh.post("/api/admin/settings/mail/test", {"values": {"host": "mailpit", "port": "1025", "security": "none", "from": "setup@example.com"}, "secrets": {}, "to": "erika@example.com"})
     check("mail server checked in the wizard", status == 200 and result["ok"], str(result))
@@ -1450,7 +1462,7 @@ def setup_instance(args):
 
 def psql_setup_wizard(sql):
     """SQL as superuser against the database of instance 8092 (`setup_wizard`); returns (return code, output)."""
-    run = subprocess.run(["docker", "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "setup_wizard", "-At", "-v", "ON_ERROR_STOP=1", "-c", sql],
+    run = subprocess.run([ENGINE, "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "setup_wizard", "-At", "-v", "ON_ERROR_STOP=1", "-c", sql],
                          capture_output=True, text=True, encoding="utf-8", errors="replace")
     return run.returncode, run.stdout + run.stderr
 
@@ -1561,7 +1573,7 @@ def round7b(args, creds, admin, pid, cid):
     check("tasks of the sample people are gone", not any(t["person_name"] == "Anna Becker" for t in admin.get("/api/tasks?all=true")[1]["tasks"]))
     _, log = admin.get("/api/admin/audit?action=beispieldaten_entfernt")
     check("removal logged, log stays", log["total"] == 1 and admin.get("/api/admin/audit")[1]["total"] > 200, str(log["total"]))
-    gone = subprocess.run(["docker", "exec", args.container, "ls", "/data"], capture_output=True, text=True).stdout
+    gone = subprocess.run([ENGINE, "exec", args.container, "ls", "/data"], capture_output=True, text=True).stdout
     check("file with the credentials deleted", "initial-credentials.txt" not in gone, gone)
 
 
@@ -1570,7 +1582,7 @@ def iso_in(days):
 
 
 def psql_value(sql):
-    run = subprocess.run(["docker", "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "pakt", "-At", "-c", sql], capture_output=True, text=True, encoding="utf-8", errors="replace")
+    run = subprocess.run([ENGINE, "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "pakt", "-At", "-c", sql], capture_output=True, text=True, encoding="utf-8", errors="replace")
     return run.stdout.strip()
 
 
@@ -1594,19 +1606,19 @@ def round6(args, creds, admin, pid):
     check("version page only for administrators", Client(args.base, "x").get("/api/admin/version")[0] == 401)
 
     print("Round 6: update with rollback")
-    run = subprocess.run(["docker", "exec", args.container, "/src/target/release/server", "healthcheck", "--ready"], capture_output=True, text=True)
+    run = subprocess.run([ENGINE, "exec", args.container, "/src/target/release/server", "healthcheck", "--ready"], capture_output=True, text=True)
     check("readiness with version", run.returncode == 0 and run.stdout.strip() == V["installed"], run.stdout + run.stderr)
-    run = subprocess.run(["docker", "exec", args.container, "/src/target/release/server", "migrate-only"], capture_output=True, text=True)
+    run = subprocess.run([ENGINE, "exec", args.container, "/src/target/release/server", "migrate-only"], capture_output=True, text=True)
     check("migrations only (for the check on a copy)", run.returncode == 0 and "successfully" in run.stdout, run.stdout + run.stderr)
     psql("INSERT INTO _sqlx_migrations (version, description, success, checksum, execution_time) VALUES (99990101, 'aus einer neueren Version', true, '\\x00', 0)")
-    subprocess.run(["docker", "restart", args.container], check=True, capture_output=True)
+    subprocess.run([ENGINE, "restart", args.container], check=True, capture_output=True)
     def health_status():
         try:
             return Client(args.base, "h").get("/health")[0]
         except Exception:
             return None
     healthy = wait_for(health_status, lambda s: s in (200, 503), 90)
-    logs = subprocess.run(["docker", "logs", "--since", "2m", args.container], capture_output=True, text=True)
+    logs = subprocess.run([ENGINE, "logs", "--since", "2m", args.container], capture_output=True, text=True)
     check("older version starts with newer schema (rollback)", healthy in (200, 503) and "newer than this version" in (logs.stdout + logs.stderr), str(healthy))
     psql("DELETE FROM _sqlx_migrations WHERE version = 99990101")
     admin.login("admin", creds["admin"])
@@ -1803,12 +1815,12 @@ def wait_for(fetch, condition, seconds=40):
 
 
 def psql(sql):
-    subprocess.run(["docker", "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "pakt", "-q", "-c", sql],
+    subprocess.run([ENGINE, "exec", "bt-test-db", "psql", "-U", "postgres", "-d", "pakt", "-q", "-c", sql],
                    check=True, capture_output=True)
 
 
 def restart(args, client):
-    subprocess.run(["docker", "restart", args.container], check=True, capture_output=True)
+    subprocess.run([ENGINE, "restart", args.container], check=True, capture_output=True)
     for _ in range(40):
         time.sleep(1)
         try:
