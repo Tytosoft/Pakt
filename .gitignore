@@ -35,4 +35,3 @@ core.[0-9]*
 NOTIZEN-*.local.*
 *.local.md
 *.local.txt
-/.superpowers/

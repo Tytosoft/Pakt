@@ -4,35 +4,35 @@ Neueste Version oben. Dies ist die deutsche Übersetzung von [CHANGELOG.md](CHAN
 installierten Version unter Verwaltung → Betrieb, und der Update-Feed entsteht aus der englischen Datei. Ein Test hält
 die Versionen beider Dateien gleich. Unterstützungszeiträume: [docs/de/releases.md](docs/de/releases.md).
 
-## Unveröffentlicht
+## 1.0.1 – 2026-12-22 (supported until 2031-12-15)
 
-- **Prüfseite je Antrag**: Auswirkung, Konflikte und Freigabekette an einer Stelle. Anträge mit hohem Risiko oder
-  einem Konflikt bei der Funktionstrennung lassen sich nur dort entscheiden.
-- **Anträge**: Nummer, Person und Bereich stehen vorn, ein Konflikt über die ganze Breite. „Zurück zur Liste“ stellt
-  Filter, Sortierung und Position wieder her, und die Prüfseite nennt, wer nach der eigenen Freigabe noch fehlt.
-- **Menü**: Überschriften für die Gruppen; „Aufgaben“ heißt jetzt „Meine Aufgaben“, „Beantragen“ heißt „Neuer Antrag“.
-- **Neuer Antrag**: Rechte und Rollen stehen nach Kategorien zum Aufklappen; Kacheln und Tabelle gibt es weiter unter
-  „Ansicht“. „Zum Antrag“ öffnet die Antragsübersicht mit Formular als Seitenfenster, Fehler stehen direkt am Feld.
-  Die Person findet man über Name, Personalnummer oder Bereich, Person und „Zum Antrag“ bleiben beim Scrollen sichtbar,
-  und die Eingaben überstehen einen Seitenwechsel.
-- **Antragsübersicht**: Eine Zusammenfassung zeigt Umfang, Kosten pro Monat und Jahr, die kürzeste Laufzeit und
-  den Stand der Konfliktprüfung. Inhalte von Rollen zählen mit, Rechte ohne hinterlegten Preis werden genannt.
-- **Katalog**: Kacheln zeigen Titel, Status, Risiko und Preis; Freigabekette, Owner und Inhalt klappen unter „Details“ auf.
-- **Übersicht**: Zahlen, die Handlung verlangen, sind breiter und größer. Selbst angepasste Anordnungen bleiben unverändert.
-- **IT-Aufgaben**: Die Person steht einmal über ihren Aufgaben, darunter benannte Spalten für Aufgabe, Zielkonto und
-  Status. Die Zeile unter dem Titel zählt, was gerade gelistet ist.
-- **Einrichtung**: Nach der ersten Einrichtung bleibt auf der Übersicht eine schmale Leiste, die offene
-  Schutzmaßnahmen beim Namen nennt.
-- **Bedienung**: Alle Menüs lassen sich mit den Pfeiltasten bedienen, die Zähler in der Navigation bleiben immer sichtbar,
-  und nach einer Prüfung ist unter „Meine Aufgaben“ dieselbe Person aufgeklappt.
-- **Schmale Fenster**: Konten, Rechtekatalog, Abweichungen und Kopfleiste passen sich dem Platz an; nichts liegt
-  mehr übereinander oder ist mitten im Wort abgeschnitten.
-- **Lesbarkeit**: größere Schrift, mehr Kontrast, sichtbare Feldrahmen; ein Status hängt nie nur an der Farbe.
-- **Ladefehler**: Seiten, die ihre Daten nicht laden können, sagen das und bieten „Erneut versuchen“ an, statt endlos zu
-  laden.
-- **Behoben**: Die automatische Aktualisierung verlängert die Sitzung nicht mehr, eine fehlgeschlagene Abmeldung wird
-  gemeldet und lässt sich wiederholen, ein Antrag enthält nur die geprüfte Auswahl, die einen Ladefehler jetzt
-  übersteht, und die Übersicht zeigt Ladefehler.
+Diesmal geht es vor allem um den Alltag. Beantragen und Freigeben war umständlicher als nötig, und in kleineren
+Fenstern sind einige Seiten auseinandergefallen.
+
+- Jeder Antrag hat jetzt eine eigene Prüfseite mit Auswirkungen, Konflikten und Freigabekette. Anträge mit hohem Risiko
+  oder einem Konflikt bei der Funktionstrennung lassen sich nur noch dort entscheiden, nicht mehr nebenbei in der Liste.
+- „Zurück zur Liste“ führt wirklich zurück: Filter, Sortierung und Position sind noch da. Unter „Meine Aufgaben“ bleibt
+  die Person aufgeklappt, an der man gerade war.
+- „Beantragen“ heißt jetzt „Neuer Antrag“ und ist nach Kategorien sortiert. Wer die Kacheln oder die Tabelle lieber
+  mochte, findet beides unter „Ansicht“.
+- Die Person lässt sich über Name, Personalnummer oder Bereich suchen. Die Eingaben bleiben stehen, wenn man zwischendurch
+  auf einer anderen Seite etwas nachsieht.
+- Vor dem Absenden zeigt eine Übersicht, was beantragt wird, was es im Monat und im Jahr kostet und ob sich Rechte in die
+  Quere kommen.
+- IT-Aufgaben sind nach Person sortiert. Aufgabe, Zielkonto und Status haben eigene Spalten.
+- Nach der ersten Einrichtung schrumpft die große Karte auf der Übersicht zu einer schmalen Leiste. Sie nennt weiterhin,
+  was noch fehlt, zum Beispiel Zwei-Faktor-Anmeldung, ein zweiter Administrator oder HTTPS.
+- Konten, Rechtekatalog und Abgleich überlappen in schmalen Fenstern nicht mehr. Die kleinste unterstützte Breite bleibt
+  bei 1024 Pixeln.
+- Die Schrift ist größer und kontrastreicher, Menüs lassen sich mit den Pfeiltasten bedienen, und neben der Farbe eines
+  Status steht immer ein Symbol oder ein Wort.
+- Behoben: Die Übersicht hat sich im Hintergrund aktualisiert und damit unbenutzte Sitzungen offen gehalten. Jetzt enden
+  sie pünktlich.
+- Behoben: Das Abmelden konnte fehlschlagen, ohne dass man es merkte. Pakt sagt das jetzt und lässt es wiederholen.
+- Behoben: Ein Antrag konnte etwas anderes enthalten als die Auswahl, die gerade auf Konflikte geprüft worden war.
+- Behoben: Manche Seiten haben endlos geladen, wenn der Server nicht antwortete. Jetzt erscheint ein Fehler mit
+  „Erneut versuchen“.
+- Für Entwickler: Die Bau- und Testskripte laufen auch mit Podman. Auf Servern bleibt es bei Docker, dort ändert sich nichts.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
 

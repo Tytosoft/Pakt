@@ -5,33 +5,33 @@ Newest version first. Pakt shows the section of the installed version under Admi
 "preview" and "supported until YYYY-MM-DD" in brackets (support periods: [docs/releases.md](docs/releases.md)).
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
-## Unreleased
+## 1.0.1 – 2026-12-22 (supported until 2031-12-15)
 
-- **Review page per request**: impact, conflicts and approval chain in one place. Requests with high risk or a
-  segregation-of-duties conflict can only be decided there.
-- **Requests**: number, person and area come first, a conflict takes the full width. "Back to the list" restores filters,
-  sorting and position, and the review page names who is still missing after your own approval.
-- **Menu**: headings for the groups; "Tasks" is now "My tasks", "Request access" is now "New request".
-- **New request**: permissions and roles are grouped into categories that unfold; tiles and table remain under "View".
-  "Go to request" opens the request summary with the form in a side window, and faults appear right at the field.
-  The person is found by name, personnel number or area, person and "Go to request" stay in view while scrolling, and
-  the input survives a change of page.
-- **Request summary**: it shows scope, cost per month and year, the shortest duration and the state of the
-  conflict check. Contents of roles count, and rights without a recorded price are named.
-- **Catalogue**: tiles show title, status, risk and price; approval chain, owner and contents unfold under "Details".
-- **Overview**: figures that need action are wider and larger. Arrangements you have customised stay as they are.
-- **IT tasks**: the person stands once above their tasks, below it named columns for task, target account and status.
-  The line below the title counts what is listed at the moment.
-- **Setup**: once the first setup is over, the overview keeps a slim bar that names open security measures.
-- **Operation**: all menus work with the arrow keys, the counters in the navigation always stay visible, and after a
-  review the same person is still unfolded under "My tasks".
-- **Narrow windows**: accounts, rights catalogue, deviations and the bar at the top adapt to the space; nothing overlaps
-  or is cut off in the middle of a word any more.
-- **Readability**: larger type, higher contrast, visible field borders; status is never shown by colour alone.
-- **Loading errors**: pages that cannot load their data say so and offer "Try again" instead of loading forever.
-- **Fixed**: automatic refreshing no longer extends the session, a failed sign-out is reported and can be repeated, the
-  request only contains the selection that was checked, which now survives a loading error, and the overview shows
-  loading errors.
+This one is mostly about daily use. Requesting and approving access was more awkward than it needed to be, and some
+pages fell apart in smaller windows.
+
+- Every request now has its own review page with the effects, any conflicts and the approval chain. Requests with high
+  risk or a segregation-of-duties conflict can only be decided there, no longer with a quick click in a list.
+- "Back to the list" really takes you back: filters, sorting and scroll position are still there. In "My tasks" the
+  person you were working on stays unfolded.
+- "Request access" is now called "New request" and sorted by category. If you preferred the tiles or the table, you
+  will find both under "View".
+- You can search for the person by name, personnel number or area. Your entries stay when you look something up on
+  another page in between.
+- Before you submit, a summary shows what you are requesting, what it costs per month and year, and whether the rights
+  get in each other's way.
+- IT tasks are grouped by person. Task, target account and status have their own columns.
+- After the first setup, the big card on the overview shrinks to a thin bar. It still names what is missing, such as
+  two-factor sign-in, a second administrator or HTTPS.
+- Accounts, the rights catalogue and reconciliation no longer overlap in narrow windows. The smallest supported width is
+  still 1024 pixels.
+- Text is larger and has more contrast, menus can be used with the arrow keys, and a status always has a symbol or a word
+  next to its colour.
+- Fixed: the overview refreshed itself in the background and kept idle sessions alive. They now end on time.
+- Fixed: signing out could fail without telling you. Pakt now says so and lets you try again.
+- Fixed: a request could contain something other than the selection that had just been checked for conflicts.
+- Fixed: some pages kept loading forever when the server did not answer. They now show an error and a "Try again" button.
+- For developers: the build and test scripts also work with Podman. Servers still run on Docker, nothing changes there.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
 
