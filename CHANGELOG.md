@@ -14,6 +14,7 @@ German: [CHANGELOG.de.md](CHANGELOG.de.md).
 - **Catalogue**: tiles show title, status, risk and price; approval chain, owner and contents unfold under "Details".
 - **Overview**: figures that need action are wider and larger. Arrangements you have customised stay as they are.
 - **Readability**: larger type, higher contrast, visible field borders; status is never shown by colour alone.
+- **Loading errors**: pages that cannot load their data say so and offer "Try again" instead of loading forever.
 - **Fixed**: automatic refreshing no longer extends the session, a failed sign-out is reported and can be repeated, the
   cart only submits the selection that was checked, and the overview shows loading errors.
 

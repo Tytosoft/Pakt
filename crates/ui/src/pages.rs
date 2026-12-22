@@ -58,8 +58,25 @@ pub fn level_tag(level: Level) -> AnyView {
     view! { <span class=tone>{t(level.label())}</span> }.into_any()
 }
 
+/// Placeholder until the data is there. If a call fails in the meantime, it says so and offers to try again.
 pub fn loading() -> AnyView {
-    view! { <p class="loading">{t("Lädt …")}</p> }.into_any()
+    let st = use_app();
+    let since = st.failure.with_untracked(|f| f.0);
+    (move || {
+        let (count, message) = st.failure.get();
+        if count == since {
+            return view! { <p class="loading">{t("Lädt …")}</p> }.into_any();
+        }
+        // The message is also announced as a toast, hence no role="alert" here.
+        view! {
+            <div class="banner warn load-fail">
+                <Icon name="alert"/>{message}
+                <button type="button" class="btn sm load-retry" on:click=move |_| st.retry_page()>{t("Erneut versuchen")}</button>
+            </div>
+        }
+        .into_any()
+    })
+    .into_any()
 }
 
 // ---------------------------------------------------------------- People

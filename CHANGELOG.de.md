@@ -13,6 +13,8 @@ die Versionen beider Dateien gleich. Unterstützungszeiträume: [docs/de/release
 - **Katalog**: Kacheln zeigen Titel, Status, Risiko und Preis; Freigabekette, Owner und Inhalt klappen unter „Details“ auf.
 - **Übersicht**: Zahlen, die Handlung verlangen, sind breiter und größer. Selbst angepasste Anordnungen bleiben unverändert.
 - **Lesbarkeit**: größere Schrift, mehr Kontrast, sichtbare Feldrahmen; ein Status hängt nie nur an der Farbe.
+- **Ladefehler**: Seiten, die ihre Daten nicht laden können, sagen das und bieten „Erneut versuchen“ an, statt endlos zu
+  laden.
 - **Behoben**: Die automatische Aktualisierung verlängert die Sitzung nicht mehr, eine fehlgeschlagene Abmeldung wird
   gemeldet und lässt sich wiederholen, der Warenkorb schickt nur die geprüfte Auswahl ab, und die Übersicht zeigt
   Ladefehler.

@@ -1024,6 +1024,20 @@ await a.waitForSelector("#agent-name");
 const agentVersion = /\$Version = '([0-9.]+)'/.exec(readFileSync("/t/agent/pakt-agent.ps1", "utf8"))[1];
 check("agent package shown as signed", (await a.locator(`text=Aktuelle Version des Agenten: ${agentVersion}, signiert`).count()) === 1);
 
+console.log("Loading errors");
+for (const [page, path, ready] of [["verwaltung-einstellungen", "**/api/admin/settings", "#set-mail-host"], ["ausstattung", "**/api/{assets,checklists}", ".list-row"]]) {
+  await go(a, "uebersicht");
+  await a.waitForSelector(".db .pn.stat");
+  await failOnce(a, path);
+  // Without reloading, otherwise the page would already have loaded once.
+  await a.evaluate((hash) => { location.hash = hash; }, page);
+  await a.waitForSelector(".load-retry", { timeout: 5000 }).catch(() => {});
+  check(`${page}: a loading error is shown on the page`, (await a.locator(".load-fail", { hasText: "Testfehler" }).count()) >= 1);
+  await a.locator(".load-retry").first().click({ timeout: 5000 }).catch(() => {});
+  await a.waitForSelector(ready, { timeout: 5000 }).catch(() => {});
+  check(`${page}: trying again loads the page`, (await a.locator(".load-fail").count()) === 0 && (await a.locator(ready).count()) >= 1);
+}
+
 console.log("Round 7: catalogue, folders, views, recertification");
 const elifId = await k.evaluate(async () => (await (await fetch("/api/persons")).json()).find((p) => p.name === "Elif Kaya").id);
 await go(k, "katalog");

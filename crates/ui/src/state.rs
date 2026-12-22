@@ -596,6 +596,8 @@ pub struct AppState {
     pub palette: RwSignal<bool>,
     pub toast: RwSignal<Option<Note>>,
     toast_seq: RwSignal<u32>,
+    /// Last failed call: running number and message, for places that are still loading.
+    pub failure: RwSignal<(u32, String)>,
     /// Values of the current page in the address (tab, filters) so that reloading and links keep them.
     pub params: RwSignal<Vec<(String, String)>>,
     /// Approvals that can still be withdrawn: request and 'deliberately allow exception'.
@@ -661,6 +663,7 @@ impl AppState {
             palette: RwSignal::new(false),
             toast: RwSignal::new(None),
             toast_seq: RwSignal::new(0),
+            failure: RwSignal::new((0, String::new())),
             params: RwSignal::new(if matches!(page, Page::Overview | Page::Account) {
                 Vec::new()
             } else {
@@ -1042,8 +1045,17 @@ impl AppState {
             ApiError::MfaPending => self.phase.set(Phase::MfaVerify),
             ApiError::MfaSetup => self.phase.set(Phase::MfaSetup),
             ApiError::PasswordChange => self.phase.set(Phase::PasswordChange),
-            other => self.fail(other.message()),
+            other => {
+                self.failure.update(|f| *f = (f.0 + 1, crate::i18n::tr(&other.message())));
+                self.fail(other.message());
+            }
         }
+    }
+
+    /// Build the current page anew, so that everything on it loads again.
+    pub fn retry_page(self) {
+        self.close_toast();
+        self.page.update(|_| ());
     }
 
     /// At start: check the session and jump to the matching place.
