@@ -56,7 +56,18 @@ fn key_icon(item: &ShopItem) -> &'static str {
     if item.role_id.is_some() { "layers" } else { item.system.icon() }
 }
 
+fn cost_per_month(item: &ShopItem) -> Option<String> {
+    item.monthly_cost.map(|cost| tf!("{} € im Monat", crate::admin::money_input(cost)))
+}
+
 fn meta(item: &ShopItem) -> String {
+    let mut parts = facts(item);
+    parts.extend(cost_per_month(item));
+    parts.join(", ")
+}
+
+/// System, level and limits: everything about the right itself except the price.
+fn facts(item: &ShopItem) -> Vec<String> {
     let mut parts = Vec::new();
     if item.role_id.is_none() {
         parts.push(format!("{}, {}", t(item.system.label()), item.level));
@@ -67,10 +78,7 @@ fn meta(item: &ShopItem) -> String {
     if let Some(days) = item.max_days {
         parts.push(tf!("höchstens {} Tage", days));
     }
-    if let Some(cost) = item.monthly_cost {
-        parts.push(tf!("{} € im Monat", format!("{cost:.2}").replace('.', ",")));
-    }
-    parts.join(", ")
+    parts
 }
 
 fn toggle(st: AppState, key: &str) {
@@ -342,13 +350,19 @@ fn pick(st: AppState, item: &ShopItem) -> AnyView {
     }
 }
 
+/// Second level of a tile: what only matters once one is interested in the entry.
 fn details(item: &ShopItem) -> impl IntoView + use<> {
+    let facts = facts(item).join(", ");
     let contents = item.contents.join(", ");
     let owner = item.owner_name.clone();
     view! {
+        <details class="shop-more">
+        <summary aria-label=tf!("Details zu {}", item.title)>{t("Details")}</summary>
+        {(!facts.is_empty()).then(|| view! { <small class="muted">{facts}</small> })}
         {crate::chain::approval_chain_plan(&item.steps)}
         {(!owner.is_empty()).then(|| view! { <small class="muted">{tf!("Owner: {}", owner)}</small> })}
         {(!contents.is_empty()).then(|| view! { <small class="muted">{tf!("Enthält: {}", contents)}</small> })}
+        </details>
     }
 }
 
@@ -376,7 +390,7 @@ fn tile(st: AppState, item: ShopItem) -> impl IntoView {
             </header>
             <h3>{item.title.clone()}</h3>
             {(!item.description.is_empty()).then(|| view! { <p>{item.description.clone()}</p> })}
-            <small class="muted">{meta(&item)}</small>
+            {cost_per_month(&item).map(|cost| view! { <b class="shop-cost">{cost}</b> })}
             {details(&item)}
             <footer>
                 {peers_text(&item).map(|text| view! { <small class="shop-peers"><Icon name="users"/>{text}</small> })}

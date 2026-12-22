@@ -1032,6 +1032,12 @@ check("catalogue asks first for whom", (await k.locator(".pg-empty", { hasText: 
 await k.selectOption("#shop-person", String(elifId));
 await k.waitForSelector(".shop-tile");
 check("tiles with status and approval chain", (await k.locator(".shop-tile .tag", { hasText: "vorhanden" }).count()) >= 3 && (await k.locator(".shop-tile .kette.plan").count()) >= 5);
+const crmTile = k.locator(".shop-tile", { hasText: "CRM, Benutzer" });
+check("tile: price at first sight, approval chain folded away", (await crmTile.locator(".shop-cost").innerText()).includes("25,00 € im Monat")
+  && !(await crmTile.locator(".kette.plan").isVisible()));
+await crmTile.locator("summary").click();
+check("tile: details show approval chain and owner", await crmTile.locator(".kette.plan").isVisible() && (await crmTile.locator("details").innerText()).includes("Thomas Krämer"));
+await k.screenshot({ path: "/out/katalog-details.png" });
 await openFilters(k);
 await k.selectOption("#shop-kind", "folder");
 const folderTiles = await k.locator(".shop-tile").allInnerTexts();

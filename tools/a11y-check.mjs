@@ -87,6 +87,7 @@ for (const scheme of ["dark", "light"]) {
   await page.selectOption("#shop-person", String(persons.find((p) => p.name === "Elif Kaya").id));
   await page.waitForSelector(".shop-pick");
   await page.locator(".shop-pick").first().click();
+  await page.locator(".shop-more summary").first().click();
   await page.waitForTimeout(400);
   await audit(page, `${scheme} cart`);
   await page.goto(`${BASE}/#abgleich`);
