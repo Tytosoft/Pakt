@@ -365,7 +365,10 @@ pub fn ShopPage() -> impl IntoView {
                     data.try_set(Some(page));
                 }
                 Err(err) => {
-                    st.cart.update(|c| *c = Cart::default());
+                    // Only if the person is out of reach; after a network error the selection must still be there.
+                    if matches!(err.code(), "not_found" | "forbidden") {
+                        st.cart.set(Cart::default());
+                    }
                     st.handle(err);
                 }
             }
@@ -1104,7 +1107,8 @@ fn until_hint(items: &[ShopItem]) -> String {
 /// Everything that matters before submitting.
 fn summary(items: &[ShopItem], give_up: usize, validation: &Validation, accepted: bool) -> impl IntoView + use<> {
     let duration = match duration_limit(items) {
-        Some((days, title)) => (tf!("höchstens {} Tage", days), Some(tf!("wegen „{}“", title))),
+        // With a single entry it is clear which one sets the limit.
+        Some((days, title)) => (tf!("höchstens {} Tage", days), (items.len() > 1).then(|| tf!("wegen „{}“", title))),
         None if items.iter().all(|i| i.privileged) => (t("nur stundenweise").to_string(), None),
         None => (t("unbefristet möglich").to_string(), None),
     };

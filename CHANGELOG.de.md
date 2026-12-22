@@ -21,8 +21,8 @@ die Versionen beider Dateien gleich. Unterstützungszeiträume: [docs/de/release
 - **Ladefehler**: Seiten, die ihre Daten nicht laden können, sagen das und bieten „Erneut versuchen“ an, statt endlos zu
   laden.
 - **Behoben**: Die automatische Aktualisierung verlängert die Sitzung nicht mehr, eine fehlgeschlagene Abmeldung wird
-  gemeldet und lässt sich wiederholen, ein Antrag enthält nur die geprüfte Auswahl ab, und die Übersicht zeigt
-  Ladefehler.
+  gemeldet und lässt sich wiederholen, ein Antrag enthält nur die geprüfte Auswahl, die einen Ladefehler jetzt
+  übersteht, und die Übersicht zeigt Ladefehler.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
 

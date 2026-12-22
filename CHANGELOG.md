@@ -21,7 +21,8 @@ German: [CHANGELOG.de.md](CHANGELOG.de.md).
 - **Readability**: larger type, higher contrast, visible field borders; status is never shown by colour alone.
 - **Loading errors**: pages that cannot load their data say so and offer "Try again" instead of loading forever.
 - **Fixed**: automatic refreshing no longer extends the session, a failed sign-out is reported and can be repeated, the
-  request only contains the selection that was checked, and the overview shows loading errors.
+  request only contains the selection that was checked, which now survives a loading error, and the overview shows
+  loading errors.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
 

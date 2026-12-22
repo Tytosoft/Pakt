@@ -1300,6 +1300,20 @@ check("submitted as one request", ...(await expectToast(k, "Antrag gestellt: 2")
 check("submitted exactly once, even when triggered twice", batches === 1, String(batches));
 check("afterwards on the requests page with an empty selection", k.url().includes("#antraege") && (await k.locator("#cart").count()) === 0);
 
+// A loading error must not discard who and what was chosen.
+await go(k, "katalog");
+await k.waitForSelector(".cat-row");
+await k.locator(".shop-pick").first().click();
+await go(k, "antraege");
+await failOnce(k, `**/api/shop/${elifId}`);
+await k.evaluate(() => { location.hash = "katalog"; });
+await k.waitForSelector(".load-retry", { timeout: 5000 }).catch(() => {});
+check("loading error: the person stays chosen", (await k.inputValue("#shop-person")) === String(elifId));
+await k.locator(".load-retry").click({ timeout: 5000 }).catch(() => {});
+await k.waitForSelector(".cat-row", { timeout: 5000 }).catch(() => {});
+check("loading error: the selection is still there after trying again", (await k.locator("#cart-open .shop-n").innerText({ timeout: 2000 }).catch(() => "")) === "1");
+await k.locator(".shop-pick.on").first().click({ timeout: 2000 }).catch(() => {});
+
 // Privileged rights: hours instead of a date.
 await go(k, "katalog");
 await k.waitForSelector(".cat-row");
