@@ -599,7 +599,10 @@ check("navigation can be collapsed", (await k.locator(".rg.nav-shut").count()) =
 await k.click("#nav-toggle");
 check("and expanded again", (await k.locator(".rg.nav-shut").count()) === 0);
 check("system dark: dark mode", !(await k.locator(".app").getAttribute("class")).includes("light"));
+// Reloading right away would cancel the request that saves the choice in the account.
+const themeSaved = k.waitForResponse((r) => r.url().endsWith("/api/me/theme"));
 await k.click("#theme-toggle");
+await themeSaved;
 check("quick switch changes to light", (await k.locator(".app").getAttribute("class")).includes("light"));
 await go(k, "uebersicht");
 check("light mode stays after reloading", (await k.locator(".app").getAttribute("class")).includes("light"));
