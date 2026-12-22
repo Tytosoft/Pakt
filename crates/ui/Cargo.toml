@@ -19,5 +19,5 @@ wasm-bindgen = "0.2"
 wasm-bindgen-futures = "0.4"
 web-sys = { version = "0.3", features = [
     "Blob", "DataTransfer", "DomRect", "DragEvent", "CredentialCreationOptions", "CredentialRequestOptions", "CredentialsContainer", "Document", "Element", "EventTarget",
-    "File", "FileList", "History", "HtmlAnchorElement", "HtmlDetailsElement", "HtmlElement", "HtmlInputElement", "KeyboardEvent", "Location", "MediaQueryList", "MutationObserver", "MutationObserverInit", "NodeList", "Navigator", "ResizeObserver", "Screen", "Storage", "Url", "Window",
+    "File", "FileList", "History", "HtmlAnchorElement", "HtmlDetailsElement", "HtmlElement", "HtmlInputElement", "KeyboardEvent", "Location", "MediaQueryList", "MutationObserver", "MutationObserverInit", "NodeList", "Navigator", "ResizeObserver", "Screen", "Storage", "Url", "ValidityState", "Window",
 ] }

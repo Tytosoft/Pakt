@@ -393,7 +393,7 @@ pub const NAV: [NavItem; 10] = [
     (Page::Overview, "Übersicht", "grid", "1"),
     (Page::Work, "Meine Aufgaben", "check", "2"),
     (Page::Requests, "Anträge", "inbox", "5"),
-    (Page::Shop, "Neuer Antrag", "cart", ""),
+    (Page::Shop, "Neuer Antrag", "fileplus", ""),
     (Page::People, "Personen", "users", "3"),
     (Page::Roles, "Rollen", "layers", "4"),
     (Page::Equipment, "Geräte und Checklisten", "key", "7"),
@@ -666,7 +666,7 @@ pub struct AppState {
     pub account_tab: RwSignal<AccountTab>,
     /// Everything waiting for the account (for the number on 'My tasks').
     pub work_total: RwSignal<u32>,
-    /// Catalogue: for whom and what is in the cart.
+    /// New request: for whom and what is chosen.
     pub cart: RwSignal<crate::shop::Cart>,
     /// Selected main company at the top left: identifier, 'all' (administrators only) or empty (first company).
     pub firm_choice: RwSignal<String>,

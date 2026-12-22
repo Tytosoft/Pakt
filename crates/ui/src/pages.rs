@@ -898,7 +898,7 @@ fn person_view(
                         </a>
                     })}
                     {level.can_request().then(|| view! {
-                        <button class="btn" on:click=move |_| crate::shop::open_for(st, person_id)><Icon name="cart"/>{t("Beantragen")}</button>
+                        <button class="btn" on:click=move |_| crate::shop::open_for(st, person_id)><Icon name="fileplus"/>{t("Beantragen")}</button>
                         <button class="btn pri" on:click=move |_| { tab.set(0); action.set(Some(Action::Add)); }>
                             <Icon name="plus"/>{if level.can_manage() { t("Recht hinzufügen") } else { t("Recht beantragen") }}
                         </button>

@@ -134,6 +134,23 @@ async function expectToast(page, text) {
   }
 }
 
+/// New request: switch between categories, tiles and table.
+async function shopView(page, value) {
+  await page.click("#shop-view");
+  await page.click(`.shop-view[data-value=${value}]`);
+}
+async function openCart(page) {
+  if (!(await page.locator("#cart").count())) await page.click("#cart-open");
+  await page.waitForSelector("#cart");
+}
+/// Entry of a category by its title; the category is opened if necessary.
+async function entry(page, group, title) {
+  const head = page.locator(`.cat-group[data-group=${group}] .cat-head`);
+  if ((await head.getAttribute("aria-expanded")) !== "true") await head.click();
+  return page.locator(".cat-row", { hasText: title });
+}
+const focused = (page) => page.evaluate(() => document.activeElement?.id || document.activeElement?.className || "");
+
 async function checkFormDraftsAndLayout(page) {
   const size = page.viewportSize();
   await go(page, "uebersicht");
@@ -1111,6 +1128,138 @@ await go(k, "katalog");
 await k.waitForSelector("#shop-person");
 check("catalogue asks first for whom", (await k.locator(".pg-empty", { hasText: "für wen du etwas beantragst" }).count()) === 1);
 await k.selectOption("#shop-person", String(elifId));
+await k.waitForSelector(".cat-row");
+// Categories are the start view.
+const heads = () => k.locator(".cat-head").evaluateAll((list) => list.map((el) => `${el.closest(".cat-group").dataset.group}:${el.getAttribute("aria-expanded")}`));
+const firstHeads = await heads();
+check("categories: only the first one is open", firstHeads.length >= 4 && firstHeads[0].endsWith(":true") && firstHeads.slice(1).every((x) => x.endsWith(":false")), firstHeads.join(" "));
+const groupSum = (await k.locator(".cat-head .cat-n").allInnerTexts()).reduce((sum, n) => sum + Number(n), 0);
+check("categories: together they contain every hit", (await k.locator(".shop-count").innerText()) === `${groupSum} Treffer`, String(groupSum));
+check("request button disabled while nothing is selected", await k.locator("#cart-open").isDisabled());
+check("start value of the status is 'all'", (await k.inputValue("#shop-state")) === "");
+const folderEntry = await entry(k, "folder", "Ordner Finanzen, ändern");
+await folderEntry.locator(".cat-more").click();
+const folderInfo = await folderEntry.locator(".cat-info").innerText();
+check("details: system, limit, approval path", ["Dateiserver", "höchstens 365 Tage", "Freigabeweg"].every((x) => folderInfo.includes(x)), folderInfo);
+check("details do not select anything", await k.locator("#cart-open").isDisabled() && (await folderEntry.locator(".cat-more").getAttribute("aria-expanded")) === "true");
+await folderEntry.locator(".shop-pick").click();
+check("selected: marked in words and for screen readers", (await folderEntry.locator(".shop-pick").innerText()).trim() === "Ausgewählt" && (await folderEntry.locator(".shop-pick").getAttribute("aria-pressed")) === "true");
+await folderEntry.locator(".shop-pick").focus();
+check("selected: explanation of what another click does", (await folderEntry.locator(".shop-pick").evaluate((el) => getComputedStyle(el, "::after").content)).includes("Aus der Auswahl entfernen"));
+const crmEntry = await entry(k, "app", "CRM, Benutzer");
+check("price right at the entry", (await crmEntry.locator(".shop-cost").innerText()).includes("25,00 € im Monat"));
+await crmEntry.locator(".shop-pick").click();
+await (await entry(k, "rollen", "Rolle Messeteam")).locator(".shop-pick").click();
+check("selection across categories, all stay open", (await k.locator("#cart-open .shop-n").innerText()) === "3" && (await k.locator(".cat-head[aria-expanded=true]").count()) >= 3);
+check("category says how much is selected", (await k.locator(".cat-group[data-group=app] .cat-chosen").innerText()) === "1 ausgewählt");
+const beforeSearch = (await heads()).join(" ");
+await k.fill("#shop-search", "Team");
+await k.waitForTimeout(200);
+check("search opens every category with hits", (await k.locator(".cat-head[aria-expanded=false]").count()) === 0 && (await k.locator(".cat-row").count()) >= 2);
+check("the counter ignores the search", (await k.locator("#cart-open .shop-n").innerText()) === "3");
+await k.fill("#shop-search", "");
+await k.waitForTimeout(200);
+check("after the search the earlier state is back", (await heads()).join(" ") === beforeSearch, (await heads()).join(" "));
+await k.selectOption("#shop-state", "held");
+check("already held: status instead of a button", (await k.locator(".shop-pick").count()) === 0 && (await k.locator(".cat-pick .tag", { hasText: "vorhanden" }).count()) >= 1);
+await k.selectOption("#shop-state", "");
+await crmEntry.locator(".shop-pick").click();
+check("a second click removes the entry", (await k.locator("#cart-open .shop-n").innerText()) === "2");
+
+// The side window keeps everything when it is closed.
+let batches = 0;
+k.on("request", (r) => { if (r.method() === "POST" && r.url().endsWith("/api/requests/batch")) batches++; });
+await k.evaluate(() => window.scrollTo(0, 120));
+const shopTop = await k.evaluate(() => window.scrollY);
+await k.locator("#cart-open").evaluate((el) => el.click());
+await k.waitForSelector("#cart");
+await k.waitForTimeout(100);
+check("request summary: focus in the named dialog", (await focused(k)) === "cart" && (await k.locator("#cart[role=dialog][aria-modal=true]").getAttribute("aria-labelledby")) === "cart-title");
+check("request summary: person with area and company", /Elif Kaya\s+Vertrieb · Beispiel Vertrieb GmbH/.test(await k.locator(".cart-who > span:last-child").innerText()), await k.locator(".cart-who").innerText());
+check("request summary: both entries with their system", (await k.locator(".cart-list li").count()) === 2 && (await k.locator(".cart-list li", { hasText: "Dateiserver · " }).count()) === 1);
+check("end date is mandatory because of the limit", (await k.locator("#cart-until").getAttribute("required")) !== null && (await k.locator("#cart-until-hint").innerText()).includes("höchstens 365 Tage"));
+let inside = true;
+for (let i = 0; i < 14; i++) {
+  await k.keyboard.press(i < 11 ? "Tab" : "Shift+Tab");
+  inside = inside && await k.evaluate(() => !!document.activeElement.closest("#cart"));
+}
+check("Tab stays inside the dialog", inside);
+await k.locator("#cart-close").focus();
+await k.keyboard.press("3");
+await k.keyboard.press("Control+k");
+await k.waitForTimeout(200);
+check("no shortcut reaches the page behind", k.url().includes("#katalog") && (await k.locator(".pal").count()) === 0 && (await k.locator("#cart").count()) === 1);
+await k.waitForSelector("#cart-sum-conflicts .tag.ok");
+await k.click("#cart-send");
+check("faults appear at the fields", (await k.locator("#cart-reason-fault").innerText()).includes("Begründung") && (await k.locator("#cart-until-fault").innerText()).includes("Enddatum") && (await focused(k)) === "cart-reason");
+await k.fill("#cart-reason", "Projekt Messe, Klicktest");
+await k.fill("#cart-until", isoIn(400));
+check("a date beyond the limit is named", (await k.locator("#cart-until-fault").innerText()).includes(shownIn(365)) && (await k.locator("#cart-reason-fault").count()) === 0, await k.locator("#cart-until-fault").innerText());
+await k.keyboard.press("Escape");
+await k.waitForTimeout(150);
+check("Esc closes, focus back on the button", (await k.locator("#cart").count()) === 0 && (await focused(k)) === "cart-open");
+check("closing keeps position and open categories", (await heads()).join(" ") === beforeSearch, (await heads()).join(" "));
+for (const [name, close] of [["back button", () => k.click("#cart-back")], ["X", () => k.click("#cart-close")], ["background", () => k.mouse.click(300, 500)]]) {
+  await openCart(k);
+  check(`reopened (${name}): input still there`, (await k.inputValue("#cart-reason")) === "Projekt Messe, Klicktest" && (await k.inputValue("#cart-until")) === isoIn(400));
+  await close();
+  await k.waitForTimeout(150);
+  check(`${name} closes the summary`, (await k.locator("#cart").count()) === 0);
+}
+check("nothing has been submitted so far", batches === 0, String(batches));
+
+// Another person: nothing of the first one may remain.
+const lenaId = await k.evaluate(async (elif) => (await (await fetch("/api/persons")).json()).find((p) => p.id !== elif && p.my_level !== "view" && p.status === "active").id, elifId);
+await k.selectOption("#shop-person", String(lenaId));
+await k.waitForSelector(".cat-row");
+check("another person starts without a selection", await k.locator("#cart-open").isDisabled());
+await k.locator(".shop-pick").first().click();
+await openCart(k);
+check("another person: empty form", (await k.inputValue("#cart-reason")) === "" && (await k.locator(".field-fault").count()) === 0);
+await k.locator(".cart-list .icon-btn").first().click();
+check("last entry removed: explanation and way back", (await k.locator(".cart-none").count()) === 1 && await k.locator("#cart-send").isDisabled() && (await k.locator("#cart-reason").count()) === 0);
+await k.keyboard.press("Escape");
+await k.waitForTimeout(150);
+check("without a selection the focus returns to the search", (await focused(k)) === "shop-search");
+
+// Many entries and long names: header and buttons stay reachable.
+const longTitle = "Gemeinsames Projektlaufwerk Außendienst Süddeutschland und Österreich, Donaudampfschifffahrtsgesellschaft, ändern";
+await k.route(`**/api/shop/${elifId}`, async (route) => {
+  const response = await route.fetch();
+  const page = await response.json();
+  page.items.find((i) => i.title === "Ordner Finanzen, ändern").title = longTitle;
+  await route.fulfill({ response, json: page });
+});
+await k.selectOption("#shop-person", String(elifId));
+await k.waitForSelector(".cat-row");
+await shopView(k, "tabelle");
+const free = k.locator(".shop-pick[aria-pressed=false]");
+const many = Math.min(await free.count(), 25);
+while (await free.count() && Number(await k.locator("#cart-open .shop-n").innerText()) < 25) await free.first().click();
+check("table: every free entry can be selected", many >= 15 && (await k.locator("#cart-open .shop-n").innerText()) === String(many), String(many));
+const size1 = k.viewportSize();
+await k.setViewportSize({ width: 1024, height: 700 });
+await openCart(k);
+const fits = await k.evaluate(() => {
+  const box = (id) => document.getElementById(id).getBoundingClientRect();
+  const body = document.querySelector(".cart-b");
+  return { shown: box("cart-title").top >= 0 && box("cart-send").bottom <= innerHeight && box("cart-send").right <= innerWidth, scrolls: body.scrollHeight > body.clientHeight,
+    wide: body.scrollWidth > body.clientWidth || document.documentElement.scrollWidth > innerWidth };
+});
+check("many entries: title and buttons stay, content scrolls, nothing sticks out", fits.shown && fits.scrolls && !fits.wide, JSON.stringify(fits));
+await k.screenshot({ path: "/out/antragsuebersicht-viele.png" });
+await k.click("#cart-close");
+await shopView(k, "kategorien");
+await entry(k, "folder", longTitle);
+check("1024 px: categories without horizontal scrolling", await k.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+await k.screenshot({ path: "/out/kategorien-1024.png", fullPage: true });
+await k.setViewportSize(size1);
+await k.unroute(`**/api/shop/${elifId}`);
+await k.selectOption("#shop-person", "");
+await k.selectOption("#shop-person", String(elifId));
+await k.waitForSelector(".cat-row");
+
+await shopView(k, "kacheln");
 await k.waitForSelector(".shop-tile");
 check("tiles with status and approval chain", (await k.locator(".shop-tile .tag", { hasText: "vorhanden" }).count()) >= 3 && (await k.locator(".shop-tile .kette.plan").count()) >= 5);
 const crmTile = k.locator(".shop-tile", { hasText: "CRM, Benutzer" });
@@ -1124,27 +1273,63 @@ await k.selectOption("#shop-kind", "folder");
 const folderTiles = await k.locator(".shop-tile").allInnerTexts();
 check("filter type shows only folder rights", folderTiles.length > 0 && folderTiles.every((x) => x.includes("Ordner")), String(folderTiles.length));
 await k.selectOption("#shop-kind", "");
-await k.locator("#shop-state [data-value=free]").click({ timeout: 3000 }).catch(() => {});
-check("segment 'not held yet' hides what the person has", (await k.locator(".shop-tile").count()) > 0 && (await k.locator(".shop-tile.off").count()) === 0);
+await k.selectOption("#shop-state", "free");
+check("status 'not held yet' hides what the person has", (await k.locator(".shop-tile").count()) > 0 && (await k.locator(".shop-tile.off").count()) === 0);
 await k.locator(".shop-tile", { hasText: "Ordner Finanzen, ändern" }).locator(".shop-pick").click();
 await k.locator(".shop-tile", { hasText: "Rolle Messeteam" }).locator(".shop-pick").click();
-check("cart counts along", (await k.locator("#cart h3").innerText()).includes("(2)"));
-check("cart names the person", (await k.locator("#cart .cart-who", { hasText: "Elif Kaya" }).count()) === 1);
-check("tiles in the cart are marked", (await k.locator(".shop-tile.on").count()) === 2);
+check("the request counts along", (await k.locator("#cart-open .shop-n").innerText()) === "2");
+check("selected tiles are marked", (await k.locator(".shop-tile.on").count()) === 2);
 await k.screenshot({ path: "/out/katalog.png", fullPage: true });
+await openCart(k);
 await k.waitForSelector("#cart-sum-conflicts .tag.ok");
 const sum = await k.locator("#cart-sum").innerText();
 check("summary: scope, duration with its right, no conflicts", sum.includes("1 Recht, 1 Rolle") && sum.includes("höchstens 365 Tage")
   && sum.includes("Ordner Finanzen, ändern") && sum.includes("keine Konflikte"), sum);
 check("summary: unknown prices are named", /ohne hinterlegten Preis|kein Preis hinterlegt/.test(sum), sum);
-await k.click(".seg-btn >> text=Tabelle");
-check("table shows what is in the cart", (await k.locator(".shop-table .shop-pick.on").count()) === 2);
+await k.click("#cart-back");
+await shopView(k, "tabelle");
+check("table shows what is selected", (await k.locator(".shop-table .shop-pick.on").count()) === 2);
 await k.screenshot({ path: "/out/katalog-tabelle.png", fullPage: true });
+await openCart(k);
 await k.fill("#cart-reason", "Projekt Messe, Klicktest");
 check("expiry date is mandatory because a right lasts 365 days at most", (await k.locator("#cart-until").getAttribute("required")) !== null);
 await k.fill("#cart-until", new Date(Date.now() + 60 * 86400000).toISOString().slice(0, 10));
+await k.waitForSelector("#cart-send:enabled");
+await k.evaluate(() => { const form = document.getElementById("cart"); form.requestSubmit(); form.requestSubmit(); });
+check("submitted as one request", ...(await expectToast(k, "Antrag gestellt: 2")));
+check("submitted exactly once, even when triggered twice", batches === 1, String(batches));
+check("afterwards on the requests page with an empty selection", k.url().includes("#antraege") && (await k.locator("#cart").count()) === 0);
+
+// Privileged rights: hours instead of a date.
+await go(k, "katalog");
+await k.waitForSelector(".cat-row");
+await k.fill("#shop-search", "Webshop, Administrator");
+await k.locator(".shop-pick").first().click();
+await openCart(k);
+await k.waitForSelector("#cart-send:enabled");
+check("privileged right: hours, no end date", (await k.locator("#cart-hours").count()) === 1 && (await k.locator("#cart-until").count()) === 0);
+const mostHours = Number(await k.locator("#cart-hours").getAttribute("max"));
+await k.fill("#cart-reason", "Wartung, Klicktest");
+await k.fill("#cart-hours", String(mostHours + 1));
 await k.click("#cart-send");
-check("cart submitted as one request", ...(await expectToast(k, "Antrag gestellt: 2")));
+check("privileged right: the real limit applies", (await k.locator("#cart-hours-fault").innerText()).includes(`1 bis ${mostHours}`) && batches === 1, String(mostHours));
+await k.locator(".cart-list .icon-btn").first().click();
+await k.click("#cart-back");
+
+// "Like a colleague": everything missing at once.
+await k.fill("#shop-search", "");
+await openFilters(k);
+const colleagueId = await k.locator("#shop-colleague option").nth(1).getAttribute("value");
+await k.selectOption("#shop-colleague", colleagueId);
+await k.waitForSelector("#shop-add-all");
+const missingRights = await k.evaluate(async ([person, other]) => {
+  const page = await (await fetch(`/api/shop/${person}`)).json();
+  const keys = page.colleagues.find((c) => c.id === Number(other)).keys;
+  return page.items.filter((i) => i.state === "free" && keys.includes(i.key)).length;
+}, [elifId, colleagueId]);
+await k.click("#shop-add-all");
+await k.click("#shop-add-all").catch(() => {});
+check("bulk selection adds everything missing, once", Number(await k.locator("#cart-open .shop-n").innerText()) === missingRights, String(missingRights));
 
 await go(a, "verwaltung-katalog");
 await a.evaluate(async () => {
@@ -1158,18 +1343,22 @@ await a.evaluate(async () => {
 });
 await go(a, "katalog");
 await pick(a, "#shop-person", "Markus Schulz");
-await a.waitForSelector(".shop-tile");
+await a.waitForSelector(".cat-row");
 await a.fill("#shop-search", "Ordner Marketing, lesen");
 await a.locator(".shop-pick").first().click();
+await openCart(a);
 await a.waitForSelector(".conflict");
 check("conflict before submitting, button disabled", await a.locator("#cart-send").isDisabled());
 check("summary: conflict is open", (await a.locator("#cart-sum-conflicts .tag.bad").count()) === 1);
 await a.screenshot({ path: "/out/konflikt.png", fullPage: true });
 await a.check("#cart-accept");
 check("summary: conflict as an exception", (await a.locator("#cart-sum-conflicts .tag.warn").innerText()).includes("Ausnahme"));
+check("conflict accepted as an exception: can be submitted", await a.locator("#cart-send").isEnabled());
+await a.click("#cart-back");
 await a.locator(".shop-pick.on").first().click();
 await failOnce(a, "**/api/shop/check");
 await a.locator(".shop-pick").first().click();
+await openCart(a);
 await a.waitForSelector("#cart-retry");
 check("failed validation blocks submission", await a.locator("#cart-send").isDisabled());
 check("summary: nothing claimed without a check", (await a.locator("#cart-sum .tag.ok").count()) === 0 && !(await a.locator("#cart-sum").innerText()).includes("€"));
@@ -1180,9 +1369,17 @@ await a.locator(".conflict-side", { hasText: "Ordner Marketing, lesen" }).locato
 await a.waitForSelector(".give-up");
 await a.waitForTimeout(800);
 check("conflict resolved: the other right is given up", (await a.locator(".conflict").count()) === 0 && (await a.locator(".give-up", { hasText: "CRM, Benutzer" }).count()) === 1);
+check("what is given up is counted separately", (await a.locator("#cart-open .shop-n").allInnerTexts()).join("|") === "1|1 Abgabe", (await a.locator("#cart-open .shop-n").allInnerTexts()).join("|"));
+await a.locator(".give-up .icon-btn").click();
+await a.waitForSelector(".conflict");
+check("giving up can be undone", (await a.locator(".give-up").count()) === 0);
+await a.locator(".conflict-side", { hasText: "Ordner Marketing, lesen" }).locator(".conflict-keep").click();
+await a.waitForSelector(".give-up");
+await a.waitForSelector("#cart-send:enabled");
 check("summary: giving up saves money", (await a.locator("#cart-sum").innerText()).includes("−25,00 € im Monat"), await a.locator("#cart-sum").innerText());
 await a.screenshot({ path: "/out/warenkorb-summe.png", fullPage: true });
 check("then it can be submitted", await a.locator("#cart-send").isEnabled());
+await a.click("#cart-back");
 
 await go(a, "abgleich");
 await a.locator(".pp-tab", { hasText: "Ordner" }).click();

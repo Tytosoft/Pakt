@@ -74,7 +74,7 @@ Die Typen der Antworten stehen in `crates/model/src/dto.rs`, `browse.rs` und `se
 | `GET /api/requests` | Anträge (`RequestView` mit Freigabekette) |
 | `POST /api/requests` | Antrag stellen (`NewRequest`) |
 | `GET /api/shop/{person_id}` | Seite „Neuer Antrag“ für eine Person: Stand, Freigabekette, wie viele im Team es haben (`ShopPage`) |
-| `POST /api/shop/check` | Konflikte eines Warenkorbs mit der Funktionstrennung (`CartInput` → `CartCheck`) |
+| `POST /api/shop/check` | Konflikte einer Auswahl mit der Funktionstrennung (`CartInput` → `CartCheck`) |
 | `POST /api/requests/batch` | Sammelantrag (`NewBatch`); `give_up` gibt Rechte im selben Antrag ab, `strict` weist offene Konflikte mit 409 ab |
 | `GET /api/sync/folders` | Ordnerbaum, mit `?person=` nur Ordner einer Person (oberste Firma oder Administrator) |
 | `GET /api/sync/folder?path=` | Wer auf einen Ordner zugreift und über welche Gruppen (`FolderDetail`) |

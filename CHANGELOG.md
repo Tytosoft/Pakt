@@ -12,14 +12,16 @@ German: [CHANGELOG.de.md](CHANGELOG.de.md).
 - **Requests**: number, person and area come first, a conflict takes the full width. "Back to the list" restores filters,
   sorting and position, and the review page names who is still missing after your own approval.
 - **Menu**: headings for the groups; "Tasks" is now "My tasks", "Request access" is now "New request".
-- **Cart**: a summary above the button shows scope, cost per month and year, the shortest duration and the state of the
+- **New request**: permissions and roles are grouped into categories that unfold; tiles and table remain under "View".
+  "Go to request" opens the request summary with the form in a side window, and faults appear right at the field.
+- **Request summary**: it shows scope, cost per month and year, the shortest duration and the state of the
   conflict check. Contents of roles count, and rights without a recorded price are named.
 - **Catalogue**: tiles show title, status, risk and price; approval chain, owner and contents unfold under "Details".
 - **Overview**: figures that need action are wider and larger. Arrangements you have customised stay as they are.
 - **Readability**: larger type, higher contrast, visible field borders; status is never shown by colour alone.
 - **Loading errors**: pages that cannot load their data say so and offer "Try again" instead of loading forever.
 - **Fixed**: automatic refreshing no longer extends the session, a failed sign-out is reported and can be repeated, the
-  cart only submits the selection that was checked, and the overview shows loading errors.
+  request only contains the selection that was checked, and the overview shows loading errors.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
 

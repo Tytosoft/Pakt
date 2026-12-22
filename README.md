@@ -42,10 +42,10 @@ you can still show who approved what.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img alt="Requesting access with a cart" src="docs/images/readme/catalogue.png">
-      <h3>Request access like an order</h3>
-      Pick folders, groups, licences or whole roles from a catalogue, put them in a cart and send them off with a
-      reason. Pakt shows up front who has to approve and flags segregation-of-duties conflicts before you submit.
+      <img alt="Requesting access" src="docs/images/readme/catalogue.png">
+      <h3>Request access in one go</h3>
+      Pick folders, groups, licences or whole roles from a catalogue and send them off as one request with
+      a reason. Pakt shows up front who has to approve and flags segregation-of-duties conflicts before you submit.
     </td>
     <td width="50%" valign="top">
       <img alt="Open requests with their approval chain" src="docs/images/readme/requests.png">

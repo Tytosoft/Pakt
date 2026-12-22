@@ -107,6 +107,7 @@ pub fn filter_text(fields: &Fields) -> String {
 #[derive(Clone, Copy)]
 pub struct Views {
     page: &'static str,
+    label: &'static str,
     data: RwSignal<Option<SavedViewsPage>>,
     version: RwSignal<u32>,
     chosen: RwSignal<String>,
@@ -124,6 +125,7 @@ impl Views {
         let defaults: Vec<String> = defaults.unwrap_or_else(|| fields.iter().map(|(_, s)| s.get_untracked()).collect());
         let views = Self {
             page,
+            label: "Ansicht",
             data: RwSignal::new(None),
             version: RwSignal::new(0),
             chosen: RwSignal::new(String::new()),
@@ -142,6 +144,12 @@ impl Views {
             });
         });
         views
+    }
+
+    /// Another name for the select field, where "Ansicht" already means something else.
+    pub fn labelled(mut self, label: &'static str) -> Self {
+        self.label = label;
+        self
     }
 
     fn current(self) -> Option<SavedView> {
@@ -230,7 +238,7 @@ pub fn ViewPicker(views: Views) -> impl IntoView {
         <Show when=any>
             <span class="view-bar">
                 <label class="fbar-view">
-                    <span>{t("Ansicht")}</span>
+                    <span>{t(views.label)}</span>
                     <select id=format!("view-{page}") on:change=move |ev| views.apply(event_target_value(&ev))>
                         <option value="" selected=move || views.chosen.get().is_empty()>{t("Standard")}</option>
                         {move || views.data.get().map(|d| d.views.into_iter().map(|v| {

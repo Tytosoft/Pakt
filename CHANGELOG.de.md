@@ -11,7 +11,9 @@ die Versionen beider Dateien gleich. Unterstützungszeiträume: [docs/de/release
 - **Anträge**: Nummer, Person und Bereich stehen vorn, ein Konflikt über die ganze Breite. „Zurück zur Liste“ stellt
   Filter, Sortierung und Position wieder her, und die Prüfseite nennt, wer nach der eigenen Freigabe noch fehlt.
 - **Menü**: Überschriften für die Gruppen; „Aufgaben“ heißt jetzt „Meine Aufgaben“, „Beantragen“ heißt „Neuer Antrag“.
-- **Warenkorb**: Eine Zusammenfassung über dem Knopf zeigt Umfang, Kosten pro Monat und Jahr, die kürzeste Laufzeit und
+- **Neuer Antrag**: Rechte und Rollen stehen nach Kategorien zum Aufklappen; Kacheln und Tabelle gibt es weiter unter
+  „Ansicht“. „Zum Antrag“ öffnet die Antragsübersicht mit Formular als Seitenfenster, Fehler stehen direkt am Feld.
+- **Antragsübersicht**: Eine Zusammenfassung zeigt Umfang, Kosten pro Monat und Jahr, die kürzeste Laufzeit und
   den Stand der Konfliktprüfung. Inhalte von Rollen zählen mit, Rechte ohne hinterlegten Preis werden genannt.
 - **Katalog**: Kacheln zeigen Titel, Status, Risiko und Preis; Freigabekette, Owner und Inhalt klappen unter „Details“ auf.
 - **Übersicht**: Zahlen, die Handlung verlangen, sind breiter und größer. Selbst angepasste Anordnungen bleiben unverändert.
@@ -19,7 +21,7 @@ die Versionen beider Dateien gleich. Unterstützungszeiträume: [docs/de/release
 - **Ladefehler**: Seiten, die ihre Daten nicht laden können, sagen das und bieten „Erneut versuchen“ an, statt endlos zu
   laden.
 - **Behoben**: Die automatische Aktualisierung verlängert die Sitzung nicht mehr, eine fehlgeschlagene Abmeldung wird
-  gemeldet und lässt sich wiederholen, der Warenkorb schickt nur die geprüfte Auswahl ab, und die Übersicht zeigt
+  gemeldet und lässt sich wiederholen, ein Antrag enthält nur die geprüfte Auswahl ab, und die Übersicht zeigt
   Ladefehler.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)

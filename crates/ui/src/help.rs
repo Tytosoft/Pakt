@@ -26,7 +26,7 @@ pub fn page_help(page: Page) -> Option<&'static str> {
             "Ein Antrag durchläuft eine Freigabekette: Verwalten im Bereich, je nach Recht Vorgesetzte und Owner, bei hohem Risiko eine zweite Person. Über eigene Anträge entscheidet immer jemand anderes."
         }
         Page::Shop => {
-            "Wähle, für wen du etwas beantragst. Du siehst, was die Person hat, was im Team üblich ist und wer freigibt. Im Warenkorb sammelst du Rechte und Rollen; widersprechen sich zwei, wählst du vor dem Absenden, was bleibt."
+            "Wähle, für wen du etwas beantragst. Du siehst, was die Person hat, was im Team üblich ist und wer freigibt. Unter „Zum Antrag“ steht, was du ausgewählt hast; widersprechen sich zwei Rechte, wählst du vor dem Absenden, was bleibt."
         }
         Page::Tasks => {
             "Genehmigte Änderungen werden hier zur IT-Aufgabe: für eine Kontogruppe in Pakt, als Ticket oder automatisch über den Agenten. Ein Recht gilt erst, wenn seine IT-Aufgabe erledigt ist."
@@ -93,8 +93,8 @@ const TERMS: [(&str, &str); 20] = [
         "Der Schritt im Zielsystem (AD, Entra ID, Dateiserver, Exchange), der aus einer genehmigten Änderung folgt. Ein Recht gilt erst als wirksam, wenn die IT-Aufgabe erledigt ist.",
     ),
     (
-        "Warenkorb",
-        "Sammelt unter „Neuer Antrag“ Rechte und Rollen für eine Person; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.",
+        "Antragsübersicht",
+        "Zeigt unter „Neuer Antrag“, welche Rechte und Rollen du für eine Person ausgewählt hast; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.",
     ),
     (
         "Empfehlung",

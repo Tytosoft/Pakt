@@ -44,10 +44,10 @@ sagt. Auch ein Jahr später lässt sich noch zeigen, wer was genehmigt hat.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img alt="Rechte beantragen mit Warenkorb" src="docs/images/readme/catalogue.png">
-      <h3>Rechte bestellen wie im Shop</h3>
-      Ordner, Gruppen, Lizenzen oder ganze Rollen aus dem Katalog in den Warenkorb legen und mit Begründung
-      abschicken. Pakt zeigt vorher, wer genehmigen muss, und meldet Konflikte bei der Funktionstrennung, bevor der
+      <img alt="Rechte beantragen" src="docs/images/readme/catalogue.png">
+      <h3>Rechte in einem Antrag</h3>
+      Ordner, Gruppen, Lizenzen oder ganze Rollen aus dem Katalog auswählen und mit Begründung als einen
+      Antrag abschicken. Pakt zeigt vorher, wer genehmigen muss, und meldet Konflikte bei der Funktionstrennung, bevor der
       Antrag rausgeht.
     </td>
     <td width="50%" valign="top">

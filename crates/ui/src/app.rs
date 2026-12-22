@@ -15,7 +15,7 @@ pub fn App() -> impl IntoView {
     provide_context(st);
     st.boot();
     crate::fold::install();
-    // The cart survives a reload (the tab's sessionStorage).
+    // The selection for a new request survives a reload (the tab's sessionStorage).
     Effect::new(move |_| st.cart.with(crate::shop::keep_cart));
 
     // Keep the address current so that reloads and bookmarks show the same view. Changing the page adds a
@@ -71,13 +71,16 @@ pub fn App() -> impl IntoView {
         let modifier = event.ctrl_key() || event.meta_key();
         if modifier && key.eq_ignore_ascii_case("k") {
             event.prevent_default();
-            st.palette.update(|open| *open = !*open);
+            // Search and help belong to the page behind an open side window.
+            if !drawer_open() {
+                st.palette.update(|open| *open = !*open);
+            }
         } else if key == "Escape" {
             st.palette.set(false);
             st.help.set(false);
             st.notes_open.set(false);
             st.confirm.set(None);
-        } else if key == "?" && !typing() {
+        } else if key == "?" && !typing() && !drawer_open() {
             event.prevent_default();
             st.help.update(|open| *open = !*open);
         } else if !modifier
@@ -87,6 +90,7 @@ pub fn App() -> impl IntoView {
             && st.confirm.with_untracked(|c| c.is_none())
             && st.session_left.get_untracked().is_none()
             && st.reject.get_untracked().is_none()
+            && top_dialog().is_none()
             && let Ok(n) = key.parse::<usize>()
         {
             // 1–9 for the areas, 0 for administration (if available).
@@ -127,6 +131,22 @@ pub fn App() -> impl IntoView {
             <Toast/>
         </div>
     }
+}
+
+/// ID of the topmost open dialog (last in the document); without an ID it is empty.
+pub fn top_dialog() -> Option<String> {
+    use wasm_bindgen::JsCast;
+    let dialogs = web_sys::window()?.document()?.query_selector_all("[aria-modal='true']").ok()?;
+    let last = dialogs.item(dialogs.length().checked_sub(1)?)?;
+    Some(last.dyn_into::<web_sys::Element>().ok()?.id())
+}
+
+/// Is a side window open?
+fn drawer_open() -> bool {
+    web_sys::window()
+        .and_then(|window| window.document())
+        .and_then(|document| document.query_selector(".drawer[aria-modal='true']").ok().flatten())
+        .is_some()
 }
 
 /// Is the focus on a button or link? Then Enter belongs to it, not to a keyboard shortcut.

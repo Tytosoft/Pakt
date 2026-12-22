@@ -124,7 +124,6 @@ Alle Schritte	All steps
 Allen entziehen	Remove from all
 Allen zuordnen	Assign to all
 Alles entschieden.	Everything decided.
-Alles Fehlende in den Warenkorb	Add everything missing to the cart
 alles im Zeitplan	all on schedule
 Alles in Ordnung.	All good.
 Alles zu dieser Person als JSON (Art. 15 DSGVO)	Everything about this person as JSON (Art. 15 GDPR)
@@ -206,7 +205,6 @@ Aufgaben	Tasks
 IT-Aufgaben durchsuchen	Search IT tasks
 Aus	Off
 Aus dem AD übernehmen, importieren oder anlegen	Adopt from AD, import or create
-aus dem Warenkorb	from the cart
 Aus den Kosten im Rechtekatalog: je aktiver Person und Recht einmal gezählt, egal ob direkt oder über eine Rolle.	From the costs in the permission catalogue: counted once per active person and permission, whether direct or via a role.
 Aus der Gruppe entfernen	Remove from group
 Aus der letzten Momentaufnahme des Agenten, zugeordnet über Personalnummer, E-Mail oder von Hand.	From the agent's latest snapshot, matched by employee number, email or manually.
@@ -280,7 +278,6 @@ Beenden	End
 beendet am {}	ended on {}
 Befristet	Time-limited
 Befristet bis	Valid until
-Befristet bis (höchstens {} Tage)	Valid until (at most {} days)
 Befristet bis (leer = unbefristet)	Limited until (empty = unlimited)
 Befristet bis (optional)	Limited until (optional)
 Befristet bis (Pflicht, höchstens {} Tage)	Limited until (required, at most {} days)
@@ -997,13 +994,11 @@ Im neuen Bereich fehlt dir die Stufe „Anfragen“.	You lack the "request" leve
 im Programm gepflegt	maintained in the program
 Im Protokoll suchen	Search the audit log
 Im Team	In the team
-im Warenkorb	in the cart
 im Zielsystem, aber nicht in Pakt	in the target system but not in Pakt
 Import	Import
 Import aus der Personalabteilung	Import from HR
 in Arbeit	in progress
 In den nächsten 30 Tagen läuft nichts ab.	Nothing expires in the next 30 days.
-In den Warenkorb	Add to cart
 In diesen Bereich verschieben darf, wer dort „Verwalten“ hat.	Whoever has "manage" there may move people into this area.
 in Pakt wirksam, fehlt im Zielsystem	effective in Pakt, missing in the target system
 in Pakt wirksam, fehlt in Exchange	effective in Pakt, missing in Exchange
@@ -1095,7 +1090,6 @@ keines bei Administratoren	none for administrators
 Kette	Chain
 Klären	Clarify
 Klären kann, wer hier „Verwalten“ hat.	Whoever has "manage" here can clarify.
-kommt mit einer Rolle aus dem Warenkorb	comes with a role from the cart
 Konten	Accounts
 Konten als Personen ({})	Accounts as people ({})
 Konten beim ersten Mal über die E-Mail-Adresse verknüpfen	Link accounts by email address the first time
@@ -1298,7 +1292,6 @@ Noch keine Rezertifizierung. Mit „Starten“ prüfst du einmalig einen Bereich
 Noch keine Rückfragen.	No questions yet.
 Noch keine Schlüssel. Am besten ein eigenes Konto je System anlegen und dafür unten einen Schlüssel erzeugen.	No keys yet. Best create a separate account per system and generate a key for it below.
 noch keine Sicherung gelaufen	no backup has run yet
-Noch leer. Mit „In den Warenkorb“ sammelst du Rechte und Rollen.	Still empty. Collect permissions and roles with "Add to cart".
 noch nicht angebunden	not connected yet
 noch nicht benutzt	not used yet
 Noch nicht bereit: Mindestens eine Prüfung schlägt fehl.	Not ready yet: at least one check fails.
@@ -1483,7 +1476,6 @@ Recht hinzufügen …	Add permission …
 Recht oder Rolle	Permission or role
 Recht …	Permission …
 Recht, Person oder Gruppe	Permission, person or group
-Recht, Rolle oder Inhalt	Permission, role or content
 Rechte	Permissions
 Rechte ({} gewählt)	Permissions ({} selected)
 Rechte filtern	Filter permissions
@@ -1492,7 +1484,6 @@ Rechte im Katalog	Catalogue permissions
 Rechte mit hohem Risiko	High-risk permissions
 Rechte neu vergeben: Dienst mit PAKT_MIGRATION_URL starten	Grant permissions again: start the service with PAKT_MIGRATION_URL
 Rechte ruhen lassen	Suspend permissions
-Rechte und Rollen für eine Person zusammenstellen und als einen Antrag abschicken. Konflikte mit der Funktionstrennung klärst du vor dem Absenden.	Put together permissions and roles for a person and submit them as one request. You resolve segregation-of-duties conflicts before submitting.
 Rechte unverändert	Permissions unchanged
 Rechte, die in einer Abteilung mindestens 60 % der Personen direkt haben. Als Rolle gepflegt, kommen sie bei neuen Personen automatisch.	Permissions that at least 60 % of a department hold directly. Maintained as a role, new people get them automatically.
 Rechtekatalog	Permission catalogue
@@ -1558,7 +1549,6 @@ Rückgaben	Returns
 Rückkehr	return
 Sa	Sat
 Sammelantrag mit {} Rechten gestellt.	Bulk request with {} permissions submitted.
-Sammelt unter „Neuer Antrag“ Rechte und Rollen für eine Person; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.	Collects permissions and roles for one person under "New request"; it is submitted as one request with several items, optionally giving up others.
 Schließen	Close
 Schlüssel	Key
 Schlüssel anlegen	Create key
@@ -1797,8 +1787,6 @@ Vorschlag in der Rezertifizierung aus der Nutzung im Zielsystem: lange ungenutzt
 Vorschläge	Suggestions
 Vorschläge durchsuchen	Search suggestions
 Wann erinnert, eskaliert und ein Recht als ungenutzt gemeldet wird.	When to remind, escalate and report a permission as unused.
-Warenkorb	Cart
-Warenkorb ({})	Cart ({})
 Warnung	Warning
 Warnungen der Anbindungen; das Protokoll sehen Administratoren und wer „Protokoll lesen“ hat	Connector warnings; the audit log is visible to administrators and whoever has "read audit log"
 Wartet	Waiting
@@ -1856,7 +1844,6 @@ Wo du gerade angemeldet bist. Unbekannte Geräte beenden und das Passwort änder
 Wofür wird das gebraucht?	What is it needed for?
 Worauf hat Zugriff	What can be accessed by
 Wähle zuerst, für wen du etwas beantragst. Du siehst dann, was die Person schon hat und was im Team üblich ist.	First choose who you are requesting for. You then see what the person already has and what is usual in the team.
-Wähle, für wen du etwas beantragst. Du siehst, was die Person hat, was im Team üblich ist und wer freigibt. Im Warenkorb sammelst du Rechte und Rollen; widersprechen sich zwei, wählst du vor dem Absenden, was bleibt.	Choose who you are requesting for. You see what the person has, what is usual in the team and who approves. Collect permissions and roles in the cart; if two conflict, you choose what stays before submitting.
 z. B. 10.0.0.0/8, 192.168.10.0/24	e.g. 10.0.0.0/8, 192.168.10.0/24
 z. B. Elternzeit	e.g. parental leave
 z. B. Kündigung zum Monatsende	e.g. resignation at month end
@@ -1978,7 +1965,6 @@ Zweiter Faktor aktiv	Second factor active
 {} auf iOS	{} on iOS
 {} auffällig	{} conspicuous
 {} Aufgaben sind fehlgeschlagen und brauchen Aufmerksamkeit.	{} tasks have failed and need attention.
-{} aus dem Warenkorb nehmen	Remove {} from the cart
 {} ausgewählt	{} selected
 {} auswählen	Select {}
 {} bei {} markieren	Mark {} for {}
@@ -1998,7 +1984,6 @@ Zweiter Faktor aktiv	Second factor active
 1 Gruppe	1 group
 {} Hand	{} manual
 {} im Team haben es	{} in the team have it
-{} in den Warenkorb	Add {} to the cart
 {} ist ausgetreten.	{} has left.
 {} ist nicht verschlüsselt	{} is not encrypted
 {} Konten, {} Gruppen, {} Mitgliedschaften	{} accounts, {} groups, {} memberships
@@ -2763,4 +2748,40 @@ Danach fehlt noch: {}.	Still needed after that: {}.
 Noch nicht vorhanden	Not held yet
 Im Team üblich	Usual in the team
 Schon vorhanden	Already held
-Wofür wird der Zugriff gebraucht?	What is the access needed for?
+Wähle, für wen du etwas beantragst. Du siehst, was die Person hat, was im Team üblich ist und wer freigibt. Unter „Zum Antrag“ steht, was du ausgewählt hast; widersprechen sich zwei Rechte, wählst du vor dem Absenden, was bleibt.	Choose who the request is for. You can see what the person has, what is usual in the team and who approves. "Go to request" lists what you have selected; if two rights conflict, you choose what stays before submitting.
+Zeigt unter „Neuer Antrag“, welche Rechte und Rollen du für eine Person ausgewählt hast; abgeschickt wird ein Antrag mit mehreren Positionen, auf Wunsch mit Abgaben.	Shows under "New request" which permissions and roles you have selected for a person; it is submitted as one request with several items, optionally giving up others.
+Bitte eine Begründung mit mindestens drei Zeichen angeben.	Please give a reason with at least three characters.
+Bitte ein Enddatum angeben.	Please enter an end date.
+Bitte ein vollständiges Datum angeben.	Please enter a complete date.
+Bitte ein Datum vom {} bis {} wählen.	Please choose a date from {} to {}.
+Bitte ganze Stunden von 1 bis {} angeben.	Please enter whole hours from 1 to {}.
+Ein Antrag enthält höchstens 25 Rechte und Rollen. Stelle für weitere einen zweiten Antrag.	A request holds at most 25 permissions and roles. Submit a second request for more.
+Zum Antrag	Go to request
+Rechte und Rollen	Permissions and roles
+Rechte und Rollen suchen	Search permissions and roles
+1 Treffer	1 match
+Alle fehlenden Berechtigungen hinzufügen	Add all missing permissions
+Enthält	Contains
+Ausgewählt	Selected
+Ausgewählt: {}	Selected: {}
+Hinzufügen: {}	Add: {}
+Aus der Auswahl entfernen	Remove from the selection
+{} aus der Auswahl entfernen	Remove {} from the selection
+{} doch behalten	Keep {} after all
+Nichts ausgewählt. Geh zurück zur Auswahl und füge Rechte oder Rollen hinzu.	Nothing selected. Go back to the selection and add permissions or roles.
+Antragsübersicht	Request summary
+Ausgewählte Berechtigungen	Selected permissions
+Angaben zum Antrag	Request details
+Wofür wird der Zugriff benötigt?	What is the access needed for?
+Privilegierte Rechte gelten nur stundenweise, hier höchstens {} Stunden.	Privileged permissions last only for hours, here at most {}.
+Zurück zur Auswahl	Back to the selection
+Das Recht gilt höchstens {} Tage.	The permission lasts at most {} days.
+„{}“ gilt höchstens {} Tage.	"{}" lasts at most {} days.
+Leer = unbefristet, sonst höchstens zehn Jahre.	Empty = no end date, otherwise at most ten years.
+kommt mit einer ausgewählten Rolle	comes with a selected role
+neu ausgewählt	newly selected
+Kategorien	Categories
+Nach Art gruppiert zum Aufklappen	Grouped by type, to unfold
+Jeder Eintrag als eigenes Feld	Each entry as its own tile
+Alle Einträge untereinander	All entries in one list
+Gespeicherte Ansicht	Saved view

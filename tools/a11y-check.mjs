@@ -92,9 +92,25 @@ for (const scheme of ["dark", "light"]) {
   await page.selectOption("#shop-person", String(persons.find((p) => p.name === "Elif Kaya").id));
   await page.waitForSelector(".shop-pick");
   await page.locator(".shop-pick").first().click();
-  await page.locator(".shop-more summary").first().click();
+  await page.locator(".cat-more").first().click();
   await page.waitForTimeout(400);
-  await audit(page, `${scheme} cart`);
+  await audit(page, `${scheme} new request, categories`);
+  await page.click("#cart-open");
+  await page.waitForSelector("#cart-send:enabled");
+  await page.waitForTimeout(300);
+  await audit(page, `${scheme} request summary`);
+  await page.click("#cart-send");
+  await page.waitForSelector(".field-fault");
+  await audit(page, `${scheme} request summary with faults`);
+  await page.click("#cart-back");
+  for (const view of ["kacheln", "tabelle"]) {
+    await page.click("#shop-view");
+    if (view === "kacheln") await audit(page, `${scheme} view menu`);
+    await page.click(`.shop-view[data-value=${view}]`);
+    if (view === "kacheln") await page.locator(".shop-more summary").first().click();
+    await page.waitForTimeout(300);
+    await audit(page, `${scheme} new request, ${view}`);
+  }
   await page.goto(`${BASE}/#abgleich`);
   await page.reload();
   await page.waitForTimeout(900);
