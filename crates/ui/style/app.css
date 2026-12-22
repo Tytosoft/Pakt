@@ -402,6 +402,7 @@ button.pg-row:hover { background: var(--hover); }
 .adm-name b { display: block; }
 .adm-name small { color: var(--muted); }
 .adm-tags { display: flex; flex-wrap: wrap; gap: 0.25rem; margin-top: 0.25rem; }
+.adm-tags .kind-tag { margin-left: 0; }
 .btn.danger:hover { border-color: var(--bad); background: var(--bad-bg); }
 .group-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1rem; }
 .group-head { display: flex; justify-content: space-between; gap: 0.625rem; }
@@ -429,7 +430,7 @@ button.pg-row:hover { background: var(--hover); }
 .grant-form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.625rem; background: var(--surface-2); border-radius: var(--radius-sm); }
 .grant-form select { width: auto; min-width: 12.5rem; min-height: 2rem; padding: 0.25rem 0.5rem; }
 .hist.audit li { grid-template-columns: 10.625rem minmax(0, 1fr); }
-.audit small { display: block; color: var(--muted); }
+.audit small { display: block; color: var(--muted); overflow-wrap: anywhere; }
 
 .toast.err .ico { color: var(--bad); }
 
@@ -460,17 +461,17 @@ button.chip:hover { border-color: var(--accent); }
 .list-row.off { opacity: .6; }
 .list-row > span:last-child { justify-self: end; }
 .list-row > .tag, .list-row > button.btn { justify-self: start; }
+.list-row > span > .tag { white-space: normal; }
 .list-row > span:last-child.tag, .list-row > button.btn:last-child { justify-self: end; }
 /* All rows of a list share the same columns (subgrid): the button column is as wide as the
-   widest row, people, findings and buttons line up neatly. Rows with their own grid
-   (rights catalogue, comparison) keep it. */
+   widest row, people, findings and buttons line up neatly. */
 .list > * { grid-column: 1 / -1; }
-.list > .list-row:not(.cat-row) { grid-template-columns: subgrid; column-gap: 0.875rem; }
+.list > .list-row { grid-template-columns: subgrid; column-gap: 0.875rem; }
 .list.compare > .list-row { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) 7.5rem; }
 .list-row .btns { justify-content: flex-end; }
 .list-row > span > .mono:only-child, .list-row > span.mono { font-size: 0.875rem; }
 @media (max-width: 1100px) {
-  .list > .list-row:not(.cat-row), .list.compare > .list-row { grid-template-columns: 1fr 1fr; }
+  .list > .list-row, .list.compare > .list-row { grid-template-columns: 1fr 1fr; }
 }
 
 /* System tiles in the reconciliation: same height, title on one line at the top, status at the bottom. */
@@ -525,8 +526,31 @@ progress.bar::-webkit-progress-bar { background: var(--line); }
 progress.bar::-webkit-progress-value { background: var(--accent); }
 progress.bar::-moz-progress-bar { background: var(--accent); }
 
-.cat-row { grid-template-columns: minmax(0, 1.8fr) 9.375rem 5.625rem minmax(0, 1fr) auto; }
-.cat-row > .cat-edit { grid-column: 1 / -1; }
+/* Rights catalogue of the administration (its rows are .right-row; .cat-row belongs to the new request). All rows
+   share the columns with the head. What counts is the room beside the navigation of the administration, not the window. */
+.adm-box { container: adm-box / inline-size; min-width: 0; }
+.adm-table.right-table { grid-template-columns: minmax(0, 1.8fr) max-content max-content minmax(0, 0.8fr) max-content; }
+.adm-table.acc-table { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr) max-content; }
+:is(.right-table, .acc-table) > .adm-row { grid-column: 1 / -1; grid-template-columns: subgrid; }
+.right-row > .cat-edit { grid-column: 1 / -1; min-width: 0; }
+.adm-head > :last-child:not(:only-child), .adm-row > .btns { justify-self: end; justify-content: flex-end; }
+.adm-row > .btns { flex-wrap: nowrap; }
+.acc-rights { display: grid; gap: 0.375rem; justify-items: start; min-width: 0; }
+.acc-rights small { font-size: 0.8125rem; }
+.acc-rights .chip.scope { max-width: 100%; }
+/* Label of a cell, only where the head is missing. */
+.app .cell-l { display: none; }
+@container adm-box (max-width: 42rem) {
+  .right-table > .adm-head { display: none; }
+  .adm-table.right-table { grid-template-columns: max-content max-content minmax(0, 1fr) max-content; }
+  .right-row > .adm-name { grid-column: 1 / -1; }
+  .app .right-row .cell-l { display: block; }
+}
+@container adm-box (max-width: 38rem) {
+  .adm-table.acc-table { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acc-table > .adm-head > :last-child { display: none; }
+  .acc-row > .btns { grid-column: 1 / -1; }
+}
 .panel-form .banner .check { margin-top: 0.5rem; color: var(--ink); }
 
 @media (max-width: 1100px) {
@@ -535,7 +559,6 @@ progress.bar::-moz-progress-bar { background: var(--accent); }
   .list-row { grid-template-columns: 1fr 1fr; }
   .list-row > span:last-child { justify-self: start; }
   .sys-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cat-row { grid-template-columns: 1fr 1fr; }
 }
 
 /* ------------------------------------------------------------------ Extension: approvals, queries, bell */
@@ -579,10 +602,34 @@ progress.bar::-moz-progress-bar { background: var(--accent); }
 .codes-box > div { display: grid; gap: 0.5rem; justify-items: start; }
 .token { padding: 0.5rem 0.625rem; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--radius-sm); color: var(--ink); word-break: break-all; user-select: all; }
 .chip.duty { border-style: dashed; }
-.list-row.task > span:nth-child(3) { display: grid; gap: 2px; justify-items: start; }
+/* IT tasks: named columns, the person stands above the list. */
+.task-box { container: task-box / inline-size; min-width: 0; }
+.list.tasks { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr) minmax(0, 1fr) max-content; }
+.list.tasks > .list-row, .task-head { grid-template-columns: subgrid; }
+.task-head { display: grid; column-gap: 0.875rem; padding: 0.5rem 0.875rem; background: var(--bar); color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+.task-head > :last-child { justify-self: end; }
+.task-head + .list-row { border-top: 1px solid var(--line); }
+.list-row.task > span { min-width: 0; overflow-wrap: anywhere; }
+.task-state { display: grid; gap: 2px; justify-items: start; }
+.list-row.task > .btns { justify-self: end; }
+@container task-box (max-width: 52rem) {
+  .task-head { display: none; }
+  .list.tasks { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .list.tasks > .list-row:first-of-type { border-top: 0; }
+  .app .task-login .cell-l { display: block; }
+  .task-login { order: 1; }
+  .list-row.task > :last-child { order: 2; }
+}
+/* Deviations: the finding is a sentence and may use several lines; the menu has its own column. */
+.list.drifts { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.8fr) minmax(0, 1.7fr) max-content; }
+.list.drifts > .list-row > span { min-width: 0; overflow-wrap: anywhere; }
+.drift-what > .tag { align-items: flex-start; }
+.drift-what > .tag::before { margin-top: 0.1875rem; }
+.drifts > .list-row > :last-child { justify-self: end; }
 .list-row > span > small { display: block; }
 .warn-text { color: var(--warn); }
 .list-row select { width: auto; min-width: 12.5rem; max-width: 100%; min-height: 2rem; padding: 0.25rem 0.5rem; }
+.list-row > span > select { width: 100%; min-width: 0; }
 
 /* Action menu: one equally wide button per row, the steps unfold below it. */
 .amenu { position: relative; display: inline-flex; }
@@ -637,7 +684,7 @@ progress.bar::-moz-progress-bar { background: var(--accent); }
 /* Single select with a label in front (catalogue 'For whom', adoption) */
 .flt-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
 .flt { display: inline-flex; align-items: stretch; }
-.flt > span { display: inline-flex; align-items: center; padding: 0 0.5625rem; border: 1px solid var(--line-2); border-right: 0; background: var(--surface-2); color: var(--ink-2); font-size: 0.8125rem; }
+.flt > :is(span, label) { display: inline-flex; align-items: center; padding: 0 0.5625rem; border: 1px solid var(--line-2); border-right: 0; background: var(--surface-2); color: var(--ink-2); font-size: 0.8125rem; }
 .flt select { height: 2.125rem; padding: 0 1.625rem 0 0.5625rem; border: 1px solid var(--field-line); background: var(--surface); color: var(--ink); font: inherit; font-size: 0.875rem; }
 .flt-count { margin-left: auto; color: var(--muted); font-size: 0.8125rem; }
 
@@ -758,11 +805,29 @@ input[type=file]::file-selector-button:hover { border-color: var(--line-3, var(-
 .inline-select { max-width: 100%; min-height: 1.875rem; padding: 2px 0.5rem; border: 1px solid var(--field-line); background: var(--surface); color: var(--ink); font: inherit; }
 
 /* ------------------------------------------------------------------ New request: categories, tiles, table */
-.shop-page { padding: 0.875rem 0.625rem 0; }
-.shop-page .pg-head { align-items: center; }
-.shop-for { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-.shop-person > span { padding: 0 0.625rem; font-size: 0.8125rem; }
-.shop-person select { width: 14.375rem; height: 2.5rem; padding-left: 0.8125rem; font-weight: 500; }
+/* Title, person and "Zum Antrag" stay in view below the bar at the top. The head covers the full width, so that
+   nothing shows beside it, and whatever gets the focus stops below it (scroll-padding). */
+.shop-page > .pg-head { position: sticky; top: 3rem; z-index: 15; align-items: center; flex-wrap: nowrap; margin: -1rem -1.5rem 0; padding: 0.625rem 1.5rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+.shop-page > .pg-head h1 { font-size: 1.5rem; white-space: nowrap; }
+html:has(.shop-page) { scroll-padding-top: 7.5rem; }
+.shop-for { display: flex; align-items: center; justify-content: flex-end; gap: 1.25rem; min-width: 0; }
+.shop-person { min-width: 0; flex: 0 1 auto; }
+.shop-person > label { flex: none; padding: 0 0.625rem; font-size: 0.8125rem; }
+.shop-person .picker { width: 19rem; min-width: 9rem; }
+.shop-person input { height: 2.5rem; }
+.shop-for > .btn { flex: none; }
+/* Choosing a person by typing (picker.rs). */
+.picker { position: relative; }
+.picker input { width: 100%; padding: 0 2.25rem 0 0.8125rem; border: 1px solid var(--field-line); background: var(--surface); color: var(--ink); font-weight: 500; text-overflow: ellipsis; }
+.picker > .ico { position: absolute; right: 0.75rem; top: 50%; width: 1rem; height: 1rem; transform: translateY(-50%); pointer-events: none; }
+.picker-list { position: absolute; top: calc(100% + 0.25rem); right: 0; z-index: 40; width: max(100%, 22rem); max-height: min(24rem, 60vh); overflow-y: auto; padding: 0.25rem; border: 1px solid var(--line-2); background: var(--surface); box-shadow: var(--shadow-lg); }
+.picker-item { display: grid; gap: 1px; padding: 0.4375rem 0.625rem; cursor: pointer; }
+.picker-item b { font-size: 0.875rem; font-weight: 600; }
+.picker-item small, .picker-note { font-size: 0.8125rem; color: var(--muted); }
+.picker-item[aria-selected="true"] { box-shadow: inset 0.1875rem 0 0 var(--accent); }
+.picker-item:hover { background: var(--hover); }
+.picker-item.on { background: var(--accent-soft); outline: 1px solid var(--accent); outline-offset: -1px; }
+.picker-note { padding: 0.5rem 0.625rem; }
 .shop-for .btn { height: 2.5rem; padding: 0 0.9375rem; font-weight: 600; }
 .shop-for .btn:disabled { cursor: default; }
 .shop-n { min-width: 1.125rem; padding: 0 0.3125rem; background: color-mix(in srgb, var(--accent-ink) 20%, transparent); font-variant-numeric: tabular-nums; text-align: center; }
@@ -812,6 +877,10 @@ input[type=file]::file-selector-button:hover { border-color: var(--line-3, var(-
 .cat-row > .shop-cost { padding-right: 1.5rem; color: var(--ink-2); font-weight: 500; text-align: right; white-space: nowrap; }
 .cat-row > .tag { justify-self: end; }
 .cat-pick { display: grid; justify-items: end; max-width: 20rem; padding-left: 4.125rem; box-sizing: content-box; }
+@media (max-width: 1280px) {
+  .cat-row { padding-left: 1.25rem; padding-right: 1rem; }
+  .cat-pick { max-width: 11rem; padding-left: 0.875rem; }
+}
 .cat-pick .shop-pick { width: 8.75rem; font-weight: 600; }
 .cat-pick .tag { white-space: normal; }
 .cat-info { grid-column: 1 / -1; display: grid; gap: 0.625rem; max-width: 60rem; padding: 0.625rem 0 0.75rem 2.5rem; color: var(--ink-2); font-size: 0.875rem; }
@@ -941,8 +1010,17 @@ progress.bar.wide { max-width: 26.25rem; }
 .setup-progress progress.bar::-moz-progress-bar { background: var(--ink-2); }
 .setup-percent { display: grid; gap: 0.5rem; }
 .setup-progress ul { display: flex; flex-wrap: wrap; gap: 0.375rem 1.625rem; margin: 0; padding: 0; list-style: none; }
-.setup-progress li { display: grid; }
+.setup-progress li { display: grid; justify-items: start; align-content: start; }
 .setup-progress small { font-size: 0.8125rem; }
+/* After the first setup: one line; what protects the installation keeps its warning colour and its name. */
+.setup-progress.slim { grid-template-columns: max-content minmax(0, 1fr) auto; gap: 0.625rem 1.125rem; padding: 0.4375rem 0.875rem; }
+.slim .setup-percent { display: flex; align-items: center; gap: 0.75rem; }
+.slim .setup-percent progress.bar { width: 7.5rem; }
+.setup-urgent { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.setup-sec:hover { text-decoration: underline; }
+.setup-progress.slim ul:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); grid-column: 1 / -1; order: 1; padding: 0.625rem 0 0.375rem; border-top: 1px solid var(--line); }
+.setup-progress ul[hidden] { display: none; }
+#setup-more .ico { width: 0.875rem; height: 0.875rem; }
 .settings .card-box { height: 100%; }
 .check-group { grid-column: 1 / -1; margin: 0; padding: 0.625rem 0.875rem 0.25rem; border-top: 1px solid var(--line); font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
 .pick-table { display: grid; max-height: 26.25rem; overflow: auto; border: 1px solid var(--line); }
@@ -954,12 +1032,10 @@ progress.bar.wide { max-width: 26.25rem; }
 .pick-edit select { min-height: 1.875rem; padding: 2px 0.5rem; border: 1px solid var(--field-line); background: var(--surface); color: var(--ink); font: inherit; }
 .adopt-foot { position: sticky; bottom: 0; display: grid; gap: 0.5rem; padding: 0.75rem 0; background: var(--bg); border-top: 1px solid var(--line); }
 @media (max-width: 1100px) {
-  .setup-progress { grid-template-columns: minmax(0, 1fr); }
+  .setup-progress:not(.slim) { grid-template-columns: minmax(0, 1fr); }
+  .slim .setup-percent progress.bar { display: none; }
   .pick-row { grid-template-columns: minmax(0, 1fr); }
 }
-
-/* Placeholder for menu items without a shortcut: never shown. */
-.rg-nav-item kbd.nokey { visibility: hidden; }
 
 /* Notice on small devices (see body above). */
 .small-screen { display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem 0.875rem; background: var(--warn-bg); color: var(--ink); border-bottom: 1px solid var(--warn-line); font-size: 0.875rem; }
@@ -977,20 +1053,29 @@ progress.bar.wide { max-width: 26.25rem; }
 .rg-top { grid-column: 1 / -1; position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 0.75rem; height: 3rem; padding: 0 0.75rem; border-bottom: 1px solid var(--line); background: var(--bar); }
 .rg-brand { display: flex; align-items: center; gap: 0.5625rem; padding: 0.25rem 0.375rem; font-size: 1rem; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); }
 .rg-brand svg { width: 1.375rem; height: 1.375rem; }
-.rg-crumbs { display: flex; align-items: center; gap: 0.5rem; min-width: 0; color: var(--muted); font-size: 0.875rem; white-space: nowrap; overflow: hidden; }
-.rg-crumbs b { color: var(--ink); font-weight: 550; }
+/* With little space first the search gets shorter, then names end in "…", and the title goes that stands in the page anyway. */
+.rg-crumbs { display: flex; align-items: center; gap: 0.5rem; min-width: 0; color: var(--muted); font-size: 0.875rem; white-space: nowrap; }
+.rg-crumbs b { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ink); font-weight: 550; }
+.rg-crumbs .linkbtn { flex: none; }
 .rg-sep { color: var(--line-3); }
-.rg-cmd { min-width: 0; display: flex; align-items: center; gap: 0.625rem; flex: 0 1 25rem; height: 2rem; margin: 0 auto; padding: 0 0.5rem 0 0.625rem; border: 1px solid var(--line-2); background: var(--surface); color: var(--muted); }
+.rg-cmd { display: flex; align-items: center; gap: 0.625rem; flex: 0 1000 25rem; min-width: 11rem; height: 2rem; margin: 0 auto; padding: 0 0.5rem 0 0.625rem; border: 1px solid var(--line-2); background: var(--surface); color: var(--muted); }
 .rg-cmd span { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rg-cmd:hover { border-color: var(--line-3); color: var(--ink-2); }
-.rg-top-r { display: flex; align-items: center; gap: 2px; }
+.rg-cmd-s { display: none; }
+@media (max-width: 1240px) {
+  .rg-crumbs:not(.sub) { display: none; }
+  .rg-cmd-l { display: none; }
+  .rg-cmd-s { display: block; }
+}
+.rg-top-r { display: flex; align-items: center; gap: 2px; flex: none; }
 .rg-icon-btn { position: relative; width: 2rem; height: 2rem; display: grid; place-items: center; flex: none; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); }
 .rg-icon-btn:hover { border-color: var(--line-3); color: var(--ink); }
 .rg-icon-btn .ico { width: 1rem; height: 1rem; }
 .rg-me-btn { display: flex; align-items: center; gap: 0.5rem; height: 2rem; padding: 0 0.5rem 0 2px; border: 1px solid transparent; text-align: left; }
 .rg-me-btn:hover { border-color: var(--line-2); background: var(--surface); }
 .rg-me-btn .av { width: 1.625rem; height: 1.625rem; font-size: 0.8125rem; }
-.rg-me-t { display: grid; font-size: 0.8125rem; font-weight: 550; line-height: 1.2; }
+.rg-me-t { display: grid; max-width: 12rem; font-size: 0.8125rem; font-weight: 550; line-height: 1.2; }
+.rg-me-t > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rg-me-t small { font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
 .rg-lamp { width: 0.5rem; height: 0.5rem; flex: none; background: var(--ok); }
 .rg-lamp.off { background: var(--warn); }
@@ -1005,10 +1090,6 @@ progress.bar.wide { max-width: 26.25rem; }
 .rg-nav-item em { grid-column: 3; grid-row: 1; padding: 0 0.375rem; background: var(--accent-soft); color: var(--accent-text); font-family: var(--mono); font-size: 0.8125rem; font-style: normal; }
 .rg-nav-h { margin: 0; padding: 0.125rem 0.5625rem 0.25rem; color: var(--muted); font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
 .rg-nav-l { white-space: nowrap; }
-/* Only a counter opens a third column; the shortcut takes no room of its own: on hover it shows in place of the counter. */
-.rg-nav-item kbd { position: absolute; top: 50%; right: 0.5625rem; transform: translateY(-50%); opacity: 0; transition: opacity .15s; }
-.rg-nav-item:hover kbd, .rg-nav-item:focus-visible kbd { opacity: 1; }
-.rg-nav-item:is(:hover, :focus-visible):has(kbd:not(.nokey)) em { visibility: hidden; }
 .rg-side-foot { display: flex; align-items: center; gap: 0.625rem; margin-top: auto; padding: 0.625rem 0.5rem; border-top: 1px solid var(--line); font-size: 0.8125rem; }
 .rg-side-t { display: grid; }
 /* Version at the bottom of the navigation; administrators also see an available update here. */
@@ -1026,7 +1107,7 @@ progress.bar.wide { max-width: 26.25rem; }
 .nav-shut .rg-nav-item { grid-template-columns: 1.125rem; justify-content: center; padding: 0.5625rem 0; }
 /* Collapsed: only the divider remains of a heading. */
 .nav-shut .rg-nav-h { height: 0; padding: 0; font-size: 0; }
-.nav-shut .rg-nav-l, .nav-shut .rg-nav-item kbd, .nav-shut .rg-side-t { display: none; }
+.nav-shut .rg-nav-l, .nav-shut .rg-side-t { display: none; }
 .nav-shut .rg-nav-item em { grid-column: auto; grid-row: auto; position: absolute; top: 2px; right: 0.25rem; padding: 0 0.25rem; font-size: 0.625rem; }
 .nav-shut .rg-side-foot { justify-content: center; padding: 0.625rem 0; }
 .nav-shut .rg-ver { justify-content: center; padding: 0.375rem 0 0.625rem; }
@@ -1403,7 +1484,6 @@ button.dr-who:hover b { color: var(--accent-text); }
 .adm-filter select { min-height: 2rem; padding: 0.25rem 0.5rem; }
 .adm-filter > :last-child { margin-left: auto; }
 .adm-filter > .fbar { flex: 1; margin-left: 0; }
-.adm-row.acc-row { grid-template-columns: minmax(0, 1.3fr) 9.375rem minmax(0, 0.8fr) minmax(0, 1.5fr) auto; }
 .group-head .btns { display: flex; gap: 0.375rem; align-items: flex-start; }
 .adm-table.flat { border: 0; border-top: 1px solid var(--line); }
 .sys-mark { width: 1.5rem; height: 1.5rem; display: grid; place-items: center; flex: none; font-size: 0.8125rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--line-3); color: var(--ink-2); }
@@ -1413,7 +1493,6 @@ button.dr-who:hover b { color: var(--accent-text); }
   .adm-nav { position: static; grid-template-columns: repeat(auto-fill, minmax(9.375rem, 1fr)); }
   .adm-nav-g { grid-column: 1 / -1; }
   .fkpis { margin-left: 0; }
-  .adm-row.acc-row { grid-template-columns: 1fr; }
   .lv-row { grid-template-columns: 1fr; }
   .lv-legend { grid-template-columns: 1fr; }
 }
@@ -1667,7 +1746,7 @@ button.dr-who:hover b { color: var(--accent-text); }
 /* Entries per person (My tasks, IT tasks): collapsible blocks with header. */
 .pgrps { display: grid; }
 .pgrp { background: var(--surface); border: 1px solid var(--line); }
-.pgrp + .pgrp { border-top: 0; }
+.pgrp-item + .pgrp-item > .pgrp { border-top: 0; }
 .pgrp-h { display: flex; align-items: center; gap: 0.875rem; padding: 0.625rem 0.875rem; cursor: pointer; list-style: none; user-select: none; }
 .pgrp-h::-webkit-details-marker { display: none; }
 .pgrp-h::before { content: ""; width: 0.4375rem; height: 0.4375rem; flex-shrink: 0; border-right: 0.09375rem solid var(--muted); border-bottom: 0.09375rem solid var(--muted); transform: rotate(-45deg); transition: transform .12s; }
@@ -1676,9 +1755,13 @@ button.dr-who:hover b { color: var(--accent-text); }
 .pgrp-h:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pgrp-who { display: flex; align-items: baseline; gap: 0.625rem; min-width: 0; }
 .pgrp-who b { font-weight: 600; }
+/* The link to the person stands on the right in the head, but beside the summary, not in it. */
+.pgrp-item { position: relative; }
+.pgrp-item.linked > .pgrp > .pgrp-h { padding-right: 6.75rem; }
+.pgrp-person { position: absolute; top: 0.5rem; right: 0.875rem; z-index: 1; min-height: 1.75rem; color: var(--accent-text); font-size: 0.875rem; }
 .pgrp-who small { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pgrp-facts { display: flex; align-items: center; gap: 0.625rem; margin-left: auto; font-size: 0.8125rem; white-space: nowrap; }
-.pgrp > .list, .pgrp > .req-table { border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+.pgrp > .list, .pgrp > .task-box > .list, .pgrp > .req-table { border: 0; border-top: 1px solid var(--line); border-radius: 0; }
 @media (prefers-reduced-motion: reduce) { .pgrp-h::before, .kind-h::after { transition: none; } }
 @media (max-width: 640px) { .pgrp-h { flex-wrap: wrap; } .pgrp-facts { margin-left: 1.3125rem; } }
 

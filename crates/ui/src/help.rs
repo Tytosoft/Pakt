@@ -153,6 +153,7 @@ pub fn Glossary() -> impl IntoView {
                         <dt><kbd>"1"</kbd>" – "<kbd>"9"</kbd></dt><dd>{t("Zwischen den Bereichen wechseln")}</dd>
                         <dt><kbd>"0"</kbd></dt><dd>{t("Verwaltung öffnen")}</dd>
                         <dt><kbd>"?"</kbd></dt><dd>{t("Diese Hilfe öffnen")}</dd>
+                        <dt><kbd>"↑"</kbd><kbd>"↓"</kbd></dt><dd>{t("In Menüs und Listen wählen")}</dd>
                         <dt><kbd>"Esc"</kbd></dt><dd>{t("Dialog schließen")}</dd>
                     </dl>
                     <h4>{t("Auf der Übersicht")}</h4>

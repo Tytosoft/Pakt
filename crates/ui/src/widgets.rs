@@ -4,6 +4,7 @@ use leptos::prelude::*;
 use wasm_bindgen::JsCast;
 
 use crate::i18n::t;
+use crate::state::{AppState, Page};
 use model::dto::Tone;
 
 /// Line drawings in a 24 grid, without an external icon library.
@@ -121,6 +122,63 @@ impl MenuItem {
     }
 }
 
+/// Keyboard of every menu (WAI-ARIA "Menu Button"), for the element around button and list: arrow keys, Home and End
+/// move through the entries, Esc closes and returns to the button, Tab closes and goes on from there.
+pub fn menu_keys(ev: &web_sys::KeyboardEvent, open: RwSignal<bool>) {
+    let Some(menu) = ev.current_target().and_then(|el| el.dyn_into::<web_sys::Element>().ok()) else { return };
+    let button = menu.query_selector("[aria-haspopup=menu]").ok().flatten();
+    let button = button.and_then(|el| el.dyn_into::<web_sys::HtmlElement>().ok());
+    let key = ev.key();
+    match key.as_str() {
+        "ArrowDown" | "ArrowUp" => {
+            ev.prevent_default();
+            if open.get_untracked() {
+                move_in_menu(&menu, &key);
+            } else {
+                open.set(true);
+                request_animation_frame(move || move_in_menu(&menu, &key));
+            }
+        }
+        "Home" | "End" if open.get_untracked() => {
+            ev.prevent_default();
+            move_in_menu(&menu, &key);
+        }
+        "Escape" | "Tab" if open.get_untracked() => {
+            open.set(false);
+            if let Some(button) = button {
+                let _ = button.focus();
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Click on the button of a menu. Opened by keyboard (a click without a mouse has no count), the first entry gets
+/// the focus.
+pub fn menu_click(ev: &web_sys::MouseEvent, open: RwSignal<bool>) {
+    let shown = !open.get_untracked();
+    open.set(shown);
+    let menu = ev
+        .current_target()
+        .and_then(|el| el.dyn_into::<web_sys::Element>().ok())
+        .and_then(|el| el.parent_element())
+        .filter(|_| shown && ev.detail() == 0);
+    if let Some(menu) = menu {
+        request_animation_frame(move || move_in_menu(&menu, "Home"));
+    }
+}
+
+fn move_in_menu(menu: &web_sys::Element, key: &str) {
+    let Ok(nodes) = menu.query_selector_all("[role=menu] [role^=menuitem]:not(:disabled)") else { return };
+    let items: Vec<web_sys::HtmlElement> =
+        (0..nodes.length()).filter_map(|i| nodes.item(i)).filter_map(|n| n.dyn_into().ok()).collect();
+    let active = web_sys::window().and_then(|w| w.document()).and_then(|d| d.active_element());
+    let at = items.iter().position(|item| active.as_ref() == Some(item.as_ref()));
+    if let Some(next) = crate::picker::step(at, key, items.len()) {
+        let _ = items[next].focus();
+    }
+}
+
 /// One 'Action' button per row instead of several buttons: expands the possible steps. Each step
 /// is a click of its own (a select field would trigger on selecting). Esc or a click
 /// outside closes it; items that remove something are set apart at the end.
@@ -132,9 +190,9 @@ pub fn ActionMenu(items: Vec<MenuItem>, #[prop(optional)] label: &'static str) -
     items.sort_by_key(|item| item.danger);
     let items = StoredValue::new(items);
     view! {
-        <div class="amenu" on:keydown=move |ev| if ev.key() == "Escape" { open.set(false); }>
+        <div class="amenu" on:keydown=move |ev| menu_keys(&ev, open)>
             <button class="btn sm amenu-btn" aria-haspopup="menu" aria-expanded=move || open.get().to_string()
-                on:click=move |_| open.update(|o| *o = !*o)>
+                on:click=move |ev| menu_click(&ev, open)>
                 {label}<Icon name="down"/>
             </button>
             <Show when=move || open.get()>
@@ -179,15 +237,16 @@ pub type PersonKey = (Option<i64>, String, String);
 /// Entries per person as collapsible blocks (approvals, IT tasks, checklists): header with name,
 /// area and a summary, below it the rows. Order as of first appearance; with only
 /// one person the block is open. `key` supplies person number (if visible), name and extra.
-/// `opened` belongs to the page: after an action it reloads, the expanded blocks stay open.
+/// A link beside the head leads to the person, if the account may see them; it is not part of the head, because a control
+/// inside a control is out of reach for screen readers. Which blocks are open is kept in the state: they stay open
+/// after an action, and after a look at a request or a person one returns to the same block.
 pub fn person_groups<T>(
-    opened: RwSignal<Vec<String>>,
+    st: AppState,
     section: &'static str,
     items: Vec<T>,
     key: impl Fn(&T) -> PersonKey,
     summary: impl Fn(&[T]) -> AnyView,
-    row: impl Fn(T) -> AnyView,
-    list_class: &'static str,
+    body: impl Fn(Vec<T>) -> AnyView,
 ) -> AnyView {
     let mut groups: Vec<(PersonKey, Vec<T>)> = Vec::new();
     for item in items {
@@ -197,6 +256,7 @@ pub fn person_groups<T>(
             None => groups.push((k, vec![item])),
         }
     }
+    let opened = st.opened;
     let single = groups.len() == 1;
     let blocks = groups
         .into_iter()
@@ -204,8 +264,15 @@ pub fn person_groups<T>(
             let open_key = format!("{section}|{}|{name}", id.unwrap_or_default());
             let toggle_key = open_key.clone();
             let name = if name.trim().is_empty() { t("Ohne Person").to_string() } else { name };
+            let link = id.filter(|id| crate::connect::sees_person(st, *id)).map(|id| {
+                let label = tf!("Zur Person {}", name);
+                view! { <button class="linkbtn pgrp-person" aria-label=label on:click=move |_| st.go(Page::Person(id))>{t("Zur Person")}</button> }
+            });
             let facts = summary(&list);
+            let item_class = if link.is_some() { "pgrp-item linked" } else { "pgrp-item" };
             view! {
+                <div class=item_class>
+                {link}
                 <details class="pgrp" data-person=id.map(|i| i.to_string()).unwrap_or_default()
                     prop:open=move || single || opened.with(|o| o.contains(&open_key))
                     on:toggle=move |ev| {
@@ -221,8 +288,9 @@ pub fn person_groups<T>(
                         <span class="pgrp-who"><b>{name}</b>{(!info.is_empty()).then(|| view! { <small class="muted">{info}</small> })}</span>
                         <span class="pgrp-facts">{facts}</span>
                     </summary>
-                    <div class=list_class>{list.into_iter().map(&row).collect_view()}</div>
+                    {body(list)}
                 </details>
+                </div>
             }
         })
         .collect_view();

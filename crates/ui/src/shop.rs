@@ -1,6 +1,7 @@
 //! New request: choose rights and roles for a person by category (or as tiles or a table) and submit them as one
-//! request. The form is in a side window ("Antragsübersicht"); its state lives in the page, so closing the window
-//! loses nothing. Segregation of duties is resolved before sending: for each conflict one chooses what stays.
+//! request. The form is in a side window ("Antragsübersicht"); its state lives in the app, so neither closing the window
+//! nor looking something up on another page loses it. Segregation of duties is resolved before sending: for each
+//! conflict one chooses what stays.
 //! Internally the selection is called cart.
 
 use leptos::prelude::*;
@@ -16,8 +17,9 @@ use crate::filters::{Filter, FilterBar, Search, all_and, opts};
 use crate::i18n::t;
 use crate::lists::{ExportMenu, Table, Views};
 use crate::pages::{focus_id, german_date, loading};
+use crate::picker::{Choice, PersonPicker};
 use crate::state::{AppState, Page, use_app};
-use crate::widgets::{Avatar, Icon, tag_class};
+use crate::widgets::{Avatar, Icon, menu_click, menu_keys, tag_class};
 
 /// Contents of the cart; lives in the state so that it survives browsing, and in the sessionStorage
 /// of the tab so that it also survives reloading (after closing the tab it is empty).
@@ -244,10 +246,11 @@ struct Folds {
     searching: Memo<bool>,
 }
 
-/// The form of the request. It belongs to the page, not to the side window, so that closing the window keeps the
-/// input; it is never stored in the browser.
+/// The form of the request. It lives in the state like the selection, so that closing the window or changing the page
+/// keeps the input; it is never stored in the browser and belongs to one person.
 #[derive(Clone, Copy)]
-struct Draft {
+pub struct Draft {
+    person: RwSignal<Option<i64>>,
     open: RwSignal<bool>,
     validation: RwSignal<Validation>,
     retry: RwSignal<u32>,
@@ -261,8 +264,9 @@ struct Draft {
 }
 
 impl Draft {
-    fn new() -> Self {
+    pub fn new() -> Self {
         Self {
+            person: RwSignal::new(None),
             open: RwSignal::new(false),
             validation: RwSignal::new(Validation::Empty),
             retry: RwSignal::new(0),
@@ -276,12 +280,20 @@ impl Draft {
     }
 
     /// Nothing of one person's request may reach the next.
-    fn clear(self) {
+    pub fn clear(self) {
         for text in [self.reason, self.until, self.hours] {
             text.try_set(String::new());
         }
         for flag in [self.open, self.accept, self.tried] {
             flag.try_set(false);
+        }
+    }
+
+    /// Use the form for this person: input for someone else is dropped.
+    fn bind(self, person: Option<i64>) {
+        if self.person.get_untracked() != person {
+            self.clear();
+            self.person.set(person);
         }
     }
 
@@ -304,7 +316,9 @@ pub fn ShopPage() -> impl IntoView {
     let state = RwSignal::new(String::new());
     let layout = RwSignal::new("kategorien".to_string());
     let person = Memo::new(move |_| st.cart.with(|c| c.person));
-    let draft = Draft::new();
+    let draft = st.draft;
+    // The page starts with the list, not with the window that was open when it was left.
+    draft.open.set(false);
     let folds = Folds {
         groups: RwSignal::new(Opened::default()),
         details: RwSignal::new(Vec::new()),
@@ -312,8 +326,8 @@ pub fn ShopPage() -> impl IntoView {
     };
     Effect::new(move |prev: Option<Option<i64>>| {
         let now = person.get();
+        draft.bind(now);
         if prev.is_some_and(|before| before != now) {
-            draft.clear();
             folds.groups.set(Opened::default());
             folds.details.set(Vec::new());
         }
@@ -376,16 +390,17 @@ pub fn ShopPage() -> impl IntoView {
         current
     });
     let persons = move || {
-        let mut list: Vec<(i64, String)> = st
+        let mut list: Vec<Choice> = st
             .persons
             .get()
             .into_iter()
             .filter(|p| p.my_level.can_request() && !matches!(p.status, Status::Left | Status::Suspended))
-            .map(|p| (p.id, format!("{} · {}", p.name, p.area_name)))
+            .map(|p| Choice { id: p.id, name: p.name, number: p.personnel_no, area: p.area_name })
             .collect();
-        list.sort_by_key(|a| a.1.to_lowercase());
+        list.sort_by_key(|p| p.name.to_lowercase());
         list
     };
+    let people = Memo::new(move |_| persons());
     let rows = move || -> Vec<ShopItem> {
         let Some(d) = data.get() else { return Vec::new() };
         let q = query.get().trim().to_lowercase();
@@ -499,17 +514,13 @@ pub fn ShopPage() -> impl IntoView {
             <header class="pg-head">
                 <h1>{t("Neuer Antrag")}</h1>
                 <div class="shop-for">
-                    <label class="flt shop-person">
-                        <span>{t("Für wen")}</span>
-                        <select id="shop-person" on:change=move |ev| {
-                            let id = event_target_value(&ev).parse::<i64>().ok();
-                            st.cart.set(Cart { person: id, ..Default::default() });
+                    <div class="flt shop-person">
+                        <label for="shop-person">{t("Für wen")}</label>
+                        <PersonPicker id="shop-person" people=people selected=person on_pick=move |id| {
+                            st.cart.set(Cart { person: Some(id), ..Default::default() });
                             colleague.set(String::new());
-                        }>
-                            <option value="" selected=move || person.get().is_none()>{t("Person wählen …")}</option>
-                            {move || persons().into_iter().map(|(id, text)| view! { <option value={id.to_string()} selected=move || person.get() == Some(id)>{text}</option> }).collect_view()}
-                        </select>
-                    </label>
+                        }/>
+                    </div>
                     {move || person.get().map(|_| view! {
                         <button id="cart-open" type="button" class="btn pri" aria-haspopup="dialog" aria-expanded=move || draft.open.get().to_string()
                             disabled=move || missing.get() || st.cart.with(Cart::is_empty)
@@ -523,7 +534,7 @@ pub fn ShopPage() -> impl IntoView {
             </header>
             {move || if person.get().is_none() {
                 view! {
-                    <p class="pg-empty">{if persons().is_empty() {
+                    <p class="pg-empty">{if people.with(Vec::is_empty) {
                         t("Für Anträge braucht es die Stufe „Anfragen“ in einem Bereich.")
                     } else {
                         t("Wähle zuerst, für wen du etwas beantragst. Du siehst dann, was die Person schon hat und was im Team üblich ist.")
@@ -595,9 +606,9 @@ pub fn ShopPage() -> impl IntoView {
 fn ViewMenu(layout: RwSignal<String>) -> impl IntoView {
     let open = RwSignal::new(false);
     view! {
-        <div class="amenu" on:keydown=move |ev| if ev.key() == "Escape" { open.set(false); }>
+        <div class="amenu" on:keydown=move |ev| menu_keys(&ev, open)>
             <button id="shop-view" type="button" class="btn amenu-btn" aria-haspopup="menu" aria-expanded=move || open.get().to_string()
-                on:click=move |_| open.update(|o| *o = !*o)>
+                on:click=move |ev| menu_click(&ev, open)>
                 <Icon name="grid"/>{t("Ansicht")}<Icon name="down"/>
             </button>
             <Show when=move || open.get()>

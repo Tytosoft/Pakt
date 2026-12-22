@@ -13,7 +13,8 @@ crates/ui       Oberfläche: Leptos, kompiliert zu WebAssembly, Design „Pakt�
 tools/          Build-Umgebung (Docker), Rollen für PostgreSQL, Testinstanz, API- und Klicktest,
                 Datensicherung (backup.sh, backup-key.sh, restore.sh), Prüfung der Übersetzung (i18n-check.py),
                 Lieferkette (supply-chain.sh: cargo-deny, SBOM, Trivy, cosign), Signatur des Agenten
-                (agent-sign.sh), Barrierefreiheit (a11y-check.mjs mit axe-core), alle Prüfungen (check.sh).
+                (agent-sign.sh), Barrierefreiheit (a11y-check.mjs mit axe-core), Überlappungen und abgeschnittene
+                Texte bei mehreren Fensterbreiten (layout-check.mjs), alle Prüfungen (check.sh).
                 Alle Skripte sind bash und laufen unter Linux sowie unter Windows in Git Bash oder WSL
 tools/agent/    Agent für AD, Entra ID, Dateiserver und Exchange (PowerShell, läuft im Firmennetz)
 deploy/         Echtbetrieb: Dockerfile, Compose mit Datenbank, Pakt, Datensicherung und Caddy (HTTPS),
@@ -104,6 +105,9 @@ tools/check.sh ui
 
 # Barrierefreiheit (WCAG 2.2 A/AA, axe-core), dunkel und hell
 tools/check.sh a11y
+
+# Darstellung (Deutsch und Englisch): Überlappungen, abgeschnittene Texte, verschobene Tabellenköpfe, 1024 bis 1920 px
+tools/check.sh layout
 
 # Übersetzung: meldet Texte ohne englischen Eintrag in crates/ui/i18n/en.tsv
 tools/check.sh i18n

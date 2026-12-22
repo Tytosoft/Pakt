@@ -1372,7 +1372,7 @@ fn requests_table(st: AppState, d: Dashboard, full: bool, wide: bool) -> impl In
                         <th class="num">{t("Wartet")}</th>
                         {chain.then(|| view! { <th>{t("Kette")}</th> })}
                         <th>{t("Risiko")}</th>
-                        <th class="sr">{t("Aktionen")}</th>
+                        <th><span class="sr">{t("Aktionen")}</span></th>
                     </tr>
                 </thead>
                 <tbody>

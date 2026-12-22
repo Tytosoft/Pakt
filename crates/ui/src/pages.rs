@@ -964,7 +964,7 @@ fn person_view(
                                 {(!tasks.is_empty()).then(|| view! {
                                     <div class="pending">
                                         <h3>{t("Offene IT-Aufgaben")}</h3>
-                                        {tasks.clone().into_iter().map(|t| crate::connect::task_line(st, t)).collect_view()}
+                                        {crate::connect::task_list(st, tasks.clone())}
                                     </div>
                                 })}
                                 {(!open_requests.is_empty()).then(|| view! {

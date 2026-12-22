@@ -122,6 +122,14 @@ async function pick(page, selector, pattern) {
   await page.selectOption(selector, value);
 }
 
+/// New request: choose for whom, by a part of the name or by the person's number in the database.
+async function choosePerson(page, who) {
+  const id = typeof who === "number" ? who : await page.evaluate(async (name) => (await (await fetch("/api/persons")).json()).find((p) => p.name === name).id, who);
+  await page.click("#shop-person");
+  await page.locator(`#shop-person-list [data-person="${id}"]`).click();
+}
+const chosenPerson = (page) => page.locator("#shop-person").getAttribute("data-person");
+
 /// Waits for a message with this text and for the page to be reloaded afterwards.
 async function expectToast(page, text) {
   try {
@@ -150,6 +158,187 @@ async function entry(page, group, title) {
   return page.locator(".cat-row", { hasText: title });
 }
 const focused = (page) => page.evaluate(() => document.activeElement?.id || document.activeElement?.className || "");
+
+const navItem = (page, label) => page.locator(".rg-nav-item", { has: page.locator(".rg-nav-l", { hasText: new RegExp(`^${label}$`) }) });
+const scrolled = (page) => page.evaluate(() => window.scrollY);
+
+async function checkNavigationAndSetup(page) {
+  await go(page, "uebersicht");
+  await page.waitForSelector("#setup-card");
+  const requestsNav = navItem(page, "Anträge");
+  await requestsNav.hover();
+  await page.waitForTimeout(250);
+  check("navigation: the counter stays visible on hover", (await requestsNav.locator("em").evaluate((el) => getComputedStyle(el).visibility)) === "visible" && (await requestsNav.locator("kbd").count()) === 0);
+  check("navigation: the shortcut is in the tooltip", (await requestsNav.getAttribute("title")) === "Anträge (Taste 5)" && (await requestsNav.getAttribute("aria-keyshortcuts")) === "5", await requestsNav.getAttribute("title"));
+  check("navigation: no shortcut, no hint", (await navItem(page, "Neuer Antrag").getAttribute("title")) === "Neuer Antrag");
+
+  const setup = page.locator("#setup-card");
+  check("setup: a slim bar once people and rights exist", (await setup.boundingBox()).height <= 64 && (await page.locator("#setup-more").getAttribute("aria-expanded")) === "false", JSON.stringify(await setup.boundingBox()));
+  const urgent = await setup.locator(".setup-sec").allInnerTexts();
+  check("setup: open security measures are named in the bar", urgent.length >= 1 && urgent.some((x) => x.includes("Zwei-Faktor")), urgent.join(", "));
+  await page.click("#setup-more");
+  check("setup: unfolds to all open steps", (await page.locator("#setup-open li").count()) > urgent.length && (await page.locator("#setup-more").getAttribute("aria-expanded")) === "true");
+  check("setup: from the unfolded bar to the page with all steps", (await page.locator("#setup-open button", { hasText: "Alle Schritte" }).count()) === 1);
+  await page.click("#setup-more");
+}
+
+/// One keyboard for all menus.
+async function checkMenuKeys(page) {
+  const size = page.viewportSize();
+  for (const [hash, name, trigger] of [["uebersicht", "company", "#firm-switch"], ["antraege", "export", ".fbar .amenu-btn"], ["katalog", "view", "#shop-view"]]) {
+    await go(page, hash);
+    if (hash === "katalog") await choosePerson(page, "Elif Kaya");
+    await page.waitForSelector(trigger);
+    await page.setViewportSize({ width: 1440, height: 500 });
+    const items = page.locator("[role=menu] [role^=menuitem]:not(:disabled)");
+    const at = async () => items.evaluateAll((list) => list.indexOf(document.activeElement));
+    await page.locator(trigger).first().focus();
+    const before = await scrolled(page);
+    const seen = [];
+    for (const key of ["ArrowDown", "ArrowDown", "End", "ArrowDown", "ArrowUp", "Home"]) {
+      await page.keyboard.press(key);
+      await page.waitForTimeout(80);
+      seen.push(await at());
+    }
+    const last = (await items.count()) - 1;
+    check(`${name} menu: arrow keys, Home and End`, last >= 1 && seen.join() === [0, 1, last, 0, last, 0].join(), seen.join());
+    check(`${name} menu: the page does not scroll along`, (await scrolled(page)) === before);
+    await page.keyboard.press("Escape");
+    await page.waitForTimeout(80);
+    check(`${name} menu: Esc closes and returns to the button`, (await items.count()) === 0 && await page.locator(trigger).first().evaluate((el) => el === document.activeElement));
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(80);
+    check(`${name} menu: opened by keyboard, focus on the first entry`, (await at()) === 0, String(await at()));
+    await page.keyboard.press("Tab");
+    await page.waitForTimeout(80);
+    check(`${name} menu: Tab leaves and closes`, (await items.count()) === 0);
+    await page.setViewportSize(size);
+  }
+}
+
+/// Choosing a person by typing.
+async function checkPersonChoice(page) {
+  await go(page, "katalog");
+  const person = page.locator("#shop-person");
+  const options = page.locator("#shop-person-list [role=option]");
+  check("person choice: a labelled combobox", (await person.getAttribute("role")) === "combobox" && (await page.getByRole("combobox", { name: "Für wen" }).count()) === 1);
+  await person.focus();
+  await page.keyboard.type("weber");
+  check("person choice: name finds the person, with number and area", (await options.count()) === 1 && /Jonas Weber[\s\S]*P-\d+ · /.test(await options.first().innerText()), (await options.allInnerTexts()).join(" | "));
+  const number = (await options.first().innerText()).match(/P-\d+/)[0];
+  await person.fill(number);
+  check("person choice: personnel number finds the person", (await options.count()) === 1 && (await options.first().innerText()).includes("Jonas Weber"));
+  await person.fill("gibtesnicht");
+  check("person choice: says when nobody matches", (await options.count()) === 0 && (await page.locator("#shop-person-list").innerText()).includes("Niemand gefunden"));
+  await page.keyboard.press("Escape");
+  check("person choice: Esc restores what was chosen", (await options.count()) === 0 && (await person.inputValue()).startsWith("Elif Kaya"), await person.inputValue());
+  await person.fill("weber");
+  await page.keyboard.press("ArrowDown");
+  check("person choice: the marked entry is announced", !!(await person.getAttribute("aria-activedescendant")) && (await page.locator(`#${await person.getAttribute("aria-activedescendant")}`).getAttribute("aria-selected")) !== null);
+  await page.keyboard.press("Enter");
+  await page.waitForSelector(".cat-row");
+  check("person choice: Enter chooses", (await person.inputValue()).startsWith("Jonas Weber") && (await options.count()) === 0, await person.inputValue());
+}
+
+/// The draft belongs to the person, not to the page.
+async function checkDraft(page) {
+  await go(page, "katalog");
+  await choosePerson(page, "Elif Kaya");
+  await page.waitForSelector(".shop-pick");
+  await page.locator(".shop-pick").first().click();
+  await openCart(page);
+  await page.fill("#cart-reason", "Entwurf bleibt erhalten");
+  await page.click("#cart-close");
+  await navItem(page, "Personen").click();
+  await page.waitForSelector("#inhalt h1");
+  await navItem(page, "Neuer Antrag").click();
+  await page.waitForSelector(".shop-pick.on");
+  check("draft: after a page change the window is closed", (await page.locator("#cart").count()) === 0);
+  await openCart(page);
+  check("draft: the reason survives a page change", (await page.inputValue("#cart-reason")) === "Entwurf bleibt erhalten", await page.inputValue("#cart-reason"));
+  check("draft: the input is not stored in the browser", !(await page.evaluate(() => JSON.stringify({ ...sessionStorage, ...localStorage }))).includes("Entwurf bleibt"));
+  await page.click("#cart-close");
+  await choosePerson(page, "Jonas Weber");
+  await page.waitForSelector(".shop-pick");
+  await page.locator(".shop-pick").first().click();
+  await openCart(page);
+  check("draft: another person starts empty", (await page.inputValue("#cart-reason")) === "");
+  await page.click("#cart-close");
+}
+
+/// Title, person and "Zum Antrag" stay in view, and nothing focused disappears below them.
+async function checkRequestHead(page) {
+  const size = page.viewportSize();
+  await go(page, "katalog");
+  await choosePerson(page, "Jonas Weber");
+  await shopView(page, "tabelle");
+  await page.setViewportSize({ width: 1024, height: 600 });
+  await page.evaluate(() => window.scrollTo(0, 500));
+  await page.waitForTimeout(150);
+  const bar = await page.locator(".shop-page .pg-head").boundingBox();
+  const inBar = await page.evaluate(() => ["shop-person", "cart-open"].every((id) => { const box = document.getElementById(id).getBoundingClientRect(); return box.top >= 47 && box.bottom <= 130; }));
+  check("new request: head with person and button stays in view", (await scrolled(page)) > 100 && inBar && bar.y >= 46 && bar.y <= 50 && bar.height <= 72, JSON.stringify(bar));
+  await page.locator(".shop-table .shop-pick").last().focus();
+  let hidden = 0;
+  for (let i = 0; i < 14; i++) {
+    await page.keyboard.press("Shift+Tab");
+    hidden += await page.evaluate((edge) => { const el = document.activeElement; return el.closest(".pg-head, .rg-top, .rg-side") || el.getBoundingClientRect().top >= edge ? 0 : 1; }, bar.y + bar.height);
+  }
+  check("new request: keyboard focus never hides below the head", hidden === 0, String(hidden));
+  await page.setViewportSize(size);
+  await page.evaluate(() => sessionStorage.clear());
+}
+
+/// IT tasks: the person once, in the head of the group.
+async function checkTaskList(page) {
+  await go(page, "umsetzung");
+  await page.locator(".seg-btn", { hasText: "Alle offenen" }).click();
+  await page.waitForSelector("details.pgrp");
+  const jonas = page.locator("details.pgrp", { hasText: "Jonas Weber" });
+  if ((await jonas.getAttribute("open")) === null) await jonas.locator(".pgrp-facts").click();
+  check("IT tasks: person with number and e-mail in the head", /P-\d+ · \S+@/.test(await jonas.locator("summary").innerText()), await jonas.locator("summary").innerText());
+  check("IT tasks: rows do not repeat the person", (await jonas.locator(".list-row").count()) >= 1 && !(await jonas.locator(".list.tasks").innerText()).includes("Jonas Weber"));
+  check("IT tasks: columns are named", (await jonas.locator(".task-head > span").allInnerTexts()).join("|") === "Aufgabe und Ziel|Zielkonto|Status|Aktionen");
+  const subtitle = async () => {
+    const text = await page.locator(".pg-sub").innerText();
+    const rows = await page.locator(".list.tasks .list-row").count();
+    const people = await page.locator("details.pgrp").count();
+    const said = text.match(/^(\d+) offene Aufgaben? für (\d+) Person/);
+    return [!!said && Number(said[1]) === rows && Number(said[2]) === people && text.includes("Ein Recht wird wirksam"), `${text} / ${rows} / ${people}`];
+  };
+  check("IT tasks: subtitle counts what is listed", ...(await subtitle()));
+  await page.fill("#task-search", "Jonas");
+  await page.waitForTimeout(200);
+  check("IT tasks: subtitle follows the filter", ...(await subtitle()));
+  await page.locator(".pgrp-item", { has: jonas }).locator(".pgrp-person").click();
+  await page.waitForSelector(".pp-name h1");
+  check("IT tasks: the link in the head opens the person", (await page.locator(".pp-name h1").innerText()).includes("Jonas Weber"));
+}
+
+/// Back from a review: the same group is open, at the same place.
+async function checkWayBack(page) {
+  const size = page.viewportSize();
+  await go(page, "aufgaben");
+  await page.setViewportSize({ width: 1280, height: 500 });
+  await page.waitForSelector("#work-decide details.pgrp");
+  const group = page.locator("#work-decide details.pgrp", { has: page.locator(".rq-review") }).last();
+  const groupPerson = await group.getAttribute("data-person");
+  await group.locator(".pgrp-facts").click();
+  for (const [name, back] of [["Zurück", () => page.click("#rq-back")], ["browser", () => page.goBack()]]) {
+    await group.locator(".rq-review").first().scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollBy(0, 40));
+    await page.waitForTimeout(100);
+    const place = await scrolled(page);
+    await group.locator(".rq-review").first().evaluate((el) => el.click());
+    await page.waitForSelector("#request-page");
+    await back();
+    await page.waitForSelector("#work-decide details.pgrp");
+    await page.waitForTimeout(700);
+    check(`back from a review (${name}): the group is still open`, (await page.locator(`#work-decide details.pgrp[data-person="${groupPerson}"]`).getAttribute("open")) !== null);
+    check(`back from a review (${name}): at the same place`, place > 0 && Math.abs((await scrolled(page)) - place) <= 2, `${place} / ${await scrolled(page)}`);
+  }
+  await page.setViewportSize(size);
+}
 
 async function checkFormDraftsAndLayout(page) {
   const size = page.viewportSize();
@@ -427,7 +616,7 @@ check("old address comparison leads to rights", (await k.locator(".pp-tab.on").i
 await go(k, "umsetzung");
 await k.waitForSelector(".list.tasks .list-row", { state: "attached" });
 check("IT tasks grouped per person", (await k.locator("details.pgrp", { hasText: "Jonas Weber" }).count()) === 1);
-check("IT tasks for the new colleague visible", (await k.locator(".list-row", { hasText: "Jonas Weber" }).count()) >= 3);
+check("IT tasks for the new colleague visible", (await k.locator("details.pgrp", { hasText: "Jonas Weber" }).locator(".list-row").count()) >= 3);
 check("manager does not fulfil themselves", (await k.locator(".list-row button", { hasText: "Umgesetzt" }).count()) === 0);
 const jonasId = await k.evaluate(async () => (await (await fetch("/api/persons")).json()).find((p) => p.name === "Jonas Weber").id);
 await go(k, `person${jonasId}`);
@@ -663,7 +852,7 @@ const firstGroup = f.locator("details.pgrp").first();
 if ((await firstGroup.getAttribute("open")) === null) await firstGroup.locator("summary").click();
 check("header names the number of tasks", /\d+ Aufgabe/.test(await firstGroup.locator("summary").innerText()), await firstGroup.locator("summary").innerText());
 check("fulfillers see their tasks", (await f.locator(".seg-btn.on", { hasText: "Für mich" }).count()) === 1 && (await f.locator(".list.tasks .list-row").count()) >= 3);
-check("without insight into the area no links to the person", (await f.locator(".list.tasks .linkbtn").count()) === 0);
+check("without insight into the area no links to the person", (await f.locator(".pgrp-person, .list.tasks .linkbtn").count()) === 0);
 const openedPerson = await firstGroup.getAttribute("data-person");
 await f.locator(".list.tasks .list-row").first().getByText("Umgesetzt").click();
 check("fulfilment confirmed", ...(await expectToast(f, "umgesetzt")));
@@ -674,6 +863,7 @@ await f.screenshot({ path: "/out/umsetzung.png", fullPage: true });
 console.log("Administrator");
 const a = await session("admin", false);
 await checkFormDraftsAndLayout(a);
+for (const part of [checkNavigationAndSetup, checkMenuKeys, checkPersonChoice, checkDraft, checkRequestHead, checkTaskList, checkWayBack]) await part(a);
 await go(a, "uebersicht");
 await a.waitForSelector(".db .pn.stat");
 check("admin dashboard: six key figures", (await a.locator(".pn.stat").count()) === 6, String(await a.locator(".pn.stat").count()));
@@ -854,11 +1044,11 @@ await a.click("#report-tab-kosten");
 await a.waitForSelector(".cost-total", { timeout: 8000 }).catch(() => {});
 check("from privacy back to a reports tab", (await a.locator(".pp-tab.on", { hasText: "Kosten" }).count()) === 1 && a.url().includes("teil=kosten"), a.url());
 await go(a, "verwaltung-katalog");
-await a.waitForSelector(".cat-row");
-check("rights catalogue in administration", (await a.locator(".cat-row").count()) > 15);
+await a.waitForSelector(".right-row");
+check("rights catalogue in administration", (await a.locator(".right-row").count()) > 15);
 check("segregation of duties listed", (await a.locator(".chip.member", { hasText: "✕" }).count()) === 2);
-check("privileged right marked", (await a.locator(".cat-row .tag.warn", { hasText: "privilegiert" }).count()) === 1);
-check("catalogue shows the type", (await a.locator(".cat-row .tag", { hasText: "Ordnerberechtigungen" }).count()) >= 3);
+check("privileged right marked", (await a.locator(".right-row .tag.warn", { hasText: "privilegiert" }).count()) === 1);
+check("catalogue shows the type", (await a.locator(".right-row .tag", { hasText: "Ordnerberechtigungen" }).count()) >= 3);
 await a.selectOption("#cat-system", "files");
 check("new entry: type suggested from the target system", (await a.locator("#cat-kind").inputValue()) === "folder", await a.locator("#cat-kind").inputValue());
 await a.selectOption("#cat-kind", "other");
@@ -962,8 +1152,8 @@ await a.waitForTimeout(300);
 check("request filter risk narrows down", (await a.locator(".list-row").count()) <= allRequests);
 
 await go(a, "verwaltung-katalog");
-await a.waitForSelector(".cat-row");
-check("catalogue shows costs", (await a.locator(".cat-row", { hasText: "€/Monat" }).count()) >= 3);
+await a.waitForSelector(".right-row");
+check("catalogue shows costs", (await a.locator(".right-row", { hasText: "€/Monat" }).count()) >= 3);
 await go(a, "berichte?teil=kosten");
 await a.waitForSelector(".cost-total", { timeout: 8000 }).catch(() => {});
 check("report costs per month", (await a.locator(".cost-total").count()) === 1);
@@ -1127,7 +1317,7 @@ const elifId = await k.evaluate(async () => (await (await fetch("/api/persons"))
 await go(k, "katalog");
 await k.waitForSelector("#shop-person");
 check("catalogue asks first for whom", (await k.locator(".pg-empty", { hasText: "für wen du etwas beantragst" }).count()) === 1);
-await k.selectOption("#shop-person", String(elifId));
+await choosePerson(k, elifId);
 await k.waitForSelector(".cat-row");
 // Categories are the start view.
 const heads = () => k.locator(".cat-head").evaluateAll((list) => list.map((el) => `${el.closest(".cat-group").dataset.group}:${el.getAttribute("aria-expanded")}`));
@@ -1210,7 +1400,7 @@ check("nothing has been submitted so far", batches === 0, String(batches));
 
 // Another person: nothing of the first one may remain.
 const lenaId = await k.evaluate(async (elif) => (await (await fetch("/api/persons")).json()).find((p) => p.id !== elif && p.my_level !== "view" && p.status === "active").id, elifId);
-await k.selectOption("#shop-person", String(lenaId));
+await choosePerson(k, lenaId);
 await k.waitForSelector(".cat-row");
 check("another person starts without a selection", await k.locator("#cart-open").isDisabled());
 await k.locator(".shop-pick").first().click();
@@ -1230,7 +1420,7 @@ await k.route(`**/api/shop/${elifId}`, async (route) => {
   page.items.find((i) => i.title === "Ordner Finanzen, ändern").title = longTitle;
   await route.fulfill({ response, json: page });
 });
-await k.selectOption("#shop-person", String(elifId));
+await choosePerson(k, elifId);
 await k.waitForSelector(".cat-row");
 await shopView(k, "tabelle");
 const free = k.locator(".shop-pick[aria-pressed=false]");
@@ -1255,8 +1445,8 @@ check("1024 px: categories without horizontal scrolling", await k.evaluate(() =>
 await k.screenshot({ path: "/out/kategorien-1024.png", fullPage: true });
 await k.setViewportSize(size1);
 await k.unroute(`**/api/shop/${elifId}`);
-await k.selectOption("#shop-person", "");
-await k.selectOption("#shop-person", String(elifId));
+await choosePerson(k, lenaId);
+await choosePerson(k, elifId);
 await k.waitForSelector(".cat-row");
 
 await shopView(k, "kacheln");
@@ -1308,7 +1498,7 @@ await go(k, "antraege");
 await failOnce(k, `**/api/shop/${elifId}`);
 await k.evaluate(() => { location.hash = "katalog"; });
 await k.waitForSelector(".load-retry", { timeout: 5000 }).catch(() => {});
-check("loading error: the person stays chosen", (await k.inputValue("#shop-person")) === String(elifId));
+check("loading error: the person stays chosen", (await chosenPerson(k)) === String(elifId));
 await k.locator(".load-retry").click({ timeout: 5000 }).catch(() => {});
 await k.waitForSelector(".cat-row", { timeout: 5000 }).catch(() => {});
 check("loading error: the selection is still there after trying again", (await k.locator("#cart-open .shop-n").innerText({ timeout: 2000 }).catch(() => "")) === "1");
@@ -1356,7 +1546,7 @@ await a.evaluate(async () => {
   await post(`/api/persons/${people.find((p) => p.name === "Markus Schulz").id}/grants`, { catalog_id: id("CRM, Benutzer"), reason: "Klicktest" });
 });
 await go(a, "katalog");
-await pick(a, "#shop-person", "Markus Schulz");
+await choosePerson(a, "Markus Schulz");
 await a.waitForSelector(".cat-row");
 await a.fill("#shop-search", "Ordner Marketing, lesen");
 await a.locator(".shop-pick").first().click();
@@ -1526,7 +1716,7 @@ await setTheme(a, "light");
 for (const [hash, name] of [["katalog", "katalog"], ["verwaltung-einrichtung", "einrichtung"], ["uebersicht", "dashboard"], ["verwaltung-einstellungen", "einstellungen"], ["abgleich", "ordner"], [`pruefung${reviewId}`, "rezertifizierung"]]) {
   await go(a, hash);
   if (hash === "katalog") {
-    await pick(a, "#shop-person", "Elif Kaya");
+    await choosePerson(a, "Elif Kaya");
     await a.waitForSelector(".shop-pick");
     await a.locator(".shop-pick").first().click();
   }
@@ -1778,7 +1968,7 @@ check("responsible group stays visibly selected after reloading", (await a.locat
   await a.locator("#std-device-group").inputValue());
 await a.keyboard.press("Escape");
 check("dialog closed, catalogue lists the licence",
-  (await a.locator("#standard-dialog").count()) === 0 && (await a.locator(".cat-row", { hasText: "Microsoft 365 Business Premium" }).count()) === 1);
+  (await a.locator("#standard-dialog").count()) === 0 && (await a.locator(".right-row", { hasText: "Microsoft 365 Business Premium" }).count()) === 1);
 // Same dialog opened again: 'responsible' is on '– none –' and must not silently send the old group along.
 await a.click("#catalog-standard");
 await a.waitForSelector("#standard-dialog");

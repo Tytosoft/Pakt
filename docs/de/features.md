@@ -142,6 +142,7 @@ Personendaten). Die Diagramme sind Inline-SVG ohne Bibliothek und ohne `style`-A
 **Hilfe und Barrierefreiheit**
 - **Hilfe** hinter dem „?“ oben rechts oder der Taste `?`: oben **„Auf dieser Seite“** (worum es auf der aktuellen
   Seite geht), darunter die **Begriffe** und alle Tastenkürzel; leere Seiten nennen den nächsten Schritt.
+- **Tastatur**: Menüs und die Personenauswahl lassen sich mit Pfeiltasten, Pos1, Ende, Enter und Esc bedienen.
 - **WCAG 2.2 AA**: geprüft mit axe-core auf allen Hauptseiten und Dialogen, dunkel und hell (`tools/a11y-check.mjs`,
   0 Verstöße); Sprung zum Inhalt, Meldungen über Live-Regionen, modale Dialoge mit Fokus und Esc, Kontraste
   in beiden Darstellungen, „weniger Bewegung“ wird beachtet.

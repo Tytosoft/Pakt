@@ -215,7 +215,6 @@ fn accounts_tab(
     let accounts_for_profile = data.accounts.clone();
     let export_accounts = data.accounts.clone();
     let export_groups = data.groups.clone();
-    let firm_name = firm.as_ref().map(|f| f.name.clone()).unwrap_or_default();
     let rows_data = data.clone();
     // The area filter in the bar works with text; it is remembered as a number.
     let area_text = RwSignal::new(ui.accounts_area.get_untracked().map(|v| v.to_string()).unwrap_or_default());
@@ -268,10 +267,11 @@ fn accounts_tab(
                 } }
             />
         </div>
-        <div class="adm-table">
+        <div class="adm-box"><div class="adm-table acc-table">
             <div class="adm-row acc-row adm-head">
-                <span>{t("Konto")}</span><span>{t("Zwei-Faktor")}</span><span>{t("Kontogruppen")}</span>
-                <span>{if firm_id.is_some() { tf!("Zugriff in {}", firm_name) } else { t("Zugriff").to_string() }}</span><span>{t("Aktionen")}</span>
+                <span>{t("Konto")}</span>
+                <span>{t("Zwei-Faktor-Anmeldung und Zugriff")}</span>
+                <span>{t("Aktionen")}</span>
             </div>
             {move || {
                 let data = &rows_data;
@@ -325,19 +325,25 @@ fn accounts_tab(
                                     {sso_linked.then(|| view! { <span class="tag info">{if sso_only { t("nur Microsoft") } else { t("Microsoft verknüpft") }}</span> })}
                                 </span>
                             </span>
-                            <span>
-                                <span class=mfa_class>{mfa_text}</span>
-                                {(passkeys > 0).then(|| view! { <small>{if passkeys == 1 { t("1 Passkey").to_string() } else { tf!("{} Passkeys", passkeys) }}</small> })}
-                            </span>
-                            <span class="muted">{if names.is_empty() { "–".to_string() } else { names.join(", ") }}</span>
-                            <span class="scope-list">
+                            <span class="acc-rights">
+                                <span>
+                                    <span class=mfa_class>{mfa_text}</span>
+                                    {(passkeys > 0).then(|| view! { <small>{if passkeys == 1 { t("1 Passkey").to_string() } else { tf!("{} Passkeys", passkeys) }}</small> })}
+                                </span>
+                                <span class="scope-list">
                                 {if is_admin {
                                     view! { <span class="chip scope">{t("überall")}{level_tag(Level::Manage)}</span> }.into_any()
                                 } else if scopes.is_empty() {
-                                    view! { <span class="muted">"–"</span> }.into_any()
+                                    view! { <span class="muted">{t("Kein Zugriff")}</span> }.into_any()
                                 } else {
                                     scopes.into_iter().map(|(area, level, via)| structure::scope_chip(area, level, via)).collect_view().into_any()
                                 }}
+                                </span>
+                                <small class="muted">{match names.len() {
+                                    0 => t("Keine Kontogruppe").to_string(),
+                                    1 => tf!("Gruppe · {}", names[0]),
+                                    _ => tf!("Gruppen · {}", names.join(", ")),
+                                }}</small>
                             </span>
                             <span class="btns">
                                 <button class="btn sm open-access" on:click=move |_| ui.open(Drawer::Subject(Subject::Account(id)))><Icon name="key"/>{t("Zugriff")}</button>
@@ -347,7 +353,7 @@ fn accounts_tab(
                     }
                 }).collect_view().into_any()
             }}
-        </div>
+        </div></div>
         <form class="card-box form inline-form" on:submit=create>
             <h3>{t("Neues Konto")}</h3>
             <label class="field"><span>{t("Benutzername")}</span>
@@ -877,8 +883,8 @@ fn catalog_tab(st: AppState, data: AdminData) -> impl IntoView {
                                 let accounts = accounts.clone();
                                 let groups = groups.clone();
                                 view! {
-                                    <div class="adm-table flat">
-                                        <div class="adm-row cat-row adm-head">
+                                    <div class="adm-box"><div class="adm-table flat right-table">
+                                        <div class="adm-row right-row adm-head">
                                             <span>{t("Recht")}</span><span>{t("System")}</span><span>{t("Risiko")}</span><span>{t("Owner")}</span><span>{t("Aktionen")}</span>
                                         </div>
                                         {entries.clone().into_iter().map(|item| {
@@ -887,7 +893,7 @@ fn catalog_tab(st: AppState, data: AdminData) -> impl IntoView {
                                             let accounts = accounts.clone();
                                             let groups = groups.clone();
                                             view! {
-                                                <div class={if item.active { "adm-row cat-row" } else { "adm-row cat-row off" }}>
+                                                <div class={if item.active { "adm-row right-row" } else { "adm-row right-row off" }}>
                                                     <span class="adm-name">
                                                         <b>{item.title.clone()}</b>
                                                         <small class="mono">{format!("{}, {}", item.section, item.tech)}</small>
@@ -904,7 +910,7 @@ fn catalog_tab(st: AppState, data: AdminData) -> impl IntoView {
                                                     </span>
                                                     <span>{t(item.system.label())}</span>
                                                     <span><span class={tag_class(item.risk.tone())}>{t(item.risk.label())}</span></span>
-                                                    <span class="muted">{if item.owner_name.is_empty() { "–".to_string() } else { item.owner_name.clone() }}</span>
+                                                    <span class="muted"><small class="cell-l">{t("Owner")}</small>{if item.owner_name.is_empty() { "–".to_string() } else { item.owner_name.clone() }}</span>
                                                     <span class="btns">
                                                         <button class="btn sm" on:click=move |_| editing.update(|e| *e = if *e == Some(id) { None } else { Some(id) })>{t("Bearbeiten")}</button>
                                                     </span>
@@ -912,7 +918,7 @@ fn catalog_tab(st: AppState, data: AdminData) -> impl IntoView {
                                                 </div>
                                             }
                                         }).collect_view()}
-                                    </div>
+                                    </div></div>
                                 }
                             })}
                         </section>

@@ -5,7 +5,7 @@ use leptos::prelude::*;
 use leptos::task::spawn_local;
 use model::dto::{
     DEMO_CONFIRM, DemoInfo, DemoRemoveInput, DemoResult, DismissInput, LanguageInput, LoginResponse, Me,
-    SelfCheckReport, SettingsPage, SetupInfo, SetupInput, SetupProgress,
+    SelfCheckReport, SettingsPage, SetupInfo, SetupInput, SetupProgress, SetupStep,
 };
 
 use crate::account::PasskeyBox;
@@ -222,6 +222,24 @@ fn go(st: crate::state::AppState, link: &str) {
     }
 }
 
+/// Steps that protect the installation, with a short name; as long as one is open, the dashboard names it.
+fn protects(step: &SetupStep) -> Option<&'static str> {
+    Some(match step.key.as_str() {
+        "mfa" => "Zwei-Faktor",
+        "second" => "Zweiter Admin",
+        "https" => "HTTPS",
+        "backup" => "Datensicherung",
+        _ => return None,
+    })
+}
+
+/// The first setup is over: there is a company with people and rights, own ones or the sample data. From then on the
+/// card is only a slim bar.
+fn settled(steps: &[SetupStep]) -> bool {
+    let sample = steps.iter().any(|s| s.key == "demo");
+    sample || ["company", "persons", "catalog"].iter().all(|key| steps.iter().any(|s| s.key == *key && s.done))
+}
+
 /// Card 'Setup at ... %' on the dashboard, only for administrators and until it is done or hidden.
 #[component]
 pub fn SetupCard() -> impl IntoView {
@@ -229,6 +247,7 @@ pub fn SetupCard() -> impl IntoView {
     let data = RwSignal::new(None::<SetupProgress>);
     let version = RwSignal::new(0u32);
     load_progress(version, data);
+    let unfolded = RwSignal::new(false);
     let dismiss = move |_| {
         spawn_local(async move {
             match api::post_unit("/api/admin/setup", &st.csrf(), &DismissInput { dismissed: true }).await {
@@ -242,21 +261,44 @@ pub fn SetupCard() -> impl IntoView {
     };
     move || {
         data.get().filter(|p| !p.dismissed && p.percent < 100).map(|p| {
-            let open: Vec<_> = p.steps.iter().filter(|s| !s.done && !s.optional).take(3).cloned().collect();
+            let open: Vec<_> = p.steps.iter().filter(|s| !s.done && !s.optional).cloned().collect();
+            let slim = settled(&p.steps);
+            let urgent: Vec<_> = open.iter().filter(|_| slim).filter_map(|s| Some((protects(s)?, s.clone()))).collect();
+            let count = open.len();
+            // Before the first setup is over three steps are enough to begin with.
+            let open: Vec<_> = open.into_iter().take(if slim { usize::MAX } else { 3 }).collect();
             view! {
-                <section id="setup-card" class="setup-progress" aria-label={t("Einrichtung")}>
+                <section id="setup-card" class=if slim { "setup-progress slim" } else { "setup-progress" } aria-label={t("Einrichtung")}>
                     <div class="setup-percent">
                         <b>{tf!("Einrichtung zu {} %", p.percent)}</b>
                         <progress class="bar" max="100" value=p.percent.to_string() aria-label={t("Fortschritt der Einrichtung")}></progress>
                     </div>
-                    <ul>
+                    {slim.then(|| view! {
+                        <span class="setup-urgent">
+                            {urgent.into_iter().map(|(short, s)| {
+                                let link = s.link.clone();
+                                view! { <button class="tag warn setup-sec" title=tf!("{}: {}", crate::i18n::tr(&s.title), crate::i18n::tr(&s.detail)) on:click=move |_| go(st, &link)><span class="sr">{t("Sicherheit, noch offen: ")}</span>{t(short)}</button> }
+                            }).collect_view()}
+                        </span>
+                    })}
+                    <ul id="setup-open" hidden=move || slim && !unfolded.get()>
                         {open.into_iter().map(|s| {
                             let link = s.link.clone();
                             view! { <li><button class="linkbtn" on:click=move |_| go(st, &link)>{crate::i18n::tr(&s.title)}</button><small class="muted">{crate::i18n::tr(&s.detail)}</small></li> }
                         }).collect_view()}
+                        {slim.then(|| view! { <li><button class="btn sm" on:click=move |_| st.go(Page::Admin(AdminTab::Setup))>{t("Alle Schritte")}</button></li> })}
                     </ul>
                     <span class="btns">
-                        <button class="btn sm" on:click=move |_| st.go(Page::Admin(AdminTab::Setup))>{t("Alle Schritte")}</button>
+                        {if slim {
+                            view! {
+                                <button id="setup-more" class="btn sm" aria-expanded=move || unfolded.get().to_string() aria-controls="setup-open" on:click=move |_| unfolded.update(|u| *u = !*u)>
+                                    {if count == 1 { t("1 offener Schritt").to_string() } else { tf!("{} offene Schritte", count) }}
+                                    {move || view! { <Icon name=if unfolded.get() { "down" } else { "chevron" }/> }}
+                                </button>
+                            }.into_any()
+                        } else {
+                            view! { <button class="btn sm" on:click=move |_| st.go(Page::Admin(AdminTab::Setup))>{t("Alle Schritte")}</button> }.into_any()
+                        }}
                         <button class="icon-btn" aria-label={t("Einrichtung ausblenden")} on:click=dismiss><Icon name="x"/></button>
                     </span>
                 </section>
@@ -439,5 +481,32 @@ fn step_class(now: usize, index: usize) -> &'static str {
         std::cmp::Ordering::Equal => "on",
         std::cmp::Ordering::Greater => "done",
         std::cmp::Ordering::Less => "",
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn steps(done: &[&str]) -> Vec<SetupStep> {
+        ["company", "mfa", "second", "https", "mail", "backup", "agent", "persons", "catalog"]
+            .into_iter()
+            .map(|key| SetupStep { key: key.into(), done: done.contains(&key), ..Default::default() })
+            .collect()
+    }
+
+    #[test]
+    fn slim_only_after_company_people_and_rights() {
+        assert!(!settled(&[]));
+        assert!(!settled(&steps(&["company", "persons"])));
+        assert!(settled(&steps(&["company", "persons", "catalog"])));
+        let sample = SetupStep { key: "demo".into(), ..Default::default() };
+        assert!(settled(&[steps(&[]), vec![sample]].concat()));
+    }
+
+    #[test]
+    fn four_steps_protect_the_installation() {
+        let keys: Vec<String> = steps(&[]).into_iter().filter(|s| protects(s).is_some()).map(|s| s.key).collect();
+        assert_eq!(keys, ["mfa", "second", "https", "backup"]);
     }
 }

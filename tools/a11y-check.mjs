@@ -62,6 +62,15 @@ for (const scheme of ["dark", "light"]) {
     await page.waitForTimeout(1300);
     await audit(page, `${scheme} ${hash}`);
   }
+  await page.goto(`${BASE}/#umsetzung?auswahl=offen`);
+  await page.reload();
+  await page.waitForSelector("details.pgrp");
+  await page.locator("details.pgrp:not([open]) .pgrp-facts").first().click();
+  await audit(page, `${scheme} IT tasks, group open`);
+  await page.goto(`${BASE}/#uebersicht`);
+  await page.waitForSelector("#setup-more");
+  await page.click("#setup-more");
+  await audit(page, `${scheme} setup bar open`);
   const requests = await page.evaluate(async () => (await (await fetch("/api/requests")).json()));
   await page.goto(`${BASE}/#antrag${requests.find((r) => r.conflict && r.can_decide).id}`);
   await page.reload();
@@ -89,7 +98,10 @@ for (const scheme of ["dark", "light"]) {
   await page.goto(`${BASE}/#katalog`);
   await page.reload();
   await page.waitForSelector("#shop-person");
-  await page.selectOption("#shop-person", String(persons.find((p) => p.name === "Elif Kaya").id));
+  await page.click("#shop-person");
+  await page.waitForSelector("#shop-person-list [role=option]");
+  await audit(page, `${scheme} person choice`);
+  await page.locator(`#shop-person-list [data-person="${persons.find((p) => p.name === "Elif Kaya").id}"]`).click();
   await page.waitForSelector(".shop-pick");
   await page.locator(".shop-pick").first().click();
   await page.locator(".cat-more").first().click();

@@ -8,7 +8,7 @@ use model::dto::{
 };
 
 use crate::api;
-use crate::connect::task_line;
+use crate::connect::task_list;
 use crate::equipment::checklist_row;
 use crate::i18n::t;
 use crate::pages::{form_error, form_fail, loading};
@@ -120,8 +120,6 @@ fn ExtendDialog(open: RwSignal<Option<ExpiringGrant>>) -> impl IntoView {
 pub fn WorkPage() -> impl IntoView {
     let st = use_app();
     let data = RwSignal::new(None::<MyWork>);
-    // Expanded person blocks survive the reload after an action.
-    let opened = RwSignal::new(Vec::<String>::new());
     Effect::new(move |_| {
         st.revision.get();
         spawn_local(async move {
@@ -151,7 +149,7 @@ pub fn WorkPage() -> impl IntoView {
                         <p>{t("Gerade wartet nichts auf dich. Neue Aufgaben erscheinen hier und bei der Glocke.")}</p>
                     </div>
                 }.into_any(),
-                Some(w) => work_view(w, opened).into_any(),
+                Some(w) => work_view(w).into_any(),
             }}
         </div>
     }
@@ -187,7 +185,7 @@ fn decide_summary(list: &[RequestView]) -> AnyView {
 }
 
 pub(crate) fn task_key(tk: &TaskView) -> crate::widgets::PersonKey {
-    (tk.person_id, tk.person_name.clone(), tk.person_info.clone())
+    (tk.person_id, tk.person_name.clone(), tk.person_info.replace(", ", " · "))
 }
 
 /// Header of a person group for IT tasks: count, failed ones, how long already.
@@ -216,7 +214,7 @@ fn checklist_summary(list: &[ChecklistItemView]) -> AnyView {
     .into_any()
 }
 
-fn work_view(w: MyWork, opened: RwSignal<Vec<String>>) -> impl IntoView {
+fn work_view(w: MyWork) -> impl IntoView {
     let st = use_app();
     let extend = RwSignal::new(None::<ExpiringGrant>);
     // Wide screens: on the left what one works through (per person), on the right the short lists. Two columns only
@@ -253,33 +251,31 @@ fn work_view(w: MyWork, opened: RwSignal<Vec<String>>) -> impl IntoView {
                     <section id="work-decide" class="card-box">
                         {section_head("Freigaben", w.decide.len(), "Anträge, die du entscheiden darfst.")}
                         {person_groups(
-                            opened,
+                            st,
                             "decide",
                             w.decide,
                             |r| (Some(r.person_id), r.person_name.clone(), r.area_name.clone()),
                             decide_summary,
-                            move |r| crate::pages::request_row(st, r, None).into_any(),
-                            "req-table",
+                            move |list| view! { <div class="req-table">{list.into_iter().map(|r| crate::pages::request_row(st, r, None)).collect_view()}</div> }.into_any(),
                         )}
                     </section>
                 })}
                 {(!w.tasks.is_empty()).then(|| view! {
                     <section id="work-tasks" class="card-box">
                         {section_head("IT-Aufgaben", w.tasks.len(), "Genehmigte Änderungen, die deine Gruppe im Zielsystem umsetzt.")}
-                        {person_groups(opened, "tasks", w.tasks, task_key, task_summary, move |tk| task_line(st, tk).into_any(), "list tasks")}
+                        {person_groups(st, "work-tasks", w.tasks, task_key, task_summary, move |list| task_list(st, list))}
                     </section>
                 })}
                 {(!w.checklist.is_empty()).then(|| view! {
                     <section id="work-checklist" class="card-box">
                         {section_head("Checklisten", w.checklist.len(), "Punkte aus Ein- und Austritten, für die du oder deine Gruppe zuständig seid.")}
                         {person_groups(
-                            opened,
+                            st,
                             "checklist",
                             w.checklist,
                             |i| (i.person_id, i.person_name.clone(), i.person_info.clone()),
                             checklist_summary,
-                            move |item| checklist_row(st, item, true).into_any(),
-                            "list",
+                            move |list| view! { <div class="list">{list.into_iter().map(|item| checklist_row(st, item, true)).collect_view()}</div> }.into_any(),
                         )}
                     </section>
                 })}

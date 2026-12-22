@@ -4,10 +4,11 @@
 #   tools/check.sh api     API test against a fresh test instance (tools/test-stack.sh, needs Python 3)
 #   tools/check.sh ui      click-through test with Playwright against a fresh test instance (in a container)
 #   tools/check.sh a11y    accessibility (WCAG 2.2 A/AA, axe-core) against a fresh test instance
+#   tools/check.sh layout  overlaps and cut-off texts at several window widths against a fresh test instance
 #   tools/check.sh i18n    texts without an English entry in crates/ui/i18n/en.tsv (needs Python 3)
 #   tools/check.sh all     everything in sequence, then the test instance is removed
-# Prerequisite for api, ui and a11y: run ./build.sh once (server and UI built).
-# Screenshots and reports from ui and a11y end up in data/.
+# Prerequisite for api, ui, a11y and layout: run ./build.sh once (server and UI built).
+# Screenshots and reports from ui, a11y and layout end up in data/.
 . "$(dirname "$0")/lib.sh"
 PLAYWRIGHT_IMAGE="mcr.microsoft.com/playwright:v1.49.1-noble"
 
@@ -46,6 +47,7 @@ case "${1:-}" in
     api) api ;;
     ui) playwright "playwright@1.49.1" ui-test.mjs ;;
     a11y) playwright "playwright@1.49.1 axe-core@4.10.2" a11y-check.mjs ;;
+    layout) playwright "playwright@1.49.1" layout-check.mjs ;;
     i18n) i18n ;;
     all)
         unit
@@ -53,7 +55,8 @@ case "${1:-}" in
         api
         playwright "playwright@1.49.1" ui-test.mjs
         playwright "playwright@1.49.1 axe-core@4.10.2" a11y-check.mjs
+        playwright "playwright@1.49.1" layout-check.mjs
         bash "$ROOT/tools/test-stack.sh" --remove
         ;;
-    *) sed -n '2,10p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
+    *) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//'; exit 2 ;;
 esac

@@ -1021,7 +1021,6 @@ Je Bereich	Per area
 Je Recht	Per permission
 jede Lieferung des Agenten ersetzt die vorige	each delivery from the agent replaces the previous one
 Jede Person gehört zu einem Bereich. Auf ihrer Seite stehen Rechte und Rollen mit der „Warum?“-Kette. Was du hier tun darfst, hängt von deiner Stufe im Bereich ab: Sehen, Anfragen oder Verwalten.	Every person belongs to an area. Their page shows permissions and roles with the "Why?" chain. What you may do here depends on your level in the area: view, request or manage.
-Hier landen genehmigte Änderungen, die jemand im Zielsystem umsetzen muss: in Pakt, als Ticket oder automatisch über den Agenten. Ein Recht gilt erst, wenn seine IT-Aufgabe erledigt ist.	Approved changes that someone has to carry out in the target system end up here: in Pakt, as a ticket or automatically via the agent. A permission only applies once its IT task is done.
 Jeder Eintrag trägt den Hash seines Vorgängers. Der tägliche Anker liegt außerhalb von Pakt und macht spätere Änderungen sichtbar.	Every entry carries the hash of its predecessor. The daily anchor lies outside Pakt and makes later changes visible.
 jederzeit	any time
 jeher	ever
@@ -2426,7 +2425,6 @@ Keine Entscheidung wartet auf dich	No decision is waiting for you
 1 Entscheidung wartet auf dich	1 decision is waiting for you
 {} Entscheidungen warten auf dich	{} decisions are waiting for you
 {} offene Anträge insgesamt	{} open requests in total
-
 Tastatur	Keyboard
 Prüfung	Review
 Person, Seite oder Bereich suchen	Search for a person, page or area
@@ -2785,3 +2783,28 @@ Nach Art gruppiert zum Aufklappen	Grouped by type, to unfold
 Jeder Eintrag als eigenes Feld	Each entry as its own tile
 Alle Einträge untereinander	All entries in one list
 Gespeicherte Ansicht	Saved view
+Zwei-Faktor-Anmeldung und Zugriff	Two-factor login and access
+Kein Zugriff	No access
+Keine Kontogruppe	No account group
+Gruppe · {}	Group · {}
+Gruppen · {}	Groups · {}
+Aufgabe und Ziel	Task and target
+Zielkonto	Target account
+Keine Aufgaben in dieser Auswahl.	No tasks in this selection.
+1 offene Aufgabe für {}.	1 open task for {}.
+{} offene Aufgaben für {}.	{} open tasks for {}.
+1 erledigte Aufgabe für {}.	1 completed task for {}.
+{} Aufgaben für {}, davon {} offen.	{} tasks for {}, {} of them open.
+Ein Recht wird wirksam, sobald die zugehörige Aufgabe erledigt ist.	A right takes effect as soon as its task is completed.
+Niemand gefunden. Gesucht wird in Name, Personalnummer und Bereich.	Nobody found. The search covers name, personnel number and area.
+{} weitere. Bitte die Suche eingrenzen.	{} more. Please narrow the search.
+Sicherheit, noch offen: 	Security, still open: 
+1 offener Schritt	1 open step
+{} offene Schritte	{} open steps
+Suchen …	Search …
+{} (Taste {})	{} (key {})
+In Menüs und Listen wählen	Choose in menus and lists
+Zur Person {}	Go to person {}
+Zweiter Admin	Second admin
+HTTPS	HTTPS
+{}: {}	{}: {}

@@ -1,7 +1,7 @@
 # Checks on every push and pull request.
 #   supply-chain: cargo-deny (advisories, licences, provenance) and bill of materials - fast, on every push
 #   arm64:       the service can be built for ARM (cross-compilation as in the release) - on every push
-#   tests:       everything from tools/check.sh (unit, API, click test, accessibility, translations) -
+#   tests:       everything from tools/check.sh (unit, API, click test, accessibility, layout, translations) -
 #                takes 30 to 40 minutes, hence only on main, in pull requests and by hand
 # The same scripts also run locally; CI calls nothing that does not also exist under tools/.
 name: Checks
@@ -61,7 +61,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Build (server and UI)
         run: ./build.sh
-      - name: Unit, API, click test, accessibility, translations
+      - name: Unit, API, click test, accessibility, layout, translations
         run: bash tools/check.sh all
       - name: Log of the test instance
         if: failure()

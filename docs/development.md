@@ -13,7 +13,8 @@ crates/ui       interface: Leptos compiled to WebAssembly; i18n/en.tsv holds the
 tools/          build environment (Docker), PostgreSQL roles, test instance, API and browser tests,
                 backups (backup.sh, backup-key.sh, restore.sh), translation check (i18n-check.py),
                 supply chain (supply-chain.sh: cargo-deny, SBOM, Trivy, cosign), agent signing (agent-sign.sh),
-                accessibility (a11y-check.mjs with axe-core), all checks (check.sh).
+                accessibility (a11y-check.mjs with axe-core), overlaps and cut-off texts at several window
+                widths (layout-check.mjs), all checks (check.sh).
                 All scripts are bash and run on Linux and on Windows in Git Bash or WSL
 tools/agent/    agent for AD, Entra ID, file servers and Exchange (PowerShell, runs inside the company network)
 deploy/         production: Dockerfile, Compose with database, Pakt, backup and Caddy (HTTPS),
@@ -96,6 +97,7 @@ tools/check.sh api             # API test on port 8091 with Mailpit, Jira, SIEM 
 tools/check.sh ui              # browser test (screenshots, passkey via virtual authenticator, English interface)
                                  # in the Playwright container on a fresh test stack
 tools/check.sh a11y            # accessibility (WCAG 2.2 A/AA with axe-core) on a fresh test stack
+tools/check.sh layout          # overlaps, cut-off texts, shifted table heads, 1024 to 1920 px, both languages, ditto
 tools/check.sh i18n            # reports texts without an English entry
 tools/check.sh all            # all of the above
 tools/test-stack.sh              # only set up the test instance (http://127.0.0.1:8091)

@@ -668,6 +668,10 @@ pub struct AppState {
     pub work_total: RwSignal<u32>,
     /// New request: for whom and what is chosen.
     pub cart: RwSignal<crate::shop::Cart>,
+    /// The form belonging to it: only in memory, never in the browser's storage.
+    pub draft: crate::shop::Draft,
+    /// Expanded person blocks (My tasks, IT tasks), so that the way back leads to the same block.
+    pub opened: RwSignal<Vec<String>>,
     /// Selected main company at the top left: identifier, 'all' (administrators only) or empty (first company).
     pub firm_choice: RwSignal<String>,
 }
@@ -723,6 +727,8 @@ impl AppState {
             account_tab: RwSignal::new(AccountTab::parse(query)),
             work_total: RwSignal::new(0),
             cart: RwSignal::new(crate::shop::stored_cart()),
+            draft: crate::shop::Draft::new(),
+            opened: RwSignal::new(Vec::new()),
             firm_choice: RwSignal::new(stored(FIRM_KEY).unwrap_or_default()),
         }
     }
@@ -1430,6 +1436,8 @@ impl AppState {
         self.overview.set(None);
         self.persons.set(Vec::new());
         self.cart.set(crate::shop::Cart::default());
+        self.draft.clear();
+        self.opened.set(Vec::new());
         self.tasks_mine.set(0);
         self.work_total.set(0);
         spawn_local(async move {

@@ -50,13 +50,29 @@ fn system_label(slug: &str) -> &'static str {
 }
 
 /// Can the account open the person? Fulfillers often do not see the area.
-fn sees_person(st: AppState, id: i64) -> bool {
+pub fn sees_person(st: AppState, id: i64) -> bool {
     st.persons.with(|list| list.iter().any(|p| p.id == id))
 }
 
 // ---------------------------------------------------------------- IT tasks
 
-pub fn task_line(st: AppState, tk: TaskView) -> impl IntoView {
+/// Tasks of one person. Who it is stands above the list (group head or page), not in every row; the account does, because
+/// a person can have several.
+pub fn task_list(st: AppState, tasks: Vec<TaskView>) -> AnyView {
+    view! {
+        <div class="task-box">
+            <div class="list tasks">
+                <div class="task-head">
+                    <span>{t("Aufgabe und Ziel")}</span><span>{t("Zielkonto")}</span><span>{t("Status")}</span><span>{t("Aktionen")}</span>
+                </div>
+                {tasks.into_iter().map(|tk| task_line(st, tk)).collect_view()}
+            </div>
+        </div>
+    }
+    .into_any()
+}
+
+fn task_line(st: AppState, tk: TaskView) -> impl IntoView {
     let id = tk.id;
     let note = RwSignal::new(String::new());
     let show_note = RwSignal::new(false);
@@ -83,12 +99,6 @@ pub fn task_line(st: AppState, tk: TaskView) -> impl IntoView {
             }
         });
     };
-    let person = match tk.person_id {
-        Some(pid) if sees_person(st, pid) => {
-            view! { <button class="linkbtn" on:click=move |_| st.go(Page::Person(pid))>{tk.person_name.clone()}</button> }.into_any()
-        }
-        _ => view! { <b>{tk.person_name.clone()}</b> }.into_any(),
-    };
     let mut parts = vec![tk.target.clone()];
     if tk.tech != tk.target {
         parts.push(tk.tech.clone());
@@ -99,8 +109,6 @@ pub fn task_line(st: AppState, tk: TaskView) -> impl IntoView {
         1 => t(", seit gestern").to_string(),
         n => tf!(", seit {} Tagen", n),
     };
-    let logins =
-        if tk.logins.is_empty() { t("kein Konto bekannt").to_string() } else { tf!("Konto {}", tk.logins.join(", ")) };
     let how = match tk.mode {
         FulfilMode::Ticket if !tk.ticket_ref.is_empty() => tf!("Ticket {}", tk.ticket_ref),
         FulfilMode::Ticket => t("Ticket wird angelegt").to_string(),
@@ -117,15 +125,19 @@ pub fn task_line(st: AppState, tk: TaskView) -> impl IntoView {
     view! {
         <div class={if tk.status.is_open() { "list-row task" } else { "list-row task off" }}>
             <span>
-                {person}
-                <small>{if tk.person_info.is_empty() { logins.clone() } else { format!("{}, {}", tk.person_info, logins) }}</small>
-            </span>
-            <span>
                 <b>{format!("{}: {}", t(tk.change.label()), tk.title)}</b>
                 <small class="mono">{format!("{}, {}", t(tk.system.label()), tech)}</small>
                 {(!tk.note.is_empty()).then(|| view! { <small class={if failed { "warn-text" } else { "" }}>{tk.note.clone()}</small> })}
             </span>
-            <span>
+            <span class="task-login">
+                <small class="cell-l">{t("Zielkonto")}</small>
+                {if tk.logins.is_empty() {
+                    view! { <span class="muted">{t("kein Konto bekannt")}</span> }.into_any()
+                } else {
+                    view! { <span class="mono">{tk.logins.join(", ")}</span> }.into_any()
+                }}
+            </span>
+            <span class="task-state">
                 <span class={tag_class(tk.status.tone())}>{t(tk.status.label())}</span>
                 <small>
                     {if tk.ticket_url.is_empty() {
@@ -134,7 +146,7 @@ pub fn task_line(st: AppState, tk: TaskView) -> impl IntoView {
                         view! { <a href={tk.ticket_url.clone()} target="_blank" rel="noopener noreferrer">{how.clone()}</a> }.into_any()
                     }}
                     {since}
-                    {tk.from_drift.then_some(", aus dem Abgleich")}
+                    {tk.from_drift.then(|| t(", aus dem Abgleich"))}
                     {(!tk.status.is_open() && !tk.done_by.is_empty()).then(|| format!(", {}", tk.done_by))}
                 </small>
             </span>
@@ -166,6 +178,18 @@ enum TaskFilter {
     All,
 }
 
+/// What the list below shows, in numbers.
+fn listed(tasks: usize, open: usize, people: usize) -> String {
+    let people = if people == 1 { t("1 Person").to_string() } else { tf!("{} Personen", people) };
+    match (tasks, open) {
+        (0, _) => t("Keine Aufgaben in dieser Auswahl.").to_string(),
+        (1, 1) => tf!("1 offene Aufgabe für {}.", people),
+        (_, open) if open == tasks => tf!("{} offene Aufgaben für {}.", tasks, people),
+        (1, _) => tf!("1 erledigte Aufgabe für {}.", people),
+        _ => tf!("{} Aufgaben für {}, davon {} offen.", tasks, people, open),
+    }
+}
+
 #[component]
 pub fn TasksPage() -> impl IntoView {
     let st = use_app();
@@ -179,8 +203,6 @@ pub fn TasksPage() -> impl IntoView {
     });
     let data = RwSignal::new(None::<TasksData>);
     let version = RwSignal::new(0u32);
-    // Expanded person blocks survive the reload after an action.
-    let opened = RwSignal::new(Vec::<String>::new());
     load(st, move || format!("/api/tasks?all={}", filter.get() == TaskFilter::All), version, data);
     // Without own tasks show all open ones right away.
     Effect::new(move |_| {
@@ -210,6 +232,15 @@ pub fn TasksPage() -> impl IntoView {
                     || tk.group_name.to_lowercase().contains(&q)
             })
             .collect()
+    };
+    let summary = move || {
+        data.with(Option::is_some).then(|| {
+            let rows = rows();
+            let mut people: Vec<_> = rows.iter().map(|tk| (tk.person_id, &tk.person_name)).collect();
+            people.sort();
+            people.dedup();
+            listed(rows.len(), rows.iter().filter(|tk| tk.status.is_open()).count(), people.len())
+        })
     };
     let table = move || {
         let mut out = Table::new(&[
@@ -253,7 +284,7 @@ pub fn TasksPage() -> impl IntoView {
             <header class="pg-head">
                 <div>
                     <h1>{t("IT-Aufgaben")}</h1>
-                    <p class="pg-sub">{t("Hier landen genehmigte Änderungen, die jemand im Zielsystem umsetzen muss: in Pakt, als Ticket oder automatisch über den Agenten. Ein Recht gilt erst, wenn seine IT-Aufgabe erledigt ist.")}</p>
+                    <p class="pg-sub">{summary}" "{t("Ein Recht wird wirksam, sobald die zugehörige Aufgabe erledigt ist.")}</p>
                 </div>
             </header>
             <FilterBar
@@ -284,7 +315,7 @@ pub fn TasksPage() -> impl IntoView {
                         {if rows.is_empty() {
                             view! { <p class="pg-empty">{t("Nichts umzusetzen. Sobald ein Antrag genehmigt ist, erscheint hier die Aufgabe für die zuständige Gruppe.")}</p> }.into_any()
                         } else {
-                            crate::widgets::person_groups(opened, "tasks", rows, crate::work::task_key, crate::work::task_summary, move |tk| task_line(st, tk).into_any(), "list tasks")
+                            crate::widgets::person_groups(st, "tasks", rows, crate::work::task_key, crate::work::task_summary, move |list| task_list(st, list))
                         }}
                     }
                     .into_any()
@@ -437,7 +468,7 @@ fn drifts_tab(st: AppState) -> impl IntoView {
                             view! { <p class="muted">{t("Keine offenen Abweichungen.")}</p> }.into_any()
                         } else {
                             view! {
-                                <div class="list">
+                                <div class="list drifts">
                                     {open.into_iter().map(|d| {
                                         let person = d.person_id;
                                         let actions = drift_actions(st, &d);
@@ -452,7 +483,7 @@ fn drifts_tab(st: AppState) -> impl IntoView {
                                                     }}
                                                     {(d.since != "–").then(|| view! { <small>{tf!("seit {}", d.since)}</small> })}
                                                 </span>
-                                                <span><span class={tag_class(d.tone)}>{d.finding.clone()}</span></span>
+                                                <span class="drift-what"><span class={tag_class(d.tone)}>{d.finding.clone()}</span></span>
                                                 {actions}
                                             </div>
                                         }
@@ -1297,4 +1328,19 @@ pub fn integrations_tab(st: AppState) -> impl IntoView {
 /// Does the account have an additional level? (For buttons on the reports page.)
 pub fn has_duty(st: AppState, duty: Duty) -> bool {
     st.me.with(|me| me.as_ref().is_some_and(|me| me.has_duty(duty)))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::listed;
+
+    #[test]
+    fn subtitle_matches_the_list() {
+        assert_eq!(listed(12, 12, 2), "12 offene Aufgaben für 2 Personen.");
+        assert_eq!(listed(1, 1, 1), "1 offene Aufgabe für 1 Person.");
+        assert_eq!(listed(9, 4, 3), "9 Aufgaben für 3 Personen, davon 4 offen.");
+        assert_eq!(listed(3, 0, 1), "3 Aufgaben für 1 Person, davon 0 offen.");
+        assert_eq!(listed(1, 0, 1), "1 erledigte Aufgabe für 1 Person.");
+        assert_eq!(listed(0, 0, 0), "Keine Aufgaben in dieser Auswahl.");
+    }
 }

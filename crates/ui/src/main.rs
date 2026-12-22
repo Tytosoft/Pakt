@@ -25,6 +25,7 @@ mod manage;
 mod offboarding;
 mod operations;
 mod pages;
+mod picker;
 mod protocol;
 mod reauth;
 mod request_page;

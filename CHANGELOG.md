@@ -14,10 +14,19 @@ German: [CHANGELOG.de.md](CHANGELOG.de.md).
 - **Menu**: headings for the groups; "Tasks" is now "My tasks", "Request access" is now "New request".
 - **New request**: permissions and roles are grouped into categories that unfold; tiles and table remain under "View".
   "Go to request" opens the request summary with the form in a side window, and faults appear right at the field.
+  The person is found by name, personnel number or area, person and "Go to request" stay in view while scrolling, and
+  the input survives a change of page.
 - **Request summary**: it shows scope, cost per month and year, the shortest duration and the state of the
   conflict check. Contents of roles count, and rights without a recorded price are named.
 - **Catalogue**: tiles show title, status, risk and price; approval chain, owner and contents unfold under "Details".
 - **Overview**: figures that need action are wider and larger. Arrangements you have customised stay as they are.
+- **IT tasks**: the person stands once above their tasks, below it named columns for task, target account and status.
+  The line below the title counts what is listed at the moment.
+- **Setup**: once the first setup is over, the overview keeps a slim bar that names open security measures.
+- **Operation**: all menus work with the arrow keys, the counters in the navigation always stay visible, and after a
+  review the same person is still unfolded under "My tasks".
+- **Narrow windows**: accounts, rights catalogue, deviations and the bar at the top adapt to the space; nothing overlaps
+  or is cut off in the middle of a word any more.
 - **Readability**: larger type, higher contrast, visible field borders; status is never shown by colour alone.
 - **Loading errors**: pages that cannot load their data say so and offer "Try again" instead of loading forever.
 - **Fixed**: automatic refreshing no longer extends the session, a failed sign-out is reported and can be repeated, the

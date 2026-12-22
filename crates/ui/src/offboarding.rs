@@ -6,7 +6,7 @@ use leptos::task::spawn_local;
 use model::team::OffboardingView;
 
 use crate::api;
-use crate::connect::task_line;
+use crate::connect::task_list;
 use crate::equipment::checklist_row;
 use crate::i18n::t;
 use crate::pages::loading;
@@ -119,7 +119,7 @@ fn exit_file(st: AppState, v: OffboardingView) -> impl IntoView {
         {(!v.tasks.is_empty()).then(|| view! {
             <section id="ob-tasks" class="card-box">
                 <h2>{t("Entzüge und Sperren")}</h2>
-                <div class="list tasks">{v.tasks.into_iter().map(|tk| task_line(st, tk)).collect_view()}</div>
+                {task_list(st, v.tasks)}
             </section>
         })}
     }

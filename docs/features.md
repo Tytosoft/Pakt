@@ -151,6 +151,7 @@ charts are inline SVG without a library and without `style` attributes.
 **Help and accessibility**
 - **Help** behind the "?" at the top right or the `?` key: at the top **"On this page"** (what the current page is
   about), below it the **terms** and all keyboard shortcuts; empty pages name the next step.
+- **Keyboard**: menus and the choice of a person work with the arrow keys, Home, End, Enter and Esc.
 - **WCAG 2.2 AA**: checked with axe-core on all main pages and dialogs, dark and light (`tools/a11y-check.mjs`, 0
   violations); skip link, messages through live regions, modal dialogs with focus and Esc, contrast in both themes,
   "reduced motion" is respected.

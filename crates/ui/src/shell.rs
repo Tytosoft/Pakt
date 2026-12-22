@@ -10,7 +10,7 @@ use crate::dashboard::DashboardPage;
 use crate::i18n::t;
 use crate::pages::{NotesPanel, me_initials, me_name, me_role, routed};
 use crate::state::{AdminTab, AppState, Page, small_device, store, stored, use_app};
-use crate::widgets::{Avatar, Icon, PaktMark};
+use crate::widgets::{Avatar, Icon, PaktMark, menu_click, menu_keys};
 
 fn mfa_on(st: AppState) -> bool {
     st.me.with(|me| me.as_ref().is_some_and(|me| me.mfa_enabled))
@@ -54,7 +54,8 @@ pub fn PaktShell() -> impl IntoView {
                     <span>{t("Pakt")}</span>
                 </button>
                 <FirmSwitch/>
-                <nav class="rg-crumbs" aria-label={t("Pfad")}>
+                // The title of a main page is also its heading: with little space the path is left out there.
+                <nav class=move || if matches!(st.page.get(), Page::Person(_) | Page::Review(_)) { "rg-crumbs sub" } else { "rg-crumbs" } aria-label={t("Pfad")}>
                     <span class="rg-sep">"/"</span>
                     {move || {
                         let page = st.page.get();
@@ -76,7 +77,9 @@ pub fn PaktShell() -> impl IntoView {
                 </nav>
                 <button class="rg-cmd" on:click=move |_| st.palette.set(true)>
                     <Icon name="search"/>
-                    <span>{t("Person, Seite oder Bereich suchen …")}</span>
+                    // In a narrow window the short text; which one is shown is up to the stylesheet.
+                    <span class="rg-cmd-l">{t("Person, Seite oder Bereich suchen …")}</span>
+                    <span class="rg-cmd-s">{t("Suchen …")}</span>
                     <kbd>{t("Strg K")}</kbd>
                 </button>
                 <div class="rg-top-r">
@@ -103,7 +106,7 @@ pub fn PaktShell() -> impl IntoView {
                     }}
                     <button class="rg-me-btn" title={t("Mein Konto")} on:click=move |_| st.go(Page::Account)>
                         <Avatar initials={me_initials(st)} id=0/>
-                        <span class="rg-me-t">{move || me_name(st)}<small>{move || me_role(st)}</small></span>
+                        <span class="rg-me-t"><span>{move || me_name(st)}</span><small>{move || me_role(st)}</small></span>
                         <span class=move || if mfa_on(st) { "rg-lamp" } else { "rg-lamp off" } role="img"
                             aria-label=move || if mfa_on(st) { t("Angemeldet mit zweitem Faktor") } else { t("Ohne zweiten Faktor angemeldet") }
                             title=move || if mfa_on(st) { t("Angemeldet mit zweitem Faktor") } else { t("Ohne zweiten Faktor angemeldet") }></span>
@@ -134,14 +137,15 @@ pub fn PaktShell() -> impl IntoView {
                                         (false, true) => "rg-nav-item sep",
                                         (false, false) => "rg-nav-item",
                                     }
-                                    title=t(label)
+                                    // The shortcut is a hint only; the counter next to the name must stay readable.
+                                    title=if key.is_empty() { t(label).to_string() } else { tf!("{} (Taste {})", t(label), key) }
+                                    aria-keyshortcuts=(!key.is_empty()).then_some(key)
                                     aria-current=move || (st.page.get().section() == page).then_some("page")
                                     on:click=move |_| st.go(page)
                                 >
                                     <Icon name={icon}/>
                                     <span class="rg-nav-l">{t(label)}</span>
                                     {move || st.badge(page).map(|n| view! { <em>{n}</em> })}
-                                    {if key.is_empty() { view! { <kbd class="nokey" aria-hidden="true">"0"</kbd> } } else { view! { <kbd class="" aria-hidden="false">{key}</kbd> } }}
                                 </button>
                             }
                         })
@@ -227,11 +231,11 @@ fn FirmSwitch() -> impl IntoView {
         name.chars().find(|c| c.is_alphanumeric()).map(|c| c.to_uppercase().to_string()).unwrap_or_else(|| "?".into())
     };
     view! {
-        <div class="firm-wrap" on:keydown=move |ev| if ev.key() == "Escape" { open.set(false); }>
+        <div class="firm-wrap" on:keydown=move |ev| menu_keys(&ev, open)>
             <button id="firm-switch" class=move || if open.get() { "firm-sw on" } else { "firm-sw" }
                 aria-haspopup="menu" aria-expanded=move || open.get().to_string()
                 title={t("Hauptfirma wechseln")}
-                on:click=move |_| open.update(|o| *o = !*o)>
+                on:click=move |ev| menu_click(&ev, open)>
                 {move || match st.firm() {
                     Some(firm) => view! {
                         <span class={format!("firm-sq c{}", firm.id.rem_euclid(6))}>{mark(&firm.name)}</span>
@@ -271,7 +275,7 @@ fn FirmSwitch() -> impl IntoView {
                             <span class="firm-sq all">"∗"</span>
                             <span class="firm-t">{t("Alle Firmen")}<small>{t("Nur für Administratoren: alles in einer Ansicht")}</small></span>
                         </button>
-                        <button id="firm-new" class="firm-item add" on:click=move |_| {
+                        <button id="firm-new" role="menuitem" class="firm-item add" on:click=move |_| {
                             open.set(false);
                             st.go(Page::Admin(AdminTab::Areas));
                             st.set_param("neu", "firma", "");
