@@ -558,6 +558,8 @@ check("zoom button is gone", (await k.locator("[aria-label='Zeitraum vergrößer
 await go(k, "uebersicht");
 await k.waitForSelector(".db .pn.stat");
 const statTiles = await k.locator(".pn.stat").count();
+const figureSize = (tile) => k.locator(`.tile[data-tile=${tile}] .stat-v`).evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+check("figures that need action are larger", (await figureSize("offen")) > (await figureSize("aufgaben")));
 check("manager: dashboard without technical tiles", (await k.locator(".tile[data-tile=laeufe], .tile[data-tile=ereignisse], .tile[data-tile=umsetzung]").count()) === 0
   && (await k.locator(".tile[data-tile=aufgaben]").count()) === 1);
 await k.locator(".tile[data-tile=verlauf] .pn-btn").click();
@@ -577,7 +579,7 @@ check("customise: tiles show an edit bar", (await k.locator(".tile-edit").count(
 await k.locator(".tile[data-tile=ueberfaellig] .tile-x").click();
 await k.locator(".db-add", { hasText: "Läufe der Anbindungen" }).click();
 await k.locator(".tile[data-tile=verlauf] .tile-acts button[aria-label$=breiter]").click();
-check("width changed", (await k.locator(".tile[data-tile=verlauf]").getAttribute("class")).includes("w6"));
+check("width changed", (await k.locator(".tile[data-tile=verlauf]").getAttribute("class")).includes("w9"));
 await k.locator(".tile[data-tile=verlauf]").dragTo(k.locator(".tile[data-tile=antraege]"));
 await k.waitForTimeout(300);
 check("drag and drop moves the tile", (await k.locator(".db-grid .tile").first().getAttribute("data-tile")) === "verlauf");

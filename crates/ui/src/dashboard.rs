@@ -621,9 +621,9 @@ impl Tile {
 
     fn default_width(self) -> u8 {
         match self {
-            Tile::Open | Tile::Overdue | Tile::Tasks | Tile::Drifts | Tile::Orphans | Tile::Review | Tile::MyWork => 2,
+            Tile::Drifts | Tile::Orphans | Tile::Review | Tile::MyWork => 2,
             Tile::Series => 8,
-            Tile::DriftBars | Tile::Shortcuts => 4,
+            Tile::Open | Tile::Overdue | Tile::Tasks | Tile::DriftBars | Tile::Shortcuts => 4,
             Tile::Lanes => 7,
             Tile::Requests => 5,
             Tile::Schedule | Tile::Log => 12,
@@ -651,38 +651,35 @@ const LAYOUT_KEY: &str = "pakt-kacheln";
 /// Default per role: administrators and IT operations see the technical picture (IT tasks, deviations,
 /// runs, events); everyone else sees what matters for approvals and their people.
 fn default_layout(technical: bool) -> Vec<(Tile, u8)> {
-    if technical {
-        // First what needs a decision; the key figures below as a calm row.
-        let mut list = vec![(Tile::Requests, 12)];
-        list.extend(
-            [
-                Tile::Open,
-                Tile::Overdue,
-                Tile::Tasks,
-                Tile::Drifts,
-                Tile::Orphans,
-                Tile::Review,
-                Tile::Series,
-                Tile::DriftBars,
-            ]
-            .into_iter()
-            .map(|tile| (tile, tile.default_width())),
-        );
-        // Runs and dates share a row so that no gap remains.
-        list.extend([(Tile::Lanes, 7), (Tile::Schedule, 5), (Tile::Log, 12)]);
-        list
+    // First what needs a decision; below it the figures that need action, twice as wide as the others.
+    let mut list = vec![(Tile::Requests, 12)];
+    let rest: &[(Tile, u8)] = if technical {
+        &[
+            (Tile::Open, 4),
+            (Tile::Overdue, 4),
+            (Tile::Tasks, 4),
+            (Tile::Drifts, 2),
+            (Tile::Orphans, 2),
+            (Tile::Review, 2),
+            (Tile::DriftBars, 6),
+            (Tile::Series, 7),
+            (Tile::Schedule, 5),
+            (Tile::Lanes, 12),
+            (Tile::Log, 12),
+        ]
     } else {
-        vec![
-            (Tile::Requests, 12),
-            (Tile::Open, 2),
-            (Tile::Overdue, 2),
+        &[
+            (Tile::Open, 4),
+            (Tile::Overdue, 4),
             (Tile::MyWork, 2),
             (Tile::Review, 2),
+            (Tile::Series, 8),
             (Tile::Shortcuts, 4),
-            (Tile::Series, 5),
-            (Tile::Schedule, 7),
+            (Tile::Schedule, 12),
         ]
-    }
+    };
+    list.extend_from_slice(rest);
+    list
 }
 
 /// Stored arrangement ('open:2,trend:8,...'); without an entry the default arrangement.
@@ -1682,7 +1679,32 @@ fn log_panel(st: AppState, d: Dashboard) -> impl IntoView {
 
 #[cfg(test)]
 mod tests {
-    use super::{Refresh, refresh_kind};
+    use super::{Refresh, Tile, default_layout, refresh_kind};
+
+    #[test]
+    fn figures_that_need_action_are_twice_as_wide() {
+        for technical in [true, false] {
+            let layout = default_layout(technical);
+            let width = |tile| layout.iter().find(|x| x.0 == tile).map(|x| x.1);
+            assert_eq!(width(Tile::Open), Some(4));
+            assert_eq!(width(Tile::Overdue), Some(4));
+            assert_eq!(width(Tile::Tasks), technical.then_some(4));
+            assert_eq!(width(Tile::Review), Some(2));
+        }
+    }
+
+    #[test]
+    fn the_default_arrangement_leaves_no_gaps() {
+        for technical in [true, false] {
+            let mut row = 0;
+            for (tile, width) in default_layout(technical) {
+                row += width;
+                assert!(row <= 12, "{} does not fit into its row", tile.slug());
+                row %= 12;
+            }
+            assert_eq!(row, 0);
+        }
+    }
 
     #[test]
     fn only_a_timer_refresh_preserves_idle_time() {
