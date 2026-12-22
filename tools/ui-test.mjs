@@ -162,6 +162,26 @@ const focused = (page) => page.evaluate(() => document.activeElement?.id || docu
 const navItem = (page, label) => page.locator(".rg-nav-item", { has: page.locator(".rg-nav-l", { hasText: new RegExp(`^${label}$`) }) });
 const scrolled = (page) => page.evaluate(() => window.scrollY);
 
+/// The sign-in page puts the cursor into the first field one frame after it appears. On a slow computer that comes late;
+/// whoever is already typing the password must not end up in the readable field for the user name.
+async function checkSignInFocus() {
+  const context = await browser.newContext({ locale: "de-DE" });
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    const original = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (callback) => setTimeout(() => original(callback), 400);
+  });
+  await page.goto(`${BASE}/`);
+  await page.waitForSelector("#login-user");
+  await page.focus("#login-password");
+  await page.waitForTimeout(1000);
+  check("sign-in: a late cursor does not leave the password field", (await focused(page)) === "login-password", await focused(page));
+  await page.reload();
+  await page.waitForFunction(() => document.activeElement?.id === "login-user", null, { timeout: 5000 }).catch(() => {});
+  check("sign-in: the cursor starts in the user name", (await focused(page)) === "login-user", await focused(page));
+  await context.close();
+}
+
 async function checkNavigationAndSetup(page) {
   await go(page, "uebersicht");
   await page.waitForSelector("#setup-card");
@@ -863,6 +883,7 @@ await f.screenshot({ path: "/out/umsetzung.png", fullPage: true });
 console.log("Administrator");
 const a = await session("admin", false);
 await checkFormDraftsAndLayout(a);
+await checkSignInFocus();
 for (const part of [checkNavigationAndSetup, checkMenuKeys, checkPersonChoice, checkDraft, checkRequestHead, checkTaskList, checkWayBack]) await part(a);
 await go(a, "uebersicht");
 await a.waitForSelector(".db .pn.stat");

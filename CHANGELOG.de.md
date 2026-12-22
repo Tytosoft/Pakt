@@ -32,6 +32,8 @@ Fenstern sind einige Seiten auseinandergefallen.
 - Behoben: Ein Antrag konnte etwas anderes enthalten als die Auswahl, die gerade auf Konflikte geprüft worden war.
 - Behoben: Manche Seiten haben endlos geladen, wenn der Server nicht antwortete. Jetzt erscheint ein Fehler mit
   „Erneut versuchen“.
+- Behoben: Auf langsamen Rechnern konnte der Cursor beim Tippen des Passworts zurückspringen. Der Rest stand dann lesbar
+  im Feld für den Benutzernamen.
 - Für Entwickler: Die Bau- und Testskripte laufen auch mit Podman. Auf Servern bleibt es bei Docker, dort ändert sich nichts.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)

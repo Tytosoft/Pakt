@@ -3006,6 +3006,14 @@ fn reveal(element: &web_sys::Element) {
     }
 }
 
+/// Is the cursor in an input field?
+pub fn in_field() -> bool {
+    web_sys::window()
+        .and_then(|w| w.document())
+        .and_then(|d| d.active_element())
+        .is_some_and(|el| el.tag_name().eq_ignore_ascii_case("input"))
+}
+
 /// Focus on an element with this ID (after opening a dialog).
 pub fn focus_id(id: &str) {
     use wasm_bindgen::JsCast;

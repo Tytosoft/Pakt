@@ -125,8 +125,13 @@ pub fn LoginPage() -> impl IntoView {
     let busy = RwSignal::new(false);
     let error = RwSignal::new(None::<String>);
     // Ready to type right away: focus on the username (otherwise, with the Microsoft button before it, the
-    // first Tab step would be that button).
-    request_animation_frame(|| crate::pages::focus_id("login-user"));
+    // first Tab step would be that button). Not if someone is already in a field: on a slow computer this comes late,
+    // and the rest of the password would end up readable in the user name.
+    request_animation_frame(|| {
+        if !crate::pages::in_field() {
+            crate::pages::focus_id("login-user");
+        }
+    });
 
     let submit = move |ev: leptos::ev::SubmitEvent| {
         ev.prevent_default();

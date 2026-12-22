@@ -31,6 +31,8 @@ pages fell apart in smaller windows.
 - Fixed: signing out could fail without telling you. Pakt now says so and lets you try again.
 - Fixed: a request could contain something other than the selection that had just been checked for conflicts.
 - Fixed: some pages kept loading forever when the server did not answer. They now show an error and a "Try again" button.
+- Fixed: on slow computers the cursor could jump back while you were typing your password, and the rest of it ended up
+  readable in the user name field.
 - For developers: the build and test scripts also work with Podman. Servers still run on Docker, nothing changes there.
 
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
