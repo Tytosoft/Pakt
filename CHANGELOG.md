@@ -5,6 +5,18 @@ Newest version first. Pakt shows the section of the installed version under Admi
 "preview" and "supported until YYYY-MM-DD" in brackets (support periods: [docs/releases.md](docs/releases.md)).
 German: [CHANGELOG.de.md](CHANGELOG.de.md).
 
+## Unreleased
+
+- **Review page per request**: impact, conflicts and approval chain in one place. Requests with high risk or a
+  segregation-of-duties conflict can only be decided there.
+- **Cart**: a summary above the button shows scope, cost per month and year, the shortest duration and the state of the
+  conflict check. Contents of roles count, and rights without a recorded price are named.
+- **Catalogue**: tiles show title, status, risk and price; approval chain, owner and contents unfold under "Details".
+- **Overview**: figures that need action are wider and larger. Arrangements you have customised stay as they are.
+- **Readability**: larger type, higher contrast, visible field borders; status is never shown by colour alone.
+- **Fixed**: automatic refreshing no longer extends the session, a failed sign-out is reported and can be repeated, the
+  cart only submits the selection that was checked, and the overview shows loading errors.
+
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
 
 First public release of Pakt as open source under the GNU Affero General Public License 3.0.

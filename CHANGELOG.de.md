@@ -4,6 +4,19 @@ Neueste Version oben. Dies ist die deutsche Übersetzung von [CHANGELOG.md](CHAN
 installierten Version unter Verwaltung → Betrieb, und der Update-Feed entsteht aus der englischen Datei. Ein Test hält
 die Versionen beider Dateien gleich. Unterstützungszeiträume: [docs/de/releases.md](docs/de/releases.md).
 
+## Unveröffentlicht
+
+- **Prüfseite je Antrag**: Auswirkung, Konflikte und Freigabekette an einer Stelle. Anträge mit hohem Risiko oder
+  einem Konflikt bei der Funktionstrennung lassen sich nur dort entscheiden.
+- **Warenkorb**: Eine Zusammenfassung über dem Knopf zeigt Umfang, Kosten pro Monat und Jahr, die kürzeste Laufzeit und
+  den Stand der Konfliktprüfung. Inhalte von Rollen zählen mit, Rechte ohne hinterlegten Preis werden genannt.
+- **Katalog**: Kacheln zeigen Titel, Status, Risiko und Preis; Freigabekette, Owner und Inhalt klappen unter „Details“ auf.
+- **Übersicht**: Zahlen, die Handlung verlangen, sind breiter und größer. Selbst angepasste Anordnungen bleiben unverändert.
+- **Lesbarkeit**: größere Schrift, mehr Kontrast, sichtbare Feldrahmen; ein Status hängt nie nur an der Farbe.
+- **Behoben**: Die automatische Aktualisierung verlängert die Sitzung nicht mehr, eine fehlgeschlagene Abmeldung wird
+  gemeldet und lässt sich wiederholen, der Warenkorb schickt nur die geprüfte Auswahl ab, und die Übersicht zeigt
+  Ladefehler.
+
 ## 1.0.0 – 2026-12-15 (supported until 2031-12-15)
 
 Erste öffentliche Version von Pakt als Open Source unter der GNU Affero General Public License 3.0.
