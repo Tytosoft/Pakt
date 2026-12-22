@@ -782,6 +782,10 @@ input[type=file]::file-selector-button:hover { border-color: var(--line-3, var(-
 .cart-list small { font-size: 0.8125rem; }
 .cart-list .give-up b { color: var(--bad); }
 .cart-conflicts { display: grid; gap: 0.5rem; }
+.cart-sum { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.375rem 0.875rem; margin: 0; padding: 0.625rem 0; border-top: 1px solid var(--line); font-size: 0.875rem; }
+.cart-sum dt { color: var(--muted); }
+.cart-sum dd { margin: 0; }
+.cart-sum dd small { display: block; font-size: 0.8125rem; }
 .conflict { display: grid; gap: 0.375rem; padding: 0.625rem; border: 1px solid var(--warn-line); background: var(--warn-bg); }
 .conflict-side { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .conflict-side > span { display: grid; min-width: 0; }

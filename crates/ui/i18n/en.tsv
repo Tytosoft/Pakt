@@ -2703,7 +2703,6 @@ Die Sitzung kann noch aktiv sein. Bitte versuche erneut, dich abzumelden.	Your s
 Erneut abmelden	Try signing out again
 Angezeigt wird der letzte erfolgreiche Stand.	Showing the last successful update.
 Erneut versuchen	Try again
-Konflikte werden geprüft …	Checking for conflicts …
 Konfliktprüfung fehlgeschlagen.	Conflict check failed.
 Diese Rechte können nicht gemeinsam beantragt werden. Wähle eines aus.	These permissions cannot be requested together. Choose one.
 Antrag nicht gefunden	Request not found
@@ -2721,3 +2720,21 @@ Du bist dran	Your turn
 Ich habe den Konflikt geprüft.	I have reviewed the conflict.
 Prüfen: {}	Review: {}
 Ausführlich prüfen	Review in detail
+Zusammenfassung	Summary
+Laufzeit	Duration
+wegen „{}“	because of “{}”
+nur stundenweise	by the hour only
+unbefristet möglich	can be unlimited
+keine Konflikte	no conflicts
+{} als Ausnahme	{} as an exception
+nicht geprüft	not checked
+wird geprüft …	checking …
+1 Recht ohne hinterlegten Preis	1 permission without a recorded price
+{} Rechte ohne hinterlegten Preis	{} permissions without a recorded price
+kein Preis hinterlegt	no price recorded
+keine zusätzlichen Kosten	no additional cost
+{}{} € im Monat ({}{} € im Jahr)	{}€{} per month ({}€{} per year)
+1 Rolle	1 role
+{} Rollen	{} roles
+1 Abgabe	1 given up
+{} Abgaben	{} given up

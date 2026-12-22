@@ -106,9 +106,20 @@ pub struct CartConflict {
     pub b: ConflictSide,
 }
 
+/// What the cart changes in cost per month. Every right counts once, no matter how many entries bring it.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct CartCost {
+    /// Additional rights minus those given up, in euros; negative = saves money.
+    pub monthly: f64,
+    /// Additional rights without a recorded price: not contained in `monthly`.
+    pub unpriced: u32,
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct CartCheck {
     pub conflicts: Vec<CartConflict>,
+    #[serde(default)]
+    pub cost: CartCost,
 }
 
 // ---------------------------------------------------------------- Folder tree

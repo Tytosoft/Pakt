@@ -22,6 +22,10 @@ const creds = Object.fromEntries(
     .map((parts) => [parts[0], parts[1]]),
 );
 
+// Date in `days` days: as the date field expects it and as Pakt shows it.
+const isoIn = (days) => new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
+const shownIn = (days) => isoIn(days).split("-").reverse().join(".");
+
 let passed = 0;
 const failed = [];
 // Last step before a console error, so that an error without a stack can be attributed to a place.
@@ -233,11 +237,11 @@ check("role assigned directly", ...(await expectToast(k, "Gespeichert und protok
 
 await k.click("text=Recht hinzufügen");
 await pick(k, "#action-catalog", /CRM, Benutzer/);
-await k.fill("#action-until", "2027-01-31");
+await k.fill("#action-until", isoIn(40));
 await k.fill("#action-reason", "Kundenpflege");
 await k.click(".panel-form >> text=Sofort erteilen");
 check("right granted with expiry", ...(await expectToast(k, "Gespeichert und protokolliert")));
-check("expiry visible", (await k.locator(".gr-src", { hasText: "bis 31.01.2027" }).count()) === 1);
+check("expiry visible", (await k.locator(".gr-src", { hasText: `bis ${shownIn(40)}` }).count()) === 1);
 
 await k.click("text=Recht hinzufügen");
 await pick(k, "#action-catalog", /Ordner Finanzen/);
@@ -259,11 +263,11 @@ check("arrow key back", (await k.locator(".pp-tab.on").innerText()) === "Stammda
 await k.fill("#p-function", "Außendienst");
 await k.click("form >> text=Speichern");
 check("function change reassigns roles", ...(await expectToast(k, "entfernt")));
-await k.fill("#exit-date", "2027-03-31");
+await k.fill("#exit-date", isoIn(90));
 await k.fill("#exit-reason", "befristeter Vertrag");
 await k.click("text=Austritt planen");
 check("exit planned", ...(await expectToast(k, "Austritt geplant")));
-check("notice in the header", (await k.locator(".pp-name .tag.warn").innerText()).includes("31.03.2027"));
+check("notice in the header", (await k.locator(".pp-name .tag.warn").innerText()).includes(shownIn(90)));
 await k.fill("#suspend-from", new Date().toISOString().slice(0, 10));
 await k.fill("#suspend-reason", "Elternzeit");
 await k.click("#suspend");
@@ -1036,6 +1040,11 @@ await k.locator(".shop-tile", { hasText: "Ordner Finanzen, ändern" }).locator("
 await k.locator(".shop-tile", { hasText: "Rolle Messeteam" }).locator(".shop-pick").click();
 check("cart counts along", (await k.locator("#cart h3").innerText()).includes("(2)"));
 await k.screenshot({ path: "/out/katalog.png", fullPage: true });
+await k.waitForSelector("#cart-sum-conflicts .tag.ok");
+const sum = await k.locator("#cart-sum").innerText();
+check("summary: scope, duration with its right, no conflicts", sum.includes("1 Recht, 1 Rolle") && sum.includes("höchstens 365 Tage")
+  && sum.includes("Ordner Finanzen, ändern") && sum.includes("keine Konflikte"), sum);
+check("summary: unknown prices are named", /ohne hinterlegten Preis|kein Preis hinterlegt/.test(sum), sum);
 await k.click(".seg-btn >> text=Tabelle");
 check("table shows what is in the cart", (await k.locator(".shop-table .shop-pick.on").count()) === 2);
 await k.screenshot({ path: "/out/katalog-tabelle.png", fullPage: true });
@@ -1062,13 +1071,16 @@ await a.fill("#shop-search", "Ordner Marketing, lesen");
 await a.locator(".shop-pick").first().click();
 await a.waitForSelector(".conflict");
 check("conflict before submitting, button disabled", await a.locator("#cart-send").isDisabled());
+check("summary: conflict is open", (await a.locator("#cart-sum-conflicts .tag.bad").count()) === 1);
 await a.screenshot({ path: "/out/konflikt.png", fullPage: true });
 await a.check("#cart-accept");
+check("summary: conflict as an exception", (await a.locator("#cart-sum-conflicts .tag.warn").innerText()).includes("Ausnahme"));
 await a.locator(".shop-pick.on").first().click();
 await failOnce(a, "**/api/shop/check");
 await a.locator(".shop-pick").first().click();
 await a.waitForSelector("#cart-retry");
 check("failed validation blocks submission", await a.locator("#cart-send").isDisabled());
+check("summary: nothing claimed without a check", (await a.locator("#cart-sum .tag.ok").count()) === 0 && !(await a.locator("#cart-sum").innerText()).includes("€"));
 await a.click("#cart-retry");
 await a.waitForSelector("#cart-accept");
 check("new validation needs new consent", !await a.isChecked("#cart-accept") && await a.isDisabled("#cart-send"));
@@ -1076,6 +1088,8 @@ await a.locator(".conflict-side", { hasText: "Ordner Marketing, lesen" }).locato
 await a.waitForSelector(".give-up");
 await a.waitForTimeout(800);
 check("conflict resolved: the other right is given up", (await a.locator(".conflict").count()) === 0 && (await a.locator(".give-up", { hasText: "CRM, Benutzer" }).count()) === 1);
+check("summary: giving up saves money", (await a.locator("#cart-sum").innerText()).includes("−25,00 € im Monat"), await a.locator("#cart-sum").innerText());
+await a.screenshot({ path: "/out/warenkorb-summe.png", fullPage: true });
 check("then it can be submitted", await a.locator("#cart-send").isEnabled());
 
 await go(a, "abgleich");

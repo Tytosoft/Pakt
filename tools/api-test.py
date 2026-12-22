@@ -437,9 +437,11 @@ def main():
 
     print("Import from the HR department")
     jonas_entry = (today + datetime.timedelta(days=4)).strftime("%d.%m.%Y")
+    # Within the 14 days in which joining still creates checklist items: those are overdue then.
+    joined = (today - datetime.timedelta(days=10)).strftime("%d.%m.%Y")
     csv = "\n".join([
         "Personalnummer;Name;E-Mail;Bereich;Abteilung;Funktion;Führungskraft;Eintritt;Austritt;Standort;Kostenstelle;Vertragsart;Art;Sponsor",
-        "P-9001;Ida Import;i.import@example.com;Vertrieb;Vertrieb;Innendienst;Thomas Krämer;01.12.2026;;Hamburg;4100;Festanstellung;;",
+        f"P-9001;Ida Import;i.import@example.com;Vertrieb;Vertrieb;Innendienst;Thomas Krämer;{joined};;Hamburg;4100;Festanstellung;;",
         f"E-9002;Kai Extern;k.extern@agentur.example;Marketing;Marketing;Grafik;Petra Lang;15.11.2026;{(today + datetime.timedelta(days=90)).strftime('%d.%m.%Y')};Hamburg;;Dienstleistung;Extern;Petra Lang",
         f"P-1002;Jonas Weber;j.weber@example.com;Vertrieb;Vertrieb;Innendienst;Thomas Krämer;{jonas_entry};;Bremen;4100;Festanstellung;;",
         "P-9003;;x@example.com;Gibtsnicht;IT;Test;;01.12.2026;;;;;;",
@@ -1175,12 +1177,20 @@ def round7a(args, admin, kraemer, lang, kaya, hr, auditor, pid, cid):
     check("conflict with an existing right permits an explicit request", result["conflicts"][0]["exception_allowed"] is True)
     side = next(s for c in result["conflicts"] for s in (c["a"], c["b"]) if s["held"])
     check("conflict with a right from a role: cannot be given up", side["title"] == "ERP · Buchungen erfassen" and not side["removable"] and "Rolle" in side["via"], str(side))
+    crm = {"catalog_id": cid["CRM, Benutzer"]}
+    status, result = hr.post("/api/shop/check", {"person_id": lh, "items": [crm, {"catalog_id": cid["Ordner Marketing, lesen"]}]})
+    check("cart cost: price of the CRM, folder without a price", result.get("cost") == {"monthly": 25.0, "unpriced": 1}, str(result.get("cost")))
+    sales = next(r for r in admin.get("/api/roles")[1]["roles"] if any(i["title"] == "ERP · Aufträge erfassen" for i in r["items"]))
+    _, alone = hr.post("/api/shop/check", {"person_id": lh, "items": [{"role_id": sales["id"]}]})
+    _, both = hr.post("/api/shop/check", {"person_id": lh, "items": [{"role_id": sales["id"]}, {"catalog_id": cid["ERP · Aufträge erfassen"]}]})
+    check("cart cost: contents of a role count, twice in the cart costs once", alone["cost"]["monthly"] >= 18 and alone["cost"] == both["cost"], str((alone.get("cost"), both.get("cost"))))
     admin.post(f"/api/persons/{lh}/grants", {"catalog_id": cid["CRM, Benutzer"], "reason": "für den Warenkorbtest"})
     body = {"person_id": lh, "items": [{"catalog_id": cid["Ordner Marketing, lesen"]}], "reason": "Projekt Katalog", "valid_until": iso_in(60), "strict": True}
     status, value = hr.post("/api/requests/batch", body)
     check("open conflict is not submitted", status == 409 and value["code"] == "sod_conflict", str(value))
     status, result = hr.post("/api/shop/check", {"person_id": lh, "items": body["items"], "give_up": [cid["CRM, Benutzer"]]})
     check("with giving up no conflict any more", status == 200 and result["conflicts"] == [], str(result))
+    check("cart cost: giving up saves money", result.get("cost") == {"monthly": -25.0, "unpriced": 1}, str(result.get("cost")))
     status, made = hr.post("/api/requests/batch", dict(body, give_up=[cid["CRM, Benutzer"]]))
     check("request with giving up: revocation first, same number", status == 201 and [m["change"] for m in made] == ["revoke", "grant"] and made[0]["batch_id"] == made[1]["batch_id"], str(made)[:300])
     for m in made:

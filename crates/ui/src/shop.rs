@@ -6,8 +6,8 @@ use leptos::prelude::*;
 use leptos::task::spawn_local;
 use model::dto::RightKind;
 use model::dto::{
-    CartCheck, CartConflict, CartInput, ConflictSide, NewBatch, RequestView, ShopItem, ShopPage as ShopData, ShopState,
-    Status,
+    CartCheck, CartConflict, CartCost, CartInput, ConflictSide, NewBatch, RequestView, ShopItem, ShopPage as ShopData,
+    ShopState, Status,
 };
 
 use crate::api;
@@ -403,12 +403,12 @@ enum Validation {
     Empty,
     Pending,
     Failed,
-    Checked(Cart, Vec<CartConflict>),
+    Checked(Cart, CartCheck),
 }
 
 impl Validation {
     fn allows(&self, cart: &Cart, accepted: bool) -> bool {
-        matches!(self, Self::Checked(checked, conflicts)
+        matches!(self, Self::Checked(checked, CartCheck { conflicts, .. })
             if checked == cart && (conflicts.is_empty() || (accepted && conflicts.iter().all(|c| c.exception_allowed))))
     }
 }
@@ -457,7 +457,7 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
             }
             match result {
                 Ok(check) => {
-                    validation.try_set(Validation::Checked(cart, check.conflicts));
+                    validation.try_set(Validation::Checked(cart, check));
                 }
                 Err(err) => {
                     validation.try_set(Validation::Failed);
@@ -468,7 +468,7 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
     });
     let has_privileged = move || chosen().iter().any(|i| i.privileged);
     // Shortest maximum duration in the cart: then the expiry date is mandatory.
-    let limit = move || chosen().iter().filter(|i| !i.privileged).filter_map(|i| i.max_days).min();
+    let limit = move || duration_limit(&chosen()).map(|(days, _)| days);
     let has_normal = move || chosen().iter().any(|i| !i.privileged);
     let ready = move || !busy.get() && st.cart.with(|cart| validation.with(|v| v.allows(cart, accept.get())));
     let send = move |ev: leptos::ev::SubmitEvent| {
@@ -536,14 +536,15 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
             {move || {
                 let list = match validation.get() {
                     Validation::Empty => return ().into_any(),
-                    Validation::Pending => return view! { <p role="status">{t("Konflikte werden geprüft …")}</p> }.into_any(),
+                    // The summary above the button says that the check is running.
+                    Validation::Pending => return ().into_any(),
                     Validation::Failed => return view! {
                         <div class="banner warn" role="alert">
                             {t("Konfliktprüfung fehlgeschlagen.")}
                             <button id="cart-retry" type="button" class="btn sm" on:click=move |_| retry.update(|n| *n += 1)>{t("Erneut versuchen")}</button>
                         </div>
                     }.into_any(),
-                    Validation::Checked(_, list) => list,
+                    Validation::Checked(_, check) => check.conflicts,
                 };
                 let can_accept = list.iter().all(|c| c.exception_allowed);
                 (!list.is_empty()).then(|| view! {
@@ -568,10 +569,99 @@ fn CartPanel(data: RwSignal<Option<ShopData>>) -> impl IntoView {
                         <input id="cart-hours" type="number" min="1" max="72" required prop:value=move || hours.get() on:input=move |ev| hours.set(event_target_value(&ev))/>
                     </label>
                 })}
+                {move || {
+                    let items = chosen();
+                    let give_up = st.cart.with(|c| c.give_up.len());
+                    (!items.is_empty()).then(|| validation.with(|v| summary(&items, give_up, v, accept.get())))
+                }}
                 <button id="cart-send" class="btn pri wide" type="submit" disabled=move || !ready()>{t("Antrag stellen")}</button>
             </form>
         </aside>
     }
+}
+
+/// Everything that matters before submitting, directly above the button.
+fn summary(items: &[ShopItem], give_up: usize, validation: &Validation, accepted: bool) -> impl IntoView + use<> {
+    let duration = match duration_limit(items) {
+        Some((days, title)) => (tf!("höchstens {} Tage", days), Some(tf!("wegen „{}“", title))),
+        None if items.iter().all(|i| i.privileged) => (t("nur stundenweise").to_string(), None),
+        None => (t("unbefristet möglich").to_string(), None),
+    };
+    let (cost, unpriced, class, conflicts) = match validation {
+        Validation::Checked(_, check) => {
+            let (class, text) = match check.conflicts.len() {
+                0 => ("tag ok", t("keine Konflikte").to_string()),
+                n if accepted => ("tag warn", tf!("{} als Ausnahme", n)),
+                n => ("tag bad", tf!("{} offen", n)),
+            };
+            // Without any price the sentence already says so.
+            let unpriced = if check.cost.monthly == 0.0 { 0 } else { check.cost.unpriced };
+            (cost_text(&check.cost), unpriced, class, text)
+        }
+        Validation::Failed => (t("nicht geprüft").to_string(), 0, "tag neutral", t("nicht geprüft").to_string()),
+        Validation::Empty | Validation::Pending => {
+            (t("wird geprüft …").to_string(), 0, "tag neutral", t("wird geprüft …").to_string())
+        }
+    };
+    let unpriced = match unpriced {
+        0 => None,
+        1 => Some(t("1 Recht ohne hinterlegten Preis").to_string()),
+        n => Some(tf!("{} Rechte ohne hinterlegten Preis", n)),
+    };
+    let (duration, why) = duration;
+    view! {
+        <dl id="cart-sum" class="cart-sum" aria-label={t("Zusammenfassung")}>
+            <dt>{t("Umfang")}</dt>
+            <dd>{scope_text(items, give_up)}</dd>
+            <dt>{t("Kosten")}</dt>
+            <dd>{cost}{unpriced.map(|text| view! { <small class="muted">{text}</small> })}</dd>
+            <dt>{t("Laufzeit")}</dt>
+            <dd>{duration}{why.map(|why| view! { <small class="muted">{why}</small> })}</dd>
+            <dt>{t("Funktionstrennung")}</dt>
+            <dd id="cart-sum-conflicts"><span role="status"><span class=class>{conflicts}</span></span></dd>
+        </dl>
+    }
+}
+
+/// Shortest maximum duration in the cart and the right that sets it (privileged ones run by the hour).
+fn duration_limit(items: &[ShopItem]) -> Option<(i32, String)> {
+    items
+        .iter()
+        .filter(|i| !i.privileged)
+        .filter_map(|i| i.max_days.map(|days| (days, i.title.clone())))
+        .min_by_key(|(days, _)| *days)
+}
+
+/// "2 rights, 1 role, 1 given up"
+fn scope_text(items: &[ShopItem], give_up: usize) -> String {
+    let roles = items.iter().filter(|i| i.role_id.is_some()).count();
+    let mut parts = Vec::new();
+    match items.len() - roles {
+        0 => {}
+        1 => parts.push(t("1 Recht").to_string()),
+        n => parts.push(tf!("{} Rechte", n)),
+    }
+    match roles {
+        0 => {}
+        1 => parts.push(t("1 Rolle").to_string()),
+        n => parts.push(tf!("{} Rollen", n)),
+    }
+    match give_up {
+        0 => {}
+        1 => parts.push(t("1 Abgabe").to_string()),
+        n => parts.push(tf!("{} Abgaben", n)),
+    }
+    parts.join(", ")
+}
+
+/// Cost per month and year; unknown prices are never shown as zero.
+fn cost_text(cost: &CartCost) -> String {
+    if cost.monthly == 0.0 {
+        return t(if cost.unpriced > 0 { "kein Preis hinterlegt" } else { "keine zusätzlichen Kosten" }).to_string();
+    }
+    let sign = if cost.monthly < 0.0 { "−" } else { "+" };
+    let amount = |value: f64| crate::admin::money_input(value.abs());
+    tf!("{}{} € im Monat ({}{} € im Jahr)", sign, amount(cost.monthly), sign, amount(cost.monthly * 12.0))
 }
 
 /// Keeping one side means: take the other out of the cart or give it up.
@@ -646,19 +736,23 @@ mod tests {
         CartConflict { exception_allowed, reason: String::new(), a: side(1), b: side(2) }
     }
 
+    fn check(conflicts: Vec<CartConflict>) -> CartCheck {
+        CartCheck { conflicts, ..Default::default() }
+    }
+
     #[test]
     fn only_a_successful_check_allows_submission() {
         let cart = Cart { person: Some(1), keys: vec!["c1".into()], ..Default::default() };
         for state in [Validation::Empty, Validation::Pending, Validation::Failed] {
             assert!(!state.allows(&cart, true));
         }
-        assert!(Validation::Checked(cart.clone(), vec![]).allows(&cart, false));
+        assert!(Validation::Checked(cart.clone(), CartCheck::default()).allows(&cart, false));
     }
 
     #[test]
     fn consent_applies_only_to_the_checked_cart() {
         let mut cart = Cart { person: Some(1), keys: vec!["c1".into()], ..Default::default() };
-        let checked = Validation::Checked(cart.clone(), vec![conflict(true)]);
+        let checked = Validation::Checked(cart.clone(), check(vec![conflict(true)]));
         assert!(!checked.allows(&cart, false));
         assert!(checked.allows(&cart, true));
         cart.keys.push("c2".into());
@@ -671,10 +765,63 @@ mod tests {
         assert!(!checked.allows(&cart, true));
     }
 
+    fn item(title: &str, role: bool, privileged: bool, max_days: Option<i32>) -> ShopItem {
+        ShopItem {
+            key: title.into(),
+            catalog_id: (!role).then_some(1),
+            role_id: role.then_some(1),
+            title: title.into(),
+            section: String::new(),
+            system: model::dto::System::Manual,
+            level: String::new(),
+            risk: model::dto::Risk::Low,
+            description: String::new(),
+            owner_name: String::new(),
+            privileged,
+            max_hours: None,
+            max_days,
+            monthly_cost: None,
+            steps: vec![],
+            contents: vec![],
+            state: ShopState::Free,
+            held_via: String::new(),
+            peers: 0,
+            kind: None,
+        }
+    }
+
+    #[test]
+    fn the_shortest_duration_names_its_right() {
+        let items = [
+            item("A", false, false, Some(365)),
+            item("B", false, false, Some(90)),
+            item("Admin", false, true, Some(1)),
+            item("C", false, false, None),
+        ];
+        assert_eq!(duration_limit(&items), Some((90, "B".to_string())));
+        assert_eq!(duration_limit(&items[2..]), None);
+    }
+
+    #[test]
+    fn the_scope_counts_rights_roles_and_what_is_given_up() {
+        let items = [item("A", false, false, None), item("B", false, false, None), item("R", true, false, None)];
+        assert_eq!(scope_text(&items, 0), "2 Rechte, 1 Rolle");
+        assert_eq!(scope_text(&items[..1], 2), "1 Recht, 2 Abgaben");
+    }
+
+    #[test]
+    fn the_cost_never_passes_off_an_unknown_price_as_zero() {
+        let text = |monthly, unpriced| cost_text(&CartCost { monthly, unpriced });
+        assert_eq!(text(58.7, 0), "+58,70 € im Monat (+704,40 € im Jahr)");
+        assert_eq!(text(-25.0, 0), "−25,00 € im Monat (−300,00 € im Jahr)");
+        assert_eq!(text(0.0, 0), "keine zusätzlichen Kosten");
+        assert_eq!(text(0.0, 2), "kein Preis hinterlegt");
+    }
+
     #[test]
     fn a_blocking_conflict_prevents_mixed_exceptions() {
         let cart = Cart { person: Some(1), keys: vec!["c1".into(), "c2".into()], ..Default::default() };
-        let checked = Validation::Checked(cart.clone(), vec![conflict(true), conflict(false)]);
+        let checked = Validation::Checked(cart.clone(), check(vec![conflict(true), conflict(false)]));
         assert!(!checked.allows(&cart, true));
     }
 }

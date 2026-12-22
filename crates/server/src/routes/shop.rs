@@ -7,8 +7,8 @@ use std::collections::{BTreeMap, HashMap, HashSet};
 use axum::Json;
 use axum::extract::{Path, State};
 use model::dto::{
-    BatchItem, CartCheck, CartConflict, CartInput, ConflictSide, RightKind, Risk, ShopColleague, ShopItem, ShopPage,
-    ShopState, System,
+    BatchItem, CartCheck, CartConflict, CartCost, CartInput, ConflictSide, RightKind, Risk, ShopColleague, ShopItem,
+    ShopPage, ShopState, System,
 };
 use sqlx::PgConnection;
 
@@ -195,15 +195,23 @@ struct CatalogLine {
     kind: String,
 }
 
-/// Conflicts between what the person keeps and the cart (also within the cart).
+/// What the cart changes for the person, with roles resolved into their rights.
+struct CartChange {
+    /// Right → cart entries that grant it.
+    wanted: HashMap<i64, Vec<String>>,
+    /// Rights the person has today.
+    before: HashSet<i64>,
+    /// Rights the person keeps: granted directly, and the roles they come from.
+    held: HashMap<i64, (bool, Vec<String>)>,
+}
+
 /// `give_up`: directly assigned rights that are given up in the same request.
-pub async fn cart_conflicts(
+async fn cart_change(
     conn: &mut PgConnection,
     person_id: i64,
     items: &[BatchItem],
     give_up: &[i64],
-) -> ApiResult<Vec<CartConflict>> {
-    // Right → cart entries that grant it.
+) -> ApiResult<CartChange> {
     let mut wanted: HashMap<i64, Vec<String>> = HashMap::new();
     for item in items {
         match (item.catalog_id, item.role_id) {
@@ -234,14 +242,41 @@ pub async fn cart_conflicts(
             None => entry.0 = true,
         }
     }
+    let before = held.keys().copied().collect();
     // Given up: dropped unless it also comes from a role.
     for c in give_up {
         if held.get(c).is_some_and(|(_, roles)| roles.is_empty()) {
             held.remove(c);
         }
     }
-    let after: HashSet<i64> = wanted.keys().chain(held.keys()).copied().collect();
-    let ids: Vec<i64> = after.into_iter().collect();
+    Ok(CartChange { wanted, before, held })
+}
+
+impl CartChange {
+    /// Rights the person has once the request is fulfilled.
+    fn after(&self) -> HashSet<i64> {
+        self.wanted.keys().chain(self.held.keys()).copied().collect()
+    }
+}
+
+/// Conflicts between what the person keeps and the cart (also within the cart).
+pub async fn cart_conflicts(
+    conn: &mut PgConnection,
+    person_id: i64,
+    items: &[BatchItem],
+    give_up: &[i64],
+) -> ApiResult<Vec<CartConflict>> {
+    let change = cart_change(&mut *conn, person_id, items, give_up).await?;
+    conflicts_of(conn, &change, items).await
+}
+
+async fn conflicts_of(
+    conn: &mut PgConnection,
+    change: &CartChange,
+    items: &[BatchItem],
+) -> ApiResult<Vec<CartConflict>> {
+    let CartChange { wanted, held, .. } = change;
+    let ids: Vec<i64> = change.after().into_iter().collect();
     let pairs: Vec<(i64, String, i64, String, String)> = sqlx::query_as(
         "SELECT x.a_id, ca.title, x.b_id, cb.title, x.reason FROM catalog_conflicts x
          JOIN catalog ca ON ca.id = x.a_id JOIN catalog cb ON cb.id = x.b_id
@@ -298,5 +333,61 @@ pub async fn check(
     if !person.my_level.can_request() {
         return Err(ApiError::forbidden("Du darfst in diesem Bereich keine Anträge stellen."));
     }
-    Ok(Json(CartCheck { conflicts: cart_conflicts(&mut tx, person.id, &input.items, &input.give_up).await? }))
+    let change = cart_change(&mut tx, person.id, &input.items, &input.give_up).await?;
+    let conflicts = conflicts_of(&mut tx, &change, &input.items).await?;
+    let after = change.after();
+    let changed: Vec<i64> = change.before.symmetric_difference(&after).copied().collect();
+    let prices = sqlx::query_as::<_, (i64, f64)>(
+        "SELECT id, monthly_cost::float8 FROM catalog WHERE id = ANY ($1) AND monthly_cost IS NOT NULL",
+    )
+    .bind(&changed)
+    .fetch_all(&mut *tx)
+    .await?
+    .into_iter()
+    .collect();
+    Ok(Json(CartCheck { conflicts, cost: cost_of_change(&change.before, &after, &prices) }))
+}
+
+/// Cost per month of the change from `before` to `after` (rights of the person).
+fn cost_of_change(before: &HashSet<i64>, after: &HashSet<i64>, prices: &HashMap<i64, f64>) -> CartCost {
+    let mut cost = CartCost::default();
+    for right in after.difference(before) {
+        match prices.get(right) {
+            Some(price) => cost.monthly += price,
+            None => cost.unpriced += 1,
+        }
+    }
+    cost.monthly -= before.difference(after).filter_map(|right| prices.get(right)).sum::<f64>();
+    cost.monthly = (cost.monthly * 100.0).round() / 100.0;
+    cost
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cost(before: &[i64], after: &[i64]) -> CartCost {
+        let prices = HashMap::from([(1, 33.7), (2, 25.0), (3, 0.1), (4, 0.2)]);
+        cost_of_change(&before.iter().copied().collect(), &after.iter().copied().collect(), &prices)
+    }
+
+    #[test]
+    fn only_additional_rights_cost_extra() {
+        assert_eq!(cost(&[1], &[1, 2]), CartCost { monthly: 25.0, unpriced: 0 });
+    }
+
+    #[test]
+    fn rights_given_up_are_deducted() {
+        assert_eq!(cost(&[1], &[2]), CartCost { monthly: -8.7, unpriced: 0 });
+    }
+
+    #[test]
+    fn rights_without_a_price_are_counted_not_taken_as_free() {
+        assert_eq!(cost(&[8], &[2, 8, 9]), CartCost { monthly: 25.0, unpriced: 1 });
+    }
+
+    #[test]
+    fn sums_are_rounded_to_cents() {
+        assert_eq!(cost(&[], &[3, 4]).monthly, 0.3);
+    }
 }
